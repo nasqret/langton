@@ -343,7 +343,7 @@
        "https://github.com/evanmack45/langtons-ant-highway"
       ]
      ],
-     "note": "With the ant in the centre, evanmack45 had shown it on 19 September 2026. Mira and Kenichi Osaki did that part again."
+     "note": "With the ant in the centre, evanmack45 had shown it on 19 September 2026. Mira and Kenichi Osaki did that part again. Our own program has run the whole square once more and finds the same longest delay for each of the 25 places."
     },
     {
      "id": "box6",
