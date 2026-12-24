@@ -40,7 +40,8 @@ LEADS, WATCH = ROOT / "data/leads.json", ROOT / "data/watch.json"
 LIVE = "https://nasqret.github.io/langton/data/watch.json"
 SINCE = "2026-12-16"                    # the first start without a highway
 KNOWN = """Peiyuan-Cai gtjmpaamgdgtpdj hggy6frdch-hue SyntaxDavi chw5gvkd82-cpu
-           404RubberDuck Mutsu-Saki-841 imfinn To-marigi""".split()
+           404RubberDuck Mutsu-Saki-841 imfinn To-marigi blueprint202609 ykawagu1
+           kehao95 oliverboersma""".split()
 OURS = {"nasqret/langton"}
 READABLE = {".json", ".txt", ".csv", ".tsv", ".md", ".tex", ".lean", ".py", ".rle", ".cells",
             ".js", ".ts", ".html", ".c", ".cpp", ".rs", ".jl", ".nb", ".wl", ".yaml", ".yml", ".toml"}
@@ -168,8 +169,28 @@ def repositories():
             for r in found.values() if not r["private"] and r["full_name"] not in OURS and r["pushed_at"] >= SINCE]
 
 
+def conversations():
+    """What other people write in our own repository, and issues about the ant anywhere on GitHub."""
+    ours = next(iter(OURS))
+    out, mine = [], {ours.split("/")[0], "github-actions[bot]"}
+    for i in github(f"repos/{ours}/issues", state="all", since=SINCE + "T00:00:00Z", per_page=100):
+        if i["user"]["login"] not in mine:
+            out.append(item(i["html_url"], f"Issue #{i['number']} by {i['user']['login']}",
+                            f"{i['title']}\n{i['body'] or ''}", i["created_at"], thread=True))
+    for c in github(f"repos/{ours}/issues/comments", sort="created", direction="desc", per_page=100):
+        if c["user"]["login"] not in mine:
+            out.append(item(c["html_url"], f"Answer by {c['user']['login']} in our repository", c["body"] or "",
+                            c["created_at"], thread=True))
+    for i in github("search/issues", q=f"langton ant is:issue created:>={SINCE}", per_page=100)["items"]:
+        repo = i["repository_url"].split("repos/", 1)[1]
+        if repo not in OURS:
+            out.append(item(i["html_url"], f"Issue by {i['user']['login']} in {repo}", f"{i['title']}\n{i['body'] or ''}", i["created_at"], elsewhere=True))
+    return out
+
+
 SOURCES = [
     ("GitHub repositories", "https://github.com/search?q=langton+ant&type=repositories&s=updated", repositories),
+    ("GitHub issues and answers to us", "https://github.com/nasqret/langton/issues", conversations),
     ("Hexagon", "https://hexagonmath.org/search?q=Langton", hexagon),
     ("aiXiv problem page", "https://aixiv.online/problems/langtons-ant-highway-conjecture", aixiv),
     ("Wolfram Community", "https://community.wolfram.com/t/langtons-ant-the-expanding-spiral-seed-is-down-to-236-black-squares/28919", wolfram),
@@ -267,6 +288,9 @@ def sweep(leads, seen, record, full=False):
                 # A repository is news when it holds a proved start under 100, or is about this question.
                 if not lead and not best and not RESULT.search(x["text"]):
                     continue
+            mentions = [int(n) for n in COUNT.findall(x["text"]) if 4 <= int(n) < record]
+            if x.get("elsewhere") and not best and not mentions:         # talk about the ant, but no start in it
+                continue
             better = best and best < ((lead or {}).get("best") or 100)
             # Known repositories with results: report every change, somebody has to read it.
             again = bool(lead and x.get("repo") and lead["status"] != "ignored" and lead.get("best") and x["when"] > lead["seen"])
@@ -274,7 +298,6 @@ def sweep(leads, seen, record, full=False):
                 continue
             if again and not better:
                 best, board = lead["best"], None
-            mentions = [int(n) for n in COUNT.findall(x["text"]) if 4 <= int(n) < record]
             fresh = {"url": x["url"], "title": x["title"], "source": name, "seen": now.isoformat().replace("+00:00", "Z"),
                      "status": "new", "best": best}
             if again:

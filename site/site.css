@@ -213,6 +213,7 @@ main > .details { padding-top: 56px; }
 .invite { background: var(--sign); color: #fff; border-radius: 18px; padding: 24px 28px 24px; box-shadow: inset 0 0 0 4px var(--sign), inset 0 0 0 7px #fff; }
 .invite h3 { font-size: 1.6rem; font-weight: 800; }
 .invite p { margin-top: 8px; }
+.invite p:not(.row) a { color: #fff; }
 .invite .row { margin-top: 16px; }
 .invite .go { background: var(--works); border: 0; border-radius: 7px; color: #1d1f20; text-decoration: none; }
 .invite .go:hover { background: #ffc931; }

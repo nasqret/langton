@@ -21,6 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA, SITE = ROOT / "data", ROOT / "site"
 REPO = "https://github.com/nasqret/langton"
+THREAD = REPO + "/issues/1"                 # where everybody can talk
 FACING = ["north", "east", "south", "west"]
 WORDS = ("Zero One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve Thirteen "
          "Fourteen Fifteen Sixteen Seventeen Eighteen Nineteen Twenty").split()
@@ -284,7 +285,10 @@ def road(rows, boards, people):
             f'  <div class="invite"><h3>These {free} {smaller} free</h3>'
             f"<p>Nobody has published a start with 4 to {best - 1} black squares that avoids the highway, or a proof that there is none. "
             f"Find one and the place carries your name.</p>"
-            f'<p class="row"><a class="go" href="#check">Check your start</a><a class="go" href="{REPO}/issues/new">Send it to us on GitHub</a></p></div></div>\n'
+            f"<p>Two hints: it does not fit into a 4 × 4 square together with the ant ({link(people['boersma']['links'][0][1], 'proof')}). "
+            f"With six squares or fewer, it does not fit into the 11 × 11 box around the ant ({link(people['tomarigi']['links'][0][1], 'proof')}).</p>"
+            f'<p class="row"><a class="go" href="#check">Check your start</a><a class="go" href="{REPO}/issues/new">Send it to us on GitHub</a>'
+            f'<a class="go" href="{THREAD}">Talk to the others</a></p></div></div>\n'
             f'  <ol class="slots near">{near}</ol>')
 
 
@@ -414,7 +418,7 @@ def page(boards, people, private):
         "firsts_text": firsts_text(rows_n), "road": road(rows_n, boards, people), "groups": groups(rows_n, people),
         "low": rows_n[0]["count"], "high": rows_n[-1]["count"],
         "compare": compare(boards), "twelve_title": twelve_title, "twelve": thumbs, "race_title": title, "race": rows,
-        "people": people_list(people), "links": links(), "repo": REPO,
+        "people": people_list(people), "links": links(), "repo": REPO, "thread": THREAD,
         "fold_board": small["id"], "fold_count": small["count"],
         "footer_links": " ".join([link(REPO, "Source and data"), link("data/boards.json", "All starts as JSON"),
                                   link(f"{REPO}/blob/main/tools/fold.py", "The checking program")]),

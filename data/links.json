@@ -1,38 +1,204 @@
 {
  "groups": [
-  {"title": "Papers on starts without a highway", "links": [
-   ["Gundersen, Langton's ant need not build a highway", "https://hexagonmath.org/abs/2612.04270v1", "741 squares, 19 December 2026"],
-   ["Morihara, Two smaller seeds for the expanding spiral", "https://hexagonmath.org/abs/2612.04807v1", "385 and 487 squares, 20 December"],
-   ["Muller, Growing spirals for Langton's ant", "https://hexagonmath.org/abs/2612.05796v1", "Other outlines and an infinite family, 22 December"],
-   ["Cao Hu, Langton's ant and a non-periodic turn sequence", "https://hexagonmath.org/abs/2612.05791v1", "Independent re-check, 22 December"],
-   ["Naskręcki, An 18-square non-highway seed", "https://hexagonmath.org/abs/2612.06705v1", "18 squares, 23 December"],
-   ["Cai, Twelve black squares suffice", "https://hexagonmath.org/abs/2612.06991v1", "12 squares, 24 December"]
-  ]},
-  {"title": "Code and formal proofs", "links": [
-   ["404RubberDuck/langton-ant", "https://github.com/404RubberDuck/langton-ant", "First example, Lean 4 with Mathlib"],
-   ["gtjmpaamgdgtpdj/langton-ant-97", "https://github.com/gtjmpaamgdgtpdj/langton-ant-97", "97 squares, Lean 4 without libraries"],
-   ["Peiyuan-Cai/langton-ant-spiral-12", "https://github.com/Peiyuan-Cai/langton-ant-spiral-12", "12 squares, Lean 4 without libraries"],
-   ["Peiyuan-Cai/langton-ant-spiral", "https://github.com/Peiyuan-Cai/langton-ant-spiral", "173 down to 116 squares, with search history"],
-   ["SyntaxDavi/langtons-ant-spirals", "https://github.com/SyntaxDavi/langtons-ant-spirals", "Boards and Python certificates"],
-   ["hggy6frdch-hue/langton-ant-231", "https://github.com/hggy6frdch-hue/langton-ant-231", "231, 221 and 220 squares"]
-  ]},
-  {"title": "Small starts that do reach the highway", "links": [
-   ["Two black squares, anywhere", "https://imfinn.github.io/langton-ant/two-black/", "Illustrated guide to a Lean proof"],
-   ["Mutsu-Saki-841/Langton-Highway", "https://github.com/Mutsu-Saki-841/Langton-Highway", "Three black squares, a two-volume study"],
-   ["To-marigi/langtons-ant-highway", "https://github.com/To-marigi/langtons-ant-highway", "Census of small centred patterns"]
-  ]},
-  {"title": "Discussion", "links": [
-   ["Wolfram Community thread", "https://community.wolfram.com/t/langtons-ant-the-expanding-spiral-seed-is-down-to-236-black-squares/28919", "Running updates by Kawaguchi and Cai"],
-   ["The 18-square announcement on X", "https://x.com/nasqret/status/2135825011575304242", "With the reply that gave 15"],
-   ["aiXiv problem page", "https://aixiv.online/problems/langtons-ant-highway-conjecture", "Statement and submitted solutions"],
-   ["The highway conjecture on VibeMathed", "https://vibemathed.com/problem/langton-s-ant-highway-conjecture", "An independent look at the first counterexample, 20 December"]
-  ]},
-  {"title": "Background", "links": [
-   ["Langton, Studying artificial life with cellular automata", "https://doi.org/10.1016/0167-2789(86)90237-X", "1986, where the ant comes from"],
-   ["Bunimovich and Troubetzkoy, Recurrence properties of Lorentz lattice gas cellular automata", "https://doi.org/10.1007/BF01049035", "1992, the path is never bounded"],
-   ["Gajardo, Moreira and Goles, Complexity of Langton's ant", "https://arxiv.org/abs/nlin/0306022", "2002, the ant can compute"],
-   ["Lutfalla, growing rectangles for other turning rules", "https://arxiv.org/abs/2505.05426", "2025, an idea behind the spiral"],
-   ["Langton's ant on Wikipedia", "https://en.wikipedia.org/wiki/Langton%27s_ant", "Overview"]
-  ]}
+  {
+   "title": "Papers on starts without a highway",
+   "links": [
+    [
+     "Gundersen, Langton's ant need not build a highway",
+     "https://hexagonmath.org/abs/2612.04270v1",
+     "741 squares, 19 December 2026"
+    ],
+    [
+     "Morihara, Two smaller seeds for the expanding spiral",
+     "https://hexagonmath.org/abs/2612.04807v1",
+     "385 and 487 squares, 20 December"
+    ],
+    [
+     "Muller, Growing spirals for Langton's ant",
+     "https://hexagonmath.org/abs/2612.05796v1",
+     "Other outlines and an infinite family, 22 December"
+    ],
+    [
+     "Cao Hu, Langton's ant and a non-periodic turn sequence",
+     "https://hexagonmath.org/abs/2612.05791v1",
+     "Independent re-check, 22 December"
+    ],
+    [
+     "Naskręcki, An 18-square non-highway seed",
+     "https://hexagonmath.org/abs/2612.06705v1",
+     "18 squares, 23 December"
+    ],
+    [
+     "Cai, Twelve black squares suffice",
+     "https://hexagonmath.org/abs/2612.06991v1",
+     "12 squares, 24 December"
+    ]
+   ]
+  },
+  {
+   "title": "Code and formal proofs",
+   "links": [
+    [
+     "404RubberDuck/langton-ant",
+     "https://github.com/404RubberDuck/langton-ant",
+     "First example, Lean 4 with Mathlib"
+    ],
+    [
+     "gtjmpaamgdgtpdj/langton-ant-97",
+     "https://github.com/gtjmpaamgdgtpdj/langton-ant-97",
+     "97 squares, Lean 4 without libraries"
+    ],
+    [
+     "Peiyuan-Cai/langton-ant-spiral-12",
+     "https://github.com/Peiyuan-Cai/langton-ant-spiral-12",
+     "12 squares, Lean 4 without libraries"
+    ],
+    [
+     "Peiyuan-Cai/langton-ant-spiral",
+     "https://github.com/Peiyuan-Cai/langton-ant-spiral",
+     "173 down to 116 squares, with search history"
+    ],
+    [
+     "SyntaxDavi/langtons-ant-spirals",
+     "https://github.com/SyntaxDavi/langtons-ant-spirals",
+     "Boards and Python certificates"
+    ],
+    [
+     "hggy6frdch-hue/langton-ant-231",
+     "https://github.com/hggy6frdch-hue/langton-ant-231",
+     "231, 221 and 220 squares"
+    ]
+   ]
+  },
+  {
+   "title": "Small starts that do reach the highway",
+   "links": [
+    [
+     "kehao95/langtons-ant-core",
+     "https://github.com/kehao95/langtons-ant-core",
+     "One black square, and a series of papers on the ant"
+    ],
+    [
+     "Two black squares, anywhere",
+     "https://imfinn.github.io/langton-ant/two-black/",
+     "Illustrated guide to a Lean proof"
+    ],
+    [
+     "Mutsu-Saki-841/Langton-Highway",
+     "https://github.com/Mutsu-Saki-841/Langton-Highway",
+     "Three black squares, a two-volume study"
+    ],
+    [
+     "To-marigi/langtons-ant-highway",
+     "https://github.com/To-marigi/langtons-ant-highway",
+     "Up to six black squares in the 11 × 11 box around the ant"
+    ],
+    [
+     "oliverboersma/langtons-ant-4x4",
+     "https://github.com/oliverboersma/langtons-ant-4x4",
+     "Everything inside a 4 × 4 square, in Lean"
+    ]
+   ]
+  },
+  {
+   "title": "More research on the ant",
+   "links": [
+    [
+     "NovaNine/claude-langtons-ant",
+     "https://github.com/NovaNine/claude-langtons-ant",
+     "Patterns that delay the highway for millions of steps"
+    ],
+    [
+     "barislabs/langtons-ant-unbounded",
+     "https://github.com/barislabs/langtons-ant-unbounded",
+     "The ant never stays in a bounded area, in Lean"
+    ],
+    [
+     "Aether-254/langtonsant",
+     "https://github.com/Aether-254/langtonsant",
+     "The periods that a highway can have, in Lean"
+    ],
+    [
+     "Un-Abel-Ian-One/langtons-ant-lean",
+     "https://github.com/Un-Abel-Ian-One/langtons-ant-lean",
+     "Highways, groups and undecidability, in Lean"
+    ],
+    [
+     "josh150/langton-separated-clocks",
+     "https://github.com/josh150/langton-separated-clocks",
+     "Clocks that bound how long an ant can stay in a square"
+    ],
+    [
+     "timClicks/turmite-autoresearch",
+     "https://github.com/timClicks/turmite-autoresearch",
+     "How ants with other rules grow"
+    ],
+    [
+     "lcww1/turmite-highway-atlas",
+     "https://github.com/lcww1/turmite-highway-atlas",
+     "Highways of ants with other rules"
+    ]
+   ]
+  },
+  {
+   "title": "Discussion",
+   "links": [
+    [
+     "Hello to everyone who works on the ant",
+     "https://github.com/nasqret/langton/issues/1",
+     "Our open thread on GitHub. Please join in"
+    ],
+    [
+     "Wolfram Community thread",
+     "https://community.wolfram.com/t/langtons-ant-the-expanding-spiral-seed-is-down-to-236-black-squares/28919",
+     "Running updates by Kawaguchi and Cai"
+    ],
+    [
+     "The 18-square announcement on X",
+     "https://x.com/nasqret/status/2135825011575304242",
+     "With the reply that gave 15"
+    ],
+    [
+     "aiXiv problem page",
+     "https://aixiv.online/problems/langtons-ant-highway-conjecture",
+     "Statement and submitted solutions"
+    ],
+    [
+     "The highway conjecture on VibeMathed",
+     "https://vibemathed.com/problem/langton-s-ant-highway-conjecture",
+     "An independent look at the first counterexample, 20 December"
+    ]
+   ]
+  },
+  {
+   "title": "Background",
+   "links": [
+    [
+     "Langton, Studying artificial life with cellular automata",
+     "https://doi.org/10.1016/0167-2789(86)90237-X",
+     "1986, where the ant comes from"
+    ],
+    [
+     "Bunimovich and Troubetzkoy, Recurrence properties of Lorentz lattice gas cellular automata",
+     "https://doi.org/10.1007/BF01049035",
+     "1992, the path is never bounded"
+    ],
+    [
+     "Gajardo, Moreira and Goles, Complexity of Langton's ant",
+     "https://arxiv.org/abs/nlin/0306022",
+     "2002, the ant can compute"
+    ],
+    [
+     "Lutfalla, growing rectangles for other turning rules",
+     "https://arxiv.org/abs/2505.05426",
+     "2025, an idea behind the spiral"
+    ],
+    [
+     "Langton's ant on Wikipedia",
+     "https://en.wikipedia.org/wiki/Langton%27s_ant",
+     "Overview"
+    ]
+   ]
+  }
  ]
 }

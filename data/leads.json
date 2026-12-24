@@ -1,6 +1,23 @@
 {
  "leads": [
   {
+   "url": "https://github.com/mzac/ttywall/issues/89",
+   "title": "Issue by mzac in mzac/ttywall",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-24T13:27:29Z",
+   "status": "ignored",
+   "best": null,
+   "mentions": 4
+  },
+  {
+   "url": "https://aixiv.online/abs/2612.10002",
+   "title": "Twelve black squares suffice for Langton's ant to avoid the highway",
+   "source": "aiXiv problem page",
+   "seen": "2026-12-24T13:27:29Z",
+   "status": "reviewed",
+   "best": 12
+  },
+  {
    "url": "https://github.com/gtjmpaamgdgtpdj/langton-ant-97",
    "title": "gtjmpaamgdgtpdj/langton-ant-97",
    "source": "GitHub repositories",

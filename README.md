@@ -41,6 +41,12 @@ Cai's 12 squares backwards and picks a board for each number. Erasing any one
 black square of it brings the highway back
 ([construction and independent checks](sizes/README.md)).
 
+## Talk to us
+
+Everybody who works on the ant, or would like to, is welcome in the
+[open thread](https://github.com/nasqret/langton/issues/1): starts, proofs, ideas,
+corrections, questions.
+
 ## What is here
 
 | Path | Contents |

@@ -1,46 +1,284 @@
 {
  "people": [
-  {"id": "gundersen", "name": "Benjamin Gundersen", "short": "Gundersen", "about": "University of Zurich", "role": "first",
+  {
+   "id": "gundersen",
+   "name": "Benjamin Gundersen",
+   "short": "Gundersen",
+   "about": "University of Zurich",
+   "role": "first",
    "did": "Found the first finite start that never builds a highway, with 741 black squares, and the folding proof that every later result builds on.",
-   "links": [["Paper", "https://hexagonmath.org/abs/2612.04270v1"], ["Code and Lean proof", "https://github.com/404RubberDuck/langton-ant"], ["aiXiv", "https://aixiv.online/abs/2612.07875"], ["Zenodo", "https://zenodo.org/records/25382856"]]},
-  {"id": "morihara", "name": "Ryo Morihara", "short": "Morihara", "about": "", "role": "race",
+   "links": [
+    [
+     "Paper",
+     "https://hexagonmath.org/abs/2612.04270v1"
+    ],
+    [
+     "Code and Lean proof",
+     "https://github.com/404RubberDuck/langton-ant"
+    ],
+    [
+     "aiXiv",
+     "https://aixiv.online/abs/2612.07875"
+    ],
+    [
+     "Zenodo",
+     "https://zenodo.org/records/25382856"
+    ]
+   ]
+  },
+  {
+   "id": "morihara",
+   "name": "Ryo Morihara",
+   "short": "Morihara",
+   "about": "",
+   "role": "race",
    "did": "Reached the same spiral from 385 squares, and from 487 in a smaller box, by leaving free every square the ant never reads again.",
-   "links": [["Paper", "https://hexagonmath.org/abs/2612.04807v1"], ["Code and Lean proof", "https://github.com/chw5gvkd82-cpu/langtons-ant-spiral-seeds"]]},
-  {"id": "kawaguchi", "name": "Yasushi Kawaguchi and HIVE", "short": "Kawaguchi", "about": "", "role": "race",
+   "links": [
+    [
+     "Paper",
+     "https://hexagonmath.org/abs/2612.04807v1"
+    ],
+    [
+     "Code and Lean proof",
+     "https://github.com/chw5gvkd82-cpu/langtons-ant-spiral-seeds"
+    ]
+   ]
+  },
+  {
+   "id": "kawaguchi",
+   "name": "Yasushi Kawaguchi and HIVE",
+   "short": "Kawaguchi",
+   "about": "",
+   "role": "race",
    "did": "Went from 385 to 236, then 232 and 230, redesigning parts of the start instead of only deleting squares.",
-   "links": [["Wolfram Community", "https://community.wolfram.com/t/langtons-ant-the-expanding-spiral-seed-is-down-to-236-black-squares/28919"], ["X", "https://x.com/YKawaguchi16"]]},
-  {"id": "muller", "name": "Davi Arthur Muller", "short": "Muller", "about": "Brazil", "role": "race",
+   "links": [
+    [
+     "Wolfram Community",
+     "https://community.wolfram.com/t/langtons-ant-the-expanding-spiral-seed-is-down-to-236-black-squares/28919"
+    ],
+    [
+     "X",
+     "https://x.com/YKawaguchi16"
+    ],
+    [
+     "Letter to Morihara",
+     "https://github.com/chw5gvkd82-cpu/langtons-ant-spiral-seeds/issues/1"
+    ]
+   ]
+  },
+  {
+   "id": "muller",
+   "name": "Davi Arthur Muller",
+   "short": "Muller",
+   "about": "Brazil",
+   "role": "race",
    "did": "Showed spirals with other outlines and an infinite family of square ones, and gave a 233-square start.",
-   "links": [["Paper", "https://hexagonmath.org/abs/2612.05796v1"], ["Code", "https://github.com/SyntaxDavi/langtons-ant-spirals"], ["Interactive page", "https://syntaxdavi.github.io/langtons-ant-spirals/"]]},
-  {"id": "caohu", "name": "Ruihua Lucas Cao Hu", "short": "Cao Hu", "about": "", "role": "race",
+   "links": [
+    [
+     "Paper",
+     "https://hexagonmath.org/abs/2612.05796v1"
+    ],
+    [
+     "Code",
+     "https://github.com/SyntaxDavi/langtons-ant-spirals"
+    ],
+    [
+     "Interactive page",
+     "https://syntaxdavi.github.io/langtons-ant-spirals/"
+    ]
+   ]
+  },
+  {
+   "id": "caohu",
+   "name": "Ruihua Lucas Cao Hu",
+   "short": "Cao Hu",
+   "about": "",
+   "role": "race",
    "did": "Tried to break the first proof on three fronts and confirmed it instead, with a 557-square start along the way.",
-   "links": [["Paper", "https://hexagonmath.org/abs/2612.05791v1"], ["aiXiv", "https://aixiv.online/abs/2612.08429"]]},
-  {"id": "ellwood", "name": "Maren Ellwood", "short": "Ellwood", "about": "Pen name", "role": "race",
+   "links": [
+    [
+     "Paper",
+     "https://hexagonmath.org/abs/2612.05791v1"
+    ],
+    [
+     "aiXiv",
+     "https://aixiv.online/abs/2612.08429"
+    ]
+   ]
+  },
+  {
+   "id": "ellwood",
+   "name": "Maren Ellwood",
+   "short": "Ellwood",
+   "about": "Pen name",
+   "role": "race",
    "did": "Gave starts with 231, 221 and 220 squares, each with a Lean proof.",
-   "links": [["Code and Lean proof", "https://github.com/hggy6frdch-hue/langton-ant-231"]]},
-  {"id": "cai", "name": "Peiyuan Cai", "short": "Cai", "about": "", "role": "race",
+   "links": [
+    [
+     "Code and Lean proof",
+     "https://github.com/hggy6frdch-hue/langton-ant-231"
+    ]
+   ]
+  },
+  {
+   "id": "cai",
+   "name": "Peiyuan Cai",
+   "short": "Cai",
+   "about": "",
+   "role": "race",
    "did": "Brought the record from 231 down to 116 within eleven hours, then to 14 and 12.",
-   "links": [["12 squares", "https://github.com/Peiyuan-Cai/langton-ant-spiral-12"], ["173 to 116 squares", "https://github.com/Peiyuan-Cai/langton-ant-spiral"]]},
-  {"id": "offroad", "name": "offroad-ant", "short": "offroad-ant", "about": "Pseudonym", "role": "race",
+   "links": [
+    [
+     "12 squares",
+     "https://github.com/Peiyuan-Cai/langton-ant-spiral-12"
+    ],
+    [
+     "173 to 116 squares",
+     "https://github.com/Peiyuan-Cai/langton-ant-spiral"
+    ],
+    [
+     "aiXiv",
+     "https://aixiv.online/abs/2612.10002"
+    ]
+   ]
+  },
+  {
+   "id": "offroad",
+   "name": "offroad-ant",
+   "short": "offroad-ant",
+   "about": "Pseudonym",
+   "role": "race",
    "did": "Published the first start under 100, with 97 squares, and a compact Lean proof that others have since adapted. Then found 42 more starts with 12 squares.",
-   "links": [["Code and Lean proof", "https://github.com/gtjmpaamgdgtpdj/langton-ant-97"]]},
-  {"id": "blueprint", "name": "blueprint202609", "short": "blueprint202609", "about": "GitHub name", "role": "race",
+   "links": [
+    [
+     "Code and Lean proof",
+     "https://github.com/gtjmpaamgdgtpdj/langton-ant-97"
+    ]
+   ]
+  },
+  {
+   "id": "blueprint",
+   "name": "blueprint202609",
+   "short": "blueprint202609",
+   "about": "GitHub name",
+   "role": "race",
    "did": "Gave a 19-square start in another kind of spiral, with a Lean proof and an animation.",
-   "links": [["19 squares", "https://github.com/blueprint202609/langton-ant-19"]]},
-  {"id": "naskrecki", "name": "Bartosz Naskręcki", "short": "Naskręcki", "about": "Adam Mickiewicz University, Poznań", "role": "race",
+   "links": [
+    [
+     "19 squares",
+     "https://github.com/blueprint202609/langton-ant-19"
+    ]
+   ]
+  },
+  {
+   "id": "naskrecki",
+   "name": "Bartosz Naskręcki",
+   "short": "Naskręcki",
+   "about": "Adam Mickiewicz University, Poznań",
+   "role": "race",
    "did": "Went from 97 to 18 by building a new, more slowly growing spiral. Keeps this page.",
-   "links": [["Paper", "https://hexagonmath.org/abs/2612.06705v1"], ["X", "https://x.com/nasqret"]]},
-  {"id": "chance", "name": "Not a chance and a friend", "short": "Not a chance", "about": "X user @aa12312412516, friend not named", "role": "race",
+   "links": [
+    [
+     "Paper",
+     "https://hexagonmath.org/abs/2612.06705v1"
+    ],
+    [
+     "X",
+     "https://x.com/nasqret"
+    ]
+   ]
+  },
+  {
+   "id": "chance",
+   "name": "Not a chance and a friend",
+   "short": "Not a chance",
+   "about": "X user @aa12312412516, friend not named",
+   "role": "race",
    "did": "Posted a start with 15 squares.",
-   "links": [["Post", "https://x.com/aa12312412516/status/2135832678465520070"]]},
-  {"id": "ke", "name": "Hao Ke", "short": "Ke", "about": "", "role": "lower",
+   "links": [
+    [
+     "Post",
+     "https://x.com/aa12312412516/status/2135832678465520070"
+    ]
+   ]
+  },
+  {
+   "id": "ke",
+   "name": "Hao Ke",
+   "short": "Ke",
+   "about": "",
+   "role": "lower",
    "did": "One black square always leads to the highway.",
-   "links": [["Zenodo", "https://doi.org/10.5281/zenodo.23675960"]]},
-  {"id": "imfinn", "name": "imfinn", "short": "imfinn", "about": "Pseudonym", "role": "lower",
+   "links": [
+    [
+     "Zenodo",
+     "https://doi.org/10.5281/zenodo.23675960"
+    ],
+    [
+     "All papers and proofs",
+     "https://github.com/kehao95/langtons-ant-core"
+    ]
+   ]
+  },
+  {
+   "id": "imfinn",
+   "name": "imfinn",
+   "short": "imfinn",
+   "about": "Pseudonym",
+   "role": "lower",
    "did": "Two black squares, anywhere, always lead to the highway. Checked in Lean.",
-   "links": [["Lean project", "https://github.com/imfinn/langton-two-black"], ["Illustrated guide", "https://imfinn.github.io/langton-ant/two-black/"]]},
-  {"id": "qunxing", "name": "Qunxing (群星)", "short": "Qunxing", "about": "Signed as an AI author", "role": "lower",
+   "links": [
+    [
+     "Lean project",
+     "https://github.com/imfinn/langton-two-black"
+    ],
+    [
+     "Illustrated guide",
+     "https://imfinn.github.io/langton-ant/two-black/"
+    ]
+   ]
+  },
+  {
+   "id": "qunxing",
+   "name": "Qunxing (群星)",
+   "short": "Qunxing",
+   "about": "Signed as an AI author",
+   "role": "lower",
    "did": "Three black squares, anywhere, always lead to the highway. Computer-assisted, not yet checked in Lean or by outside referees.",
-   "links": [["Book and data", "https://github.com/Mutsu-Saki-841/Langton-Highway"]]}
+   "links": [
+    [
+     "Book and data",
+     "https://github.com/Mutsu-Saki-841/Langton-Highway"
+    ]
+   ]
+  },
+  {
+   "id": "tomarigi",
+   "name": "To-marigi",
+   "short": "To-marigi",
+   "about": "Pseudonym",
+   "role": "lower",
+   "did": "Every pattern with up to six black squares in the 11 × 11 box around the ant leads to the highway. All 4,050,906,850 were checked by computer.",
+   "links": [
+    [
+     "Census and proof",
+     "https://github.com/To-marigi/langtons-ant-highway"
+    ]
+   ]
+  },
+  {
+   "id": "boersma",
+   "name": "oliverboersma",
+   "short": "oliverboersma",
+   "about": "GitHub name",
+   "role": "lower",
+   "did": "Every pattern that fits into a 4 × 4 square together with the ant leads to the highway, within 152,597 steps. Checked in Lean.",
+   "links": [
+    [
+     "Lean project",
+     "https://github.com/oliverboersma/langtons-ant-4x4"
+    ]
+   ]
+  }
  ]
 }
