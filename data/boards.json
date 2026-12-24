@@ -4018,6 +4018,99 @@
     }
    ],
    "licence": "MIT"
+  },
+  {
+   "id": "16",
+   "count": 16,
+   "visibility": "public",
+   "ant": [
+    0,
+    0
+   ],
+   "heading": 0,
+   "black": [
+    [
+     -2,
+     1
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     1,
+     11
+    ],
+    [
+     2,
+     -14
+    ],
+    [
+     2,
+     -3
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     11
+    ],
+    [
+     4,
+     -23
+    ],
+    [
+     4,
+     10
+    ],
+    [
+     5,
+     -12
+    ],
+    [
+     5,
+     -6
+    ],
+    [
+     6,
+     -7
+    ],
+    [
+     7,
+     -22
+    ],
+    [
+     9,
+     -2
+    ],
+    [
+     9,
+     4
+    ],
+    [
+     11,
+     -1
+    ]
+   ],
+   "people": [
+    "naskrecki"
+   ],
+   "credit": "Bartosz Naskręcki",
+   "published": "2026-12-24T12:39:39Z",
+   "where": "this page",
+   "source": "https://nasqret.github.io/langton/#16",
+   "tools": "OpenAI Codex",
+   "story": "Found by a computer search run with OpenAI Codex. It shares 11 squares with the 12-square start by offroad-ant.",
+   "proofs": [],
+   "links": [
+    {
+     "label": "Data file",
+     "url": "https://github.com/nasqret/langton/blob/main/data/certificates/16.json"
+    }
+   ],
+   "licence": "BSD Zero Clause License"
   }
  ]
 }

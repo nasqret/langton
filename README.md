@@ -18,6 +18,7 @@ black squares, with credits, pictures, animations and links, and checks each one
 | 12 | [offroad-ant](https://github.com/gtjmpaamgdgtpdj/langton-ant-97) | 2026-12-24 09:35 |
 | 14 | [Peiyuan Cai](https://github.com/Peiyuan-Cai/langton-ant-spiral-12#how-we-got-from-fourteen-to-twelve) | 2026-12-24 03:06 |
 | 15 | [Not a chance and a friend](https://x.com/aa12312412516/status/2135832678465520070) | 2026-12-23 20:13 |
+| 16 | [Bartosz Naskręcki](https://nasqret.github.io/langton/#16) | 2026-12-24 12:39 |
 | 18 | [Bartosz Naskręcki](https://hexagonmath.org/abs/2612.06705v1) | 2026-12-23 19:38 |
 | 19 | [blueprint202609](https://github.com/blueprint202609/langton-ant-19) | 2026-12-24 07:48 |
 | 97 | [offroad-ant](https://github.com/gtjmpaamgdgtpdj/langton-ant-97) | 2026-12-23 11:48 |
