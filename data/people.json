@@ -221,6 +221,20 @@
    ]
   },
   {
+   "id": "aether",
+   "name": "Aether-254",
+   "short": "Aether-254",
+   "about": "GitHub name",
+   "role": "lower",
+   "did": "Gave a separate Lean proof for one black square. Also showed that no finite start ends on a highway with a period below 138 other than the known one of 104 steps.",
+   "links": [
+    [
+     "Lean project",
+     "https://github.com/Aether-254/langtonsant"
+    ]
+   ]
+  },
+  {
    "id": "imfinn",
    "name": "imfinn",
    "short": "imfinn",
