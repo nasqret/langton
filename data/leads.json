@@ -1,67 +1,20 @@
 {
  "leads": [
   {
-   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8037935553",
-   "title": "Answer by Aether-254 in our repository",
-   "source": "GitHub issues and answers to us",
-   "seen": "2026-12-24T15:33:35Z",
-   "status": "new",
-   "best": null
-  },
-  {
-   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8037875070",
-   "title": "Answer by NovaNine in our repository",
-   "source": "GitHub issues and answers to us",
-   "seen": "2026-12-24T15:33:35Z",
-   "status": "new",
-   "best": null
-  },
-  {
-   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8037648288",
-   "title": "Answer by josh150 in our repository",
-   "source": "GitHub issues and answers to us",
-   "seen": "2026-12-24T15:22:41Z",
-   "status": "reviewed",
-   "best": null
-  },
-  {
-   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8037612925",
-   "title": "Answer by Aether-254 in our repository",
-   "source": "GitHub issues and answers to us",
-   "seen": "2026-12-24T15:22:41Z",
-   "status": "reviewed",
-   "best": null
-  },
-  {
-   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8036890525",
-   "title": "Answer by SyntaxDavi in our repository",
-   "source": "GitHub issues and answers to us",
-   "seen": "2026-12-24T14:54:50Z",
-   "status": "reviewed",
-   "best": null
-  },
-  {
-   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8036487381",
-   "title": "Answer by josh150 in our repository",
-   "source": "GitHub issues and answers to us",
-   "seen": "2026-12-24T14:43:52Z",
-   "status": "reviewed",
-   "best": null
-  },
-  {
-   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8035113876",
-   "title": "Answer by Aether-254 in our repository",
-   "source": "GitHub issues and answers to us",
-   "seen": "2026-12-24T14:11:45Z",
-   "status": "reviewed",
-   "best": null
-  },
-  {
    "url": "https://github.com/Aether-254/langtonsant",
    "title": "Aether-254/langtonsant",
    "source": "GitHub repositories",
-   "seen": "2026-12-24T13:48:36Z",
-   "status": "reviewed",
+   "seen": "2026-12-24T16:13:48Z",
+   "status": "new",
+   "best": 12,
+   "changed": "2026-12-24T16:02:33Z"
+  },
+  {
+   "url": "https://github.com/barislabs/langtons-ant-highway-certificates",
+   "title": "barislabs/langtons-ant-highway-certificates",
+   "source": "GitHub repositories",
+   "seen": "2026-12-24T16:13:48Z",
+   "status": "new",
    "best": 12,
    "board": {
     "black": [
@@ -120,6 +73,86 @@
     ],
     "heading": 0
    }
+  },
+  {
+   "url": "https://github.com/hggy6frdch-hue/langton-wall-memory",
+   "title": "hggy6frdch-hue/langton-wall-memory",
+   "source": "GitHub repositories",
+   "seen": "2026-12-24T16:13:48Z",
+   "status": "new",
+   "best": 19
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8038916464",
+   "title": "Answer by Aether-254 in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-24T16:13:48Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8038784109",
+   "title": "Answer by barislabs in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-24T16:13:48Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8037935553",
+   "title": "Answer by Aether-254 in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-24T15:33:35Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8037875070",
+   "title": "Answer by NovaNine in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-24T15:33:35Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8037648288",
+   "title": "Answer by josh150 in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-24T15:22:41Z",
+   "status": "reviewed",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8037612925",
+   "title": "Answer by Aether-254 in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-24T15:22:41Z",
+   "status": "reviewed",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8036890525",
+   "title": "Answer by SyntaxDavi in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-24T14:54:50Z",
+   "status": "reviewed",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8036487381",
+   "title": "Answer by josh150 in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-24T14:43:52Z",
+   "status": "reviewed",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8035113876",
+   "title": "Answer by Aether-254 in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-24T14:11:45Z",
+   "status": "reviewed",
+   "best": null
   },
   {
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8034676686",
