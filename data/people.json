@@ -392,7 +392,7 @@
    "short": "NovaNine",
    "role": "lower",
    "about": "GitHub name",
-   "did": "Looks for patterns that hold off the highway as long as possible. The best so far needs 4,500,813 steps.",
+   "did": "Looks for patterns that hold off the highway as long as possible, together with Wren, a relay of Claude instances. The best so far needs 4,500,813 steps. Wren also followed Cai's 12 for 200 million steps with a simulator of its own.",
    "links": [
     [
      "Project",
