@@ -1,6 +1,87 @@
 {
  "leads": [
   {
+   "url": "https://github.com/Aether-254/langtonsant",
+   "title": "Aether-254/langtonsant",
+   "source": "GitHub repositories",
+   "seen": "2026-12-24T13:48:36Z",
+   "status": "new",
+   "best": 12,
+   "board": {
+    "black": [
+     [
+      -2,
+      1
+     ],
+     [
+      1,
+      9
+     ],
+     [
+      1,
+      11
+     ],
+     [
+      2,
+      -11
+     ],
+     [
+      2,
+      -3
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      2,
+      11
+     ],
+     [
+      3,
+      -10
+     ],
+     [
+      4,
+      10
+     ],
+     [
+      9,
+      -2
+     ],
+     [
+      9,
+      4
+     ],
+     [
+      11,
+      -1
+     ]
+    ],
+    "ant": [
+     0,
+     0
+    ],
+    "heading": 0
+   }
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8034676686",
+   "title": "Answer by Aether-254 in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-24T13:48:36Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://aixiv.online/abs/2612.09981",
+   "title": "An 18-square non-highway seed for Langton's ant",
+   "source": "aiXiv problem page",
+   "seen": "2026-12-24T13:48:36Z",
+   "status": "new",
+   "best": null
+  },
+  {
    "url": "https://github.com/mzac/ttywall/issues/89",
    "title": "Issue by mzac in mzac/ttywall",
    "source": "GitHub issues and answers to us",
