@@ -28,5 +28,6 @@
   {"count": 18, "who": "naskrecki", "time": "2026-12-23T19:38:14Z", "url": "https://hexagonmath.org/abs/2612.06705v1", "where": "Hexagon", "note": "", "record": true},
   {"count": 15, "who": "chance", "time": "2026-12-23T20:13:25Z", "url": "https://x.com/aa12312412516/status/2135831160525852831", "where": "X", "note": "The author says it was found the day before", "record": true},
   {"count": 14, "who": "cai", "time": "2026-12-24T03:06:45Z", "url": "https://github.com/Peiyuan-Cai/langton-ant-spiral-12#how-we-got-from-fourteen-to-twelve", "where": "GitHub", "note": "Published together with 12", "record": false},
-  {"count": 12, "who": "cai", "time": "2026-12-24T03:06:45Z", "url": "https://github.com/Peiyuan-Cai/langton-ant-spiral-12", "where": "GitHub", "note": "", "record": true}
+  {"count": 12, "who": "cai", "time": "2026-12-24T03:06:45Z", "url": "https://github.com/Peiyuan-Cai/langton-ant-spiral-12", "where": "GitHub", "note": "", "record": true},
+  {"count": 19, "who": "blueprint", "time": "2026-12-24T07:48:50Z", "url": "https://github.com/blueprint202609/langton-ant-19", "where": "GitHub", "note": "Another kind of spiral", "record": false}
 ]}

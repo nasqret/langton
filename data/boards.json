@@ -387,6 +387,117 @@
    "licence": "CC BY 4.0"
   },
   {
+   "id": "19",
+   "count": 19,
+   "visibility": "public",
+   "ant": [
+    0,
+    0
+   ],
+   "heading": 0,
+   "black": [
+    [
+     0,
+     6
+    ],
+    [
+     1,
+     -2
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     -5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     5,
+     13
+    ],
+    [
+     6,
+     -2
+    ],
+    [
+     6,
+     10
+    ],
+    [
+     6,
+     13
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     12
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     8,
+     11
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     10,
+     2
+    ],
+    [
+     10,
+     3
+    ]
+   ],
+   "people": [
+    "blueprint"
+   ],
+   "credit": "blueprint202609",
+   "published": "2026-12-24T07:48:50Z",
+   "where": "GitHub",
+   "source": "https://github.com/blueprint202609/langton-ant-19",
+   "tools": null,
+   "story": "A spiral of its own kind: it gains 248 black squares with every double lap, a number that no other start on this page has. The proof adapts the Lean file written for the 97 squares. Found by our web sweep.",
+   "proofs": [
+    {
+     "kind": "lean",
+     "label": "Lean 4 proof by the author",
+     "url": "https://github.com/blueprint202609/langton-ant-19/blob/8d2e5c2e6e04a393f20b7f6263adb4562519f7ce/Langton19.lean"
+    }
+   ],
+   "links": [
+    {
+     "label": "Repository, with an animation",
+     "url": "https://github.com/blueprint202609/langton-ant-19"
+    }
+   ],
+   "licence": "MIT"
+  },
+  {
    "id": "97",
    "count": 97,
    "visibility": "public",
