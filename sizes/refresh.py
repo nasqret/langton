@@ -17,12 +17,21 @@ def load(name):
 def references():
     names = {p['id']:p['short'] for p in read('people.json')['people']}
     refs = {}
-    for r in read('race.json')['race']:
-        if 12 <= r['count'] <= 741 and r['url'].startswith('https://'):
-            refs.setdefault(r['count'],[]).append([names[r['who']],r['url']])
-    for n in [133,142,143,144,145,146,152,*range(154,173)]:
-        refs.setdefault(n,[['Cai',f'https://github.com/Peiyuan-Cai/langton-ant-spiral/blob/d658d4b2f5743271069ada8a3cf4618b59ef85aa/records/{n}/seed.json']])
-    refs.setdefault(594,[['SyntaxDavi (L)', 'https://github.com/SyntaxDavi/langtons-ant-spirals']])
+    kind = {'ours':'', 'log':' (log)', 'start':'', 'claim':' (claim)'}
+    for r in read('firsts.json')['firsts']:
+        n = r['count']
+        if not 12 <= n <= 741:
+            continue
+        label = 'Companion board' if r['kind']=='ours' else names[r['who']]+kind[r['kind']]
+        if not r['url'].startswith('https://'):
+            raise ValueError('bad source link')
+        refs[n] = [[label,r['url']]]
+        if r['kind']=='claim':
+            refs[n].append(['Displayed board',f'https://nasqret.github.io/langton/#{n}'])
+        if n==12:
+            refs[n].append(['offroad-ant','https://github.com/gtjmpaamgdgtpdj/langton-ant-97'])
+    if sorted(refs) != list(range(12,742)):
+        raise ValueError('source index is incomplete')
     return refs
 
 def refresh():
