@@ -1,6 +1,22 @@
 {
  "leads": [
   {
+   "url": "https://github.com/sanh2o/ant-colony-highway-zero-jam-physics",
+   "title": "sanh2o/ant-colony-highway-zero-jam-physics",
+   "source": "GitHub repositories",
+   "seen": "2026-12-24T18:57:09Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8042210142",
+   "title": "Answer by josh150 in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-24T18:57:09Z",
+   "status": "new",
+   "best": null
+  },
+  {
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8041130774",
    "title": "Answer by Peiyuan-Cai in our repository",
    "source": "GitHub issues and answers to us",
