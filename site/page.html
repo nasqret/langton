@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No highway: the smallest starts for Langton's ant</title>
+<meta name="description" content="{{description}}">
+<meta name="theme-color" content="#005b8c">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="canonical" href="https://nasqret.github.io/langton/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nasqret.github.io/langton/">
+<meta property="og:title" content="{{headline}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:image" content="https://nasqret.github.io/langton/img/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&amp;display=swap">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.className = 'js'</script>
+<script type="module" src="js/page.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#viewer">Skip to the board</a>
+<header class="top">
+  <a class="brand" href="#top"><img src="mark.svg" alt="" width="36" height="36">No highway</a>
+  <nav aria-label="Sections">
+    <a href="#compare">Compare</a>
+    <a href="#race">The race</a>
+    <a href="#check">Check a start</a>
+    <a href="#proof">The proof</a>
+    <a href="#people">People</a>
+    <a href="#updates">Updates</a>
+    <a href="#links">Links</a>
+  </nav>
+</header>
+{{private_notice}}
+<main>
+<p class="flag" id="flag" hidden>The latest sweep found a start with <b id="flagcount"></b> black squares that passes our check. Nobody has reviewed it yet. <a href="#updates">See the lead</a></p>
+
+<section class="cockpit" aria-label="Boards">
+  <div class="intro">
+    <h1>{{headline}}</h1>
+    <p>The ant turns right on a white square and left on a black one, flips the square and steps forward. From an empty grid it ends up on the highway, the same 104 turns repeated forever. Since 16 December 2026 we know starts that never get there. This page follows the race for the smallest.</p>
+  </div>
+
+  <nav class="sign" aria-labelledby="signhead">
+    <h2 id="signhead">Black squares at the start</h2>
+    {{sign}}
+  </nav>
+
+  <div class="viewer" id="viewer" tabindex="-1">
+    <div class="stage">
+      <canvas id="board" role="img" aria-label="The ant running from the chosen start. Its position and the number of black squares are given below."></canvas>
+      <div class="lens" role="group" aria-label="Board">
+        <button type="button" id="edit" aria-pressed="false">Edit squares</button>
+        <button type="button" id="in" aria-label="Zoom in">+</button>
+        <button type="button" id="out" aria-label="Zoom out">−</button>
+        <button type="button" id="fit">Fit</button>
+      </div>
+      <p id="verdict" role="status" hidden></p>
+    </div>
+    <div class="deck">
+      <button type="button" id="play" class="go" aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="tri" d="M2 0.800v10.400L11 6z"/><path class="bars" d="M1.500 1h3v10h-3zM7.500 1h3v10h-3z"/></svg><span>Play</span></button>
+      <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Position in the run">
+      <div class="pair" role="group" aria-label="Single steps">
+        <button type="button" id="back" title="One step back. Hold Shift for 100.">−1</button>
+        <button type="button" id="forward" title="One step on. Hold Shift for 100.">+1</button>
+      </div>
+      <label class="speed">Speed
+        <select id="speed"><option value="0.25">¼</option><option value="0.5">½</option><option value="1" selected>1</option><option value="3">3</option><option value="8">8</option></select>
+      </label>
+    </div>
+    <dl class="gauges">
+      <div><dt>Step</dt><dd id="step">0</dd></div>
+      <div><dt>Black squares</dt><dd id="black">0</dd></div>
+      <div><dt>Ant</dt><dd id="pose"></dd></div>
+      <form id="goto"><label for="gotostep">Go to step</label><input id="gotostep" type="number" min="0" max="5000000" step="1" inputmode="numeric"><button type="submit">Go</button></form>
+    </dl>
+    <div id="chapters" role="group" aria-label="Moments in the run"></div>
+    <p class="legend"><span class="key fresh"></span>painted in the last circuit <span class="key start"></span>area of the starting squares</p>
+  </div>
+</section>
+
+<section class="details" aria-label="About this start">
+{{details}}
+</section>
+
+<section class="known">
+  <h2>What is known for each number of squares</h2>
+  {{lane}}
+  <p>{{lane_text}}</p>
+</section>
+
+<section id="compare">
+  <h2>Compare the starts</h2>
+  <div class="scroll"><table class="compare">
+    <thead><tr>
+      <th scope="col" aria-sort="ascending"><button type="button">Squares</button></th>
+      <th scope="col"><button type="button">Found by</button></th>
+      <th scope="col"><button type="button">Published, UTC</button></th>
+      <th scope="col"><button type="button">Box</button></th>
+      <th scope="col"><button type="button">Pattern sets in at step</button></th>
+      <th scope="col"><button type="button">Squares gained per double lap</button></th>
+      <th scope="col"><button type="button">Squares that can go</button></th>
+      <th scope="col">Checked by</th>
+    </tr></thead>
+    <tbody>
+{{compare}}
+    </tbody>
+  </table></div>
+  <p class="note">A double lap is two circuits of the spiral. “Squares that can go” counts the starting squares you can remove one at a time without bringing the highway back.</p>
+</section>
+
+<section id="race">
+  <h2>{{race_title}}</h2>
+  <p>Every small square below is one black square of a published start. Each row links to its source. Grey rows were not records when they appeared.</p>
+  {{race}}
+  <p class="note">Times are those of the post or commit, in UTC. Counts above 100 are given as their authors report them. We checked every start under 100 ourselves.</p>
+</section>
+
+<section id="check">
+  <h2>Check a start of your own</h2>
+  <p>Paste the black squares of any start. Your browser runs the ant and then either finds the highway or proves that it never comes.</p>
+  <form id="try" data-repo="https://github.com/nasqret/langton">
+    <div class="paste">
+      <label for="squares">Black squares</label>
+      <textarea id="squares" name="squares" rows="9" spellcheck="false" placeholder="One square per line as x y, with y pointing up. Lists such as (−2, 1), (1, 9) and drawings made of X and . work too."></textarea>
+    </div>
+    <div class="side">
+    <div class="pose">
+      <label>Ant at x <input name="x" type="number" value="0" step="1"></label>
+      <label>y <input name="y" type="number" value="0" step="1"></label>
+      <label>facing <select name="heading"><option value="0">north</option><option value="1">east</option><option value="2">south</option><option value="3">west</option></select></label>
+    </div>
+    <div class="row"><button type="submit" class="go">Check</button><button type="button" id="fill">Use the start shown above</button></div>
+    <div id="tried" role="status"></div>
+    </div>
+  </form>
+</section>
+
+<section id="proof">
+  <h2>How a finite check settles an infinite walk</h2>
+  <div class="proof">
+    <div class="steps">
+      <p>From some step on, the ant walks around a square frame and rebuilds it a little farther out each time. Take two circuits together and call them a double lap. Double lap number <i>m</i> always reads the same recipe of turns:</p>
+      <p class="formula"><i>Q<sub>m</sub></i> = <i>V</i><sup> <i>a</i><sub>1</sub>+<i>k</i><sub>1</sub><i>m</i></sup> <i>W</i><sub>1</sub> <i>V</i><sup> <i>a</i><sub>2</sub>+<i>k</i><sub>2</sub><i>m</i></sup> <i>W</i><sub>2</sub> … <i>V</i><sup> <i>a<sub>n</sub></i>+<i>k<sub>n</sub>m</i></sup> <i>W<sub>n</sub></i></p>
+      <p>Here <i>V</i> is one block of 32 turns that carries the ant four squares along a wall, and the <i>W<sub>i</sub></i> are fixed pieces for corners and joints. The walls grow, the pieces stay.</p>
+      <ol>
+        <li><b>Fold.</b> Push the left and right parts of the board four squares inwards, then the top and bottom parts. Squares that overlap have the same colour, and the board after a double lap lands on the board before it.</li>
+        <li><b>Match.</b> At every square the ant makes the same turns, in the same order, as it made at the folded square one double lap earlier.</li>
+        <li><b>Leftovers.</b> A few squares do not match. The check follows them through all later folds and confirms that the ant never reads them.</li>
+        <li><b>Conclude.</b> So one correct double lap forces the next, forever. The runs of <i>V</i> get longer without limit while the pieces between them stay different from <i>V</i>, so the turns never repeat with any period. A highway repeats every 104 turns.</li>
+      </ol>
+      <p>Benjamin Gundersen introduced the folding argument for the first example. The form with double laps comes from offroad-ant, and Peiyuan Cai's three-page note explains it for 12 squares. This page does not rely on their programs. It uses two of our own, one in Python and one in your browser. <a href="{{repo}}/blob/main/tools/fold.py">Read the Python program</a></p>
+      <p class="row"><button type="button" id="checkall" class="go">Check all starts now</button></p>
+    </div>
+    <figure>
+      <canvas id="folding" role="img" aria-label="The board after one double lap. Moving the slider folds the outer parts four squares inwards onto the board of the double lap before."></canvas>
+      <label for="fold">Fold the last double lap away</label>
+      <input type="range" id="fold" min="0" max="100" value="0" data-board="{{fold_board}}">
+      <figcaption>The {{fold_count}}-square start after the first double lap of our check. Dashed lines show where it is cut and pushed together. <span class="key read"></span>read in the next double lap <span class="key odd"></span>leftovers, never read again</figcaption>
+    </figure>
+  </div>
+  <div class="scroll"><table class="checked" hidden>
+    <thead><tr><th scope="col">Squares</th><th scope="col">Found by</th><th scope="col">Checked from step</th><th scope="col">Positions in the pattern</th><th scope="col">Squares read</th><th scope="col">Leftovers</th><th scope="col">Result</th></tr></thead>
+    <tbody id="checked"></tbody>
+  </table></div>
+</section>
+
+<section id="people">
+  <h2>People</h2>
+  {{people}}
+</section>
+
+<section id="updates">
+  <h2>Updates</h2>
+  <p>A program looks for new starts every two hours. Last sweep: <b class="swept" >loading</b>. Anything new shows up here first and joins the list above after someone has read the source and the start has passed our check.</p>
+  <div class="updates">
+    <div>
+      <h3>New leads</h3>
+      <ul id="leads"><li>No unread leads.</li></ul>
+      <h3>Know a smaller one?</h3>
+      <p><a href="{{repo}}/issues/new">Tell us on GitHub</a> with the coordinates, the finder's name and a link. Posts on X cannot be read by the sweep, so please report those.</p>
+    </div>
+    <div>
+      <h3>Where the sweep looks</h3>
+      <div class="scroll"><table class="sources"><thead><tr><th scope="col">Source</th><th scope="col">Items</th><th scope="col">Last sweep</th></tr></thead><tbody id="sources"></tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<section id="links">
+  <h2>Links</h2>
+  {{links}}
+</section>
+</main>
+
+<footer>
+  <p>Kept by <a href="https://x.com/nasqret">Bartosz Naskręcki</a>, built with Claude Code. Every start belongs to its finders, named above. All pictures are drawn from the coordinates.</p>
+  <p>{{footer_links}}</p>
+</footer>
+<script type="application/json" id="boards">{{boards_json}}</script>
+</body>
+</html>

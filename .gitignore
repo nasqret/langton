@@ -1,0 +1,5 @@
+_site/
+build/
+__pycache__/
+data/watch.json
+.DS_Store

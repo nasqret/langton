@@ -1,0 +1,41 @@
+{
+ "id": "18",
+ "facts": {"black": 18, "box": [12, 11], "from": 4675, "pose": [-9, -25, 2], "population": 469, "lap": 2520, "lap_growth": 512, "shift": [-4, -4], "gain": 152, "runs": 12, "labels": 1624, "read": 848, "differ": 124, "images": 117, "leaves_at": 6, "settles": 805, "needed": 18},
+ "from": 4675,
+ "band_x": [-8, 10],
+ "band_y": [-16, 2],
+ "segments": [
+  {"a": 2, "k": 1, "word": "RRRLRLRRLLLLRRLLLLRRLRRRRLRLLLLRLRRRRLLLLRLR"},
+  {"a": 2, "k": 1, "word": "RRRLRLRRLRRRRLLLLRLRRRRLRRRRLLLLRLRRRRLRLLRRLRLLRRRRLLRLRLRRRRLLLLRLR"},
+  {"a": 2, "k": 1, "word": "RRRLRLRRLLLLRRLLLLRRLRRRRLRLLLLRLRRRRLLLLRLR"},
+  {"a": 2, "k": 1, "word": "RRRLRLRRLRRRRLLLLRLRRRRLRRRRLLLLRLRRRRLRLLRRLRLLRRRRLLRLRLRRRRLLLLRLR"},
+  {"a": 6, "k": 2, "word": "RRRLRLRRLRRRRLLLLRLRRRRLRRRRLLLLRLRRRRLRLLRRLRLLRRRRLLRLRLRRRRLLLLRLR"},
+  {"a": 6, "k": 2, "word": "RRRLRLRRLRRRRLLLLRLRRRRLRRRRLLLLRLRRRRLRLLRRLRLLRRRRLLRLRLRRRRLLLLRLR"},
+  {"a": 2, "k": 1, "word": "RRRLRLLLLRRRRLRRLRRRRLRLLRLRRRRLRLLLLRRRRLRRRRLRLRLRRRRLRRRRLLLLRLLRRRRLLRLR"},
+  {"a": 2, "k": 1, "word": "RRRLRLLLLRRRRLRRLRRRRLRLRRRRLRLLLLRLRRLLRRRRLLRRLRLLRLRRRRLRRLLLLRRLLLLRRLRRRRLRLRLRRRRLRLLLLRRRRLRRLRRRRLLLLRLRRRRLRRRRLLLLRLRRRRLRLLRRLLLLRRLLRRRRLLRRLRLLRRLLLLRRLLRLRLRRRRLLLLRLR"},
+  {"a": 2, "k": 1, "word": "RRRLRLLLLRRRRLRRLRRRRLRLLRLRRRRLRLLLLRRRRLRRRRLRLRLRRRRLRRRRLLLLRLLRRRRLLRLR"},
+  {"a": 2, "k": 1, "word": "RRRLRLLLLRRRRLRRLRRRRLRLRRRRLRLLLLRLRRLLRRRRLLRRLRLLRLRRRRLRRLLLLRRLLLLRRLRRRRLRLRLRRRRLRLLLLRRRRLRRLRRRRLLLLRLRRRRLRRRRLLLLRLRRRRLRLLRRLLLLRRLLRRRRLLRRLRLLRRLLLLRRLLRLRLRRRRLLLLRLR"},
+  {"a": 6, "k": 2, "word": "RRRLRLLLLRRRRLRRLRRRRLRLRRRRLRLLLLRLRRLLRRRRLLRRLRLLRLRRRRLRRLLLLRRLLLLRRLRRRRLRLRLRRRRLRLLLLRRRRLRRLRRRRLLLLRLRRRRLRRRRLLLLRLRRRRLRLLRRLLLLRRLLRRRRLLRRLRLLRRLLLLRRLLRLRLRRRRLLLLRLR"},
+  {"a": 6, "k": 2, "word": "RRRLRLLLLRRRRLRRLRRRRLRLRRRRLRLLLLRLRRLLRRRRLLRRLRLLRLRRRRLRRLLLLRRLLLLRRLRRRRLRLRLRRRRLRLLLLRRRRLRRLRRRRLLLLRLRRRRLRRRRLLLLRLRRRRLRLLRRLLLLRRLLRRRRLLRRLRLLRRLLLLRRLLRLRLRRRRLLLLRLR"}
+ ],
+ "without": [
+  {"square": [-5, -8], "ends": "highway", "from": 1894},
+  {"square": [-3, -8], "ends": "highway", "from": 2170},
+  {"square": [-2, -7], "ends": "highway", "from": 4513},
+  {"square": [-1, -5], "ends": "highway", "from": 17199},
+  {"square": [-1, -4], "ends": "highway", "from": 31751},
+  {"square": [0, -3], "ends": "highway", "from": 1998},
+  {"square": [1, -11], "ends": "highway", "from": 674},
+  {"square": [1, -10], "ends": "highway", "from": 4247},
+  {"square": [2, -10], "ends": "highway", "from": 3019},
+  {"square": [2, -6], "ends": "highway", "from": 19485},
+  {"square": [2, -2], "ends": "highway", "from": 2834},
+  {"square": [3, -7], "ends": "highway", "from": 1466},
+  {"square": [4, -10], "ends": "highway", "from": 535},
+  {"square": [4, -9], "ends": "highway", "from": 2677},
+  {"square": [4, -6], "ends": "highway", "from": 2953},
+  {"square": [4, -5], "ends": "highway", "from": 978},
+  {"square": [6, -12], "ends": "highway", "from": 1874},
+  {"square": [6, -11], "ends": "highway", "from": 22282}
+ ]
+}

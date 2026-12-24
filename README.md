@@ -1,0 +1,64 @@
+# Langton's ant without a highway
+
+**Dashboard: https://nasqret.github.io/langton/**
+
+Langton's ant turns right on a white square and left on a black one, flips the
+square and steps forward. From almost every start people have tried it ends up
+building a "highway", a pattern that repeats every 104 steps. In December 2026
+the first finite starts were found from which it never does.
+
+This repository collects every published start with fewer than 100 black
+squares, with credits, pictures, animations and links, and checks each one.
+
+| Black squares | Found by | Published (UTC) |
+|---:|---|---|
+| 12 | [Peiyuan Cai](https://github.com/Peiyuan-Cai/langton-ant-spiral-12) | 2026-12-24 03:06 |
+| 14 | [Peiyuan Cai](https://github.com/Peiyuan-Cai/langton-ant-spiral-12#how-we-got-from-fourteen-to-twelve) | 2026-12-24 03:06 |
+| 15 | [Not a chance and a friend](https://x.com/aa12312412516/status/2135832678465520070) | 2026-12-23 20:13 |
+| 18 | [Bartosz Naskręcki](https://hexagonmath.org/abs/2612.06705v1) | 2026-12-23 19:38 |
+| 97 | [offroad-ant](https://github.com/gtjmpaamgdgtpdj/langton-ant-97) | 2026-12-23 11:48 |
+
+## What is here
+
+| Path | Contents |
+|---|---|
+| `data/boards.json` | the starts: coordinates, the ant, credits, sources |
+| `data/certificates/` | the finite check for each start, as JSON |
+| `data/race.json`, `people.json`, `links.json` | the timeline, the people, further links |
+| `data/leads.json` | pages found by the web sweep |
+| `tools/fold.py` | the checking program (Python, standard library only) |
+| `site/js/fold.js` | the same check, written again for the browser |
+| `tools/watch.py` | the web sweep |
+| `tools/build.py` | builds the site |
+| `tools/render.py` | draws the pictures and films |
+
+## Check it yourself
+
+```
+python3 tests/test_fold.py       every start passes, damaged ones are refused
+node tests/agree.mjs             the browser program agrees with the Python program
+python3 tools/build.py           writes the site to build/public
+```
+
+To check a start of your own, paste its coordinates into
+[Check a start](https://nasqret.github.io/langton/#try) on the dashboard.
+
+## Updates
+
+Every two hours a GitHub workflow reads GitHub, Hexagon, aiXiv, Wolfram
+Community, arXiv, Zenodo, Hacker News, MathOverflow and Mathematics Stack
+Exchange. If it finds coordinates it runs the check on them. A lead appears on
+the dashboard at once and joins the list after a person has read the source.
+Posts on X cannot be read this way.
+
+Found a smaller start, or a mistake? Please
+[open an issue](https://github.com/nasqret/langton/issues/new) with the
+coordinates, the finder's name and a link.
+
+## Credits and licence
+
+Each start belongs to the people who found it. They are named in
+`data/boards.json` and on the dashboard. The code and the pictures drawn here
+are free to use under the [BSD Zero Clause License](LICENSE).
+
+Kept by Bartosz Naskręcki, built with [Claude Code](https://claude.com/claude-code).

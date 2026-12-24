@@ -1,0 +1,368 @@
+import { HEADINGS } from './ant.js';
+import { Folding } from './folding.js';
+import { Viewer } from './viewer.js';
+
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+const num = (n) => n.toLocaleString('en-GB');
+const boards = new Map(JSON.parse($('#boards').textContent).map((b) => [b.id, b]));
+const record = Math.min(...[...boards.values()].map((b) => b.black.length));
+
+// --- background checks -------------------------------------------------------
+
+const worker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
+const waiting = new Map();
+let ticket = 0;
+worker.onmessage = ({ data }) => { waiting.get(data.id)?.(data.answer); waiting.delete(data.id); };
+const ask = (task, board, cert) => new Promise((done) => {
+  waiting.set(++ticket, done);
+  worker.postMessage({ id: ticket, task, cert, board: { black: board.black, ant: board.ant, heading: board.heading } });
+});
+const certs = new Map();
+const certificate = async (id) => {
+  if (!certs.has(id)) certs.set(id, fetch(`data/certificates/${id}.json`).then((r) => r.json()));
+  return certs.get(id);
+};
+const ms = (t) => (t < 1 ? 'under 1 ms' : `${Math.round(t)} ms`);
+
+// --- the viewer ----------------------------------------------------------------
+
+const panel = $('.viewer');
+const scrub = $('#scrub');
+const playButton = $('#play');
+const verdict = $('#verdict');
+
+const viewer = new Viewer($('#board'), (v) => {
+  const { walk } = v;
+  $('#step').textContent = num(walk.time);
+  $('#black').textContent = num(walk.black);
+  $('#pose').textContent = `(${walk.x}, ${walk.y}) facing ${HEADINGS[walk.heading]}`.replace(/-/g, '−');
+  if (document.activeElement !== scrub || v.playing) scrub.value = Math.round(v.progress * 1000);
+  scrub.setAttribute('aria-valuetext', `step ${num(walk.time)}`);
+  playButton.setAttribute('aria-pressed', v.playing);
+  playButton.lastElementChild.textContent = v.playing ? 'Pause' : 'Play';
+  for (const c of $$('#chapters button')) c.setAttribute('aria-current', Number(c.dataset.step) === walk.time);
+});
+
+let current = null;
+
+function select(id, { play = false, push = false } = {}) {
+  const b = boards.get(id);
+  if (!b) return;
+  current = b;
+  edit(false);
+  for (const a of $$('.sign a')) {
+    if (a.dataset.board === id) a.setAttribute('aria-current', 'true');
+    else a.removeAttribute('aria-current');
+  }
+  for (const a of $$('.board')) {
+    a.hidden = a.id !== `b${id}`;
+    a.removeAttribute('data-more');
+  }
+  $('#chapters').replaceChildren(...b.chapters.map(({ step, label, image }) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.step = step;
+    const img = Object.assign(new Image(180, 135), { src: image, alt: '', decoding: 'async' });
+    const text = document.createElement('span');
+    text.textContent = label;
+    button.append(img, text);
+    button.onclick = () => { viewer.pause(); viewer.fit(); viewer.toStep(step); };
+    return button;
+  }));
+  viewer.pause();
+  viewer.load(b, b.end);
+  if (push) history.replaceState(null, '', `#${id}`);
+  if (play) viewer.play();
+}
+
+$('.sign').addEventListener('click', (e) => {
+  const row = e.target.closest('a[data-board]');
+  if (!row || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault();
+  select(row.dataset.board, { play: !calm(), push: true });
+  if (panel.getBoundingClientRect().top > innerHeight * 0.6 || panel.getBoundingClientRect().bottom < 200) {
+    panel.scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' });
+  }
+});
+
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+playButton.onclick = () => (viewer.playing ? viewer.pause() : viewer.play());
+$('#back').onclick = (e) => { viewer.pause(); viewer.toStep(viewer.walk.time - (e.shiftKey ? 100 : 1)); };
+$('#forward').onclick = (e) => { viewer.pause(); viewer.toStep(viewer.walk.time + (e.shiftKey ? 100 : 1)); };
+$('#speed').onchange = (e) => { viewer.rate = Number(e.target.value); };
+$('#fit').onclick = () => viewer.fit();
+$('#in').onclick = () => viewer.zoom(1.4);
+$('#out').onclick = () => viewer.zoom(1 / 1.4);
+scrub.oninput = () => { viewer.pause(); viewer.seek(scrub.value / 1000); };
+$('#goto').onsubmit = (e) => {
+  e.preventDefault();
+  const n = Number($('#gotostep').value);
+  if (!Number.isFinite(n) || n < 0) return;
+  viewer.pause();
+  viewer.toStep(Math.min(n, 5e6));
+};
+panel.addEventListener('keydown', (e) => {
+  if (e.target.matches('input, select, textarea')) return;
+  const act = { ' ': playButton, ArrowLeft: $('#back'), ArrowRight: $('#forward') }[e.key];
+  if (!act || (e.key === ' ' && e.target.matches('button'))) return;
+  e.preventDefault();
+  act.onclick(e);
+});
+
+// Editing the start.
+
+function edit(on) {
+  viewer.editing = on;
+  $('#edit').setAttribute('aria-pressed', on);
+  panel.classList.toggle('editing', on);
+  verdict.hidden = !on;
+  if (on) {
+    verdict.textContent = 'Click a square to paint it black or white.';
+    viewer.pause();
+    viewer.fit();
+    viewer.toStep(0);
+  }
+}
+$('#edit').onclick = () => {
+  const on = !viewer.editing;
+  if (!on && viewer.board.edited) viewer.load(current, current.end);
+  edit(on);
+};
+let editing = 0;
+viewer.onEdit = async (board) => {
+  const mine = ++editing;
+  viewer.load(board, 60000);
+  verdict.textContent = 'Checking.';
+  const answer = await ask('judge', board);
+  if (mine !== editing) return;
+  verdict.textContent = `${board.black.length} black squares. ${say(answer)}`;
+  if (answer.verdict === 'highway') viewer.end = Math.max(12000, Math.round(answer.from * 1.25));
+};
+
+const say = (a) => ({
+  highway: `Highway from step ${num(a.from ?? 0)}.`,
+  spiral: 'Never builds a highway, proved just now in your browser.',
+  open: `Undecided after ${num(a.steps ?? 0)} steps: no highway yet, and no spiral of the known kind.`,
+  rejected: `The check failed: ${a.why}.`,
+  error: `The check stopped with an error: ${a.why}.`,
+}[a.verdict]);
+
+// --- details of a board --------------------------------------------------------
+
+for (const button of $$('.board [data-check]')) {
+  button.onclick = async () => {
+    const id = button.dataset.check, out = button.nextElementSibling;
+    out.textContent = 'Checking.';
+    const answer = await ask('check', boards.get(id), await certificate(id));
+    out.textContent = answer.verdict === 'spiral'
+      ? `Passed in ${ms(answer.ms)}. ${num(answer.facts.labels)} positions in the pattern fold correctly, and none of the ${num(answer.facts.differ)} leftover squares is ever read.`
+      : say(answer);
+  };
+}
+for (const button of $$('[data-copy]')) {
+  button.onclick = async () => {
+    const said = button.textContent;
+    try {
+      await navigator.clipboard.writeText($(button.dataset.copy).textContent);
+      button.textContent = 'Copied';
+    } catch {
+      getSelection().selectAllChildren($(button.dataset.copy));
+      button.textContent = 'Selected, press copy';
+    }
+    setTimeout(() => { button.textContent = said; }, 1600);
+  };
+}
+
+// --- comparison table ------------------------------------------------------------
+
+for (const head of $$('.compare th button')) {
+  head.onclick = () => {
+    const th = head.closest('th'), body = $('.compare tbody');
+    const down = th.getAttribute('aria-sort') === 'ascending';
+    for (const other of $$('.compare th')) other.removeAttribute('aria-sort');
+    th.setAttribute('aria-sort', down ? 'descending' : 'ascending');
+    const value = (row) => {
+      const v = row.cells[th.cellIndex].dataset.value;
+      return Number.isNaN(Number(v)) ? v : Number(v);
+    };
+    const rows = [...body.rows].sort((a, b) => {
+      const p = value(a), q = value(b);
+      return (p > q ? 1 : p < q ? -1 : 0) * (down ? -1 : 1);
+    });
+    body.append(...rows);
+  };
+}
+$('.compare tbody').addEventListener('click', (e) => {
+  const link = e.target.closest('a[data-board]');
+  if (!link) return;
+  e.preventDefault();
+  select(link.dataset.board, { play: !calm(), push: true });
+  panel.scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' });
+});
+
+// --- check a board of your own --------------------------------------------------------
+
+function readBoard(text) {
+  text = text.replace(/[−–]/g, '-');
+  try {
+    const d = JSON.parse(text);
+    const black = Array.isArray(d) ? d : d.black ?? d.cells ?? d.seed;
+    if (Array.isArray(black) && black.every((c) => Array.isArray(c) && c.length === 2)) {
+      const h = d.heading ?? d.dir;
+      return { black, ant: d.pos ?? d.ant ?? d.start, heading: Number.isInteger(h) ? h & 3 : undefined };
+    }
+  } catch { /* not JSON */ }
+  const rows = text.split('\n').map((r) => r.trimEnd()).filter(Boolean);
+  if (rows.length > 1 && rows.every((r) => /^[xX#█1.·0_ -]+$/.test(r)) && rows.some((r) => /[xX#█]/.test(r))) {
+    const black = [];
+    rows.forEach((r, j) => [...r].forEach((c, i) => { if (/[xX#█1]/.test(c)) black.push([i, -j]); }));
+    return { black };
+  }
+  const n = (text.match(/-?\d+/g) ?? []).map(Number);
+  if (!n.length || n.length % 2) return null;
+  const black = [];
+  for (let i = 0; i < n.length; i += 2) black.push([n[i], n[i + 1]]);
+  return { black };
+}
+
+const form = $('#try');
+form.onsubmit = async (e) => {
+  e.preventDefault();
+  const out = $('#tried'), text = form.squares.value.trim();
+  const got = readBoard(text);
+  const tell = (...parts) => out.replaceChildren(...parts);
+  if (!got) { tell('Give each black square as two whole numbers, x and y. An odd number of values was found.'); return; }
+  const unique = new Map(got.black.map((c) => [String(c), c.map(Number)]));
+  const black = [...unique.values()];
+  if (black.length > 5000 || black.some(([x, y]) => Math.abs(x) > 2000 || Math.abs(y) > 2000)) {
+    tell('This page checks up to 5,000 squares, each within 2,000 of the origin.');
+    return;
+  }
+  if (got.ant) { [form.x.value, form.y.value] = got.ant; }
+  if (got.heading !== undefined) form.heading.value = got.heading;
+  const board = { black, ant: [Number(form.x.value) || 0, Number(form.y.value) || 0], heading: Number(form.heading.value) };
+  tell('Checking.');
+  const answer = await ask('judge', board);
+  const line = document.createElement('p');
+  line.className = `result ${answer.verdict}`;
+  line.textContent = `${black.length} black squares. ${say(answer)}`;
+  if (answer.verdict === 'spiral' && black.length < record) line.textContent += ` That is fewer than ${record}, the current record.`;
+  const watch = document.createElement('button');
+  watch.type = 'button';
+  watch.textContent = 'Watch it run';
+  watch.onclick = () => {
+    viewer.load({ ...board, edited: true }, answer.verdict === 'highway' ? Math.max(12000, Math.round(answer.from * 1.25)) : 80000);
+    panel.scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' });
+    viewer.play();
+  };
+  const parts = [line, watch];
+  if (answer.verdict === 'spiral') {
+    const report = document.createElement('a');
+    const body = `Ant: (${board.ant.join(', ')}), heading ${HEADINGS[board.heading]}\nBlack squares: ${black.map((c) => `(${c.join(', ')})`).join(' ')}\n\nFound by:\nFirst published at:\n`;
+    report.href = `${form.dataset.repo}/issues/new?${new URLSearchParams({ title: `A start with ${black.length} black squares`, body })}`;
+    report.textContent = 'Report it on GitHub';
+    parts.push(report);
+  }
+  tell(...parts);
+};
+$('#fill').onclick = () => {
+  form.squares.value = current.black.map((c) => c.join(' ')).join('\n');
+  [form.x.value, form.y.value] = current.ant;
+  form.heading.value = current.heading;
+  form.squares.focus();
+};
+
+// --- the proof ---------------------------------------------------------------------------
+
+const folding = new Folding($('#folding'));
+const slide = $('#fold');
+slide.oninput = () => { folding.amount = slide.value / 100; folding.draw(); };
+const foldBoard = boards.get(slide.dataset.board);
+new IntersectionObserver(async ([e], seen) => {
+  if (!e.isIntersecting) return;
+  seen.disconnect();
+  folding.load(foldBoard, await certificate(foldBoard.id));
+}, { rootMargin: '400px' }).observe($('#folding'));
+
+$('#checkall').onclick = async () => {
+  const body = $('#checked');
+  body.closest('table').hidden = false;
+  body.replaceChildren();
+  for (const [id, b] of boards) {
+    const answer = await ask('check', b, await certificate(id));
+    const f = answer.facts;
+    const row = body.insertRow();
+    const cells = answer.verdict === 'spiral'
+      ? [b.black.length, b.credit, num(f.from), num(f.labels), num(f.read), num(f.differ), `Passed, ${ms(answer.ms)}`]
+      : [b.black.length, b.credit, '', '', '', '', say(answer)];
+    for (const c of cells) row.insertCell().textContent = c;
+  }
+};
+
+// --- updates --------------------------------------------------------------------------------
+
+const ago = (iso) => {
+  const m = Math.round((Date.now() - new Date(iso)) / 60000);
+  if (m < 2) return 'just now';
+  if (m < 120) return `${m} minutes ago`;
+  if (m < 2880) return `${Math.round(m / 60)} hours ago`;
+  return `${Math.round(m / 1440)} days ago`;
+};
+const stamp = (iso) => `${new Date(iso).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC' })} UTC`;
+
+fetch('data/watch.json', { cache: 'no-cache' }).then((r) => r.json()).then((w) => {
+  for (const el of $$('.swept')) {
+    el.textContent = ago(w.time);
+    el.title = stamp(w.time);
+  }
+  $('#sources').replaceChildren(...w.sources.map((s) => {
+    const row = document.createElement('tr');
+    const name = row.insertCell(), found = row.insertCell(), state = row.insertCell();
+    const a = document.createElement('a');
+    a.href = s.url;
+    a.textContent = s.name;
+    name.append(a);
+    found.textContent = s.ok ? num(s.items) : '';
+    state.textContent = s.ok ? 'Read' : `Not reached: ${s.error}`;
+    row.className = s.ok ? '' : 'missed';
+    return row;
+  }));
+  const fresh = w.leads.filter((l) => l.status === 'new');
+  const list = $('#leads');
+  if (fresh.length) {
+    list.replaceChildren(...fresh.map((l) => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = l.url;
+      a.rel = 'nofollow noopener';
+      a.textContent = l.url.replace(/^https?:\/\//, '');
+      const note = document.createElement('span');
+      note.textContent = `${l.source}, seen ${stamp(l.seen)}`;
+      li.append(a, note);
+      if (l.best) {
+        const best = document.createElement('strong');
+        best.textContent = `Contains a start with ${l.best} black squares that passes our check.`;
+        li.append(best);
+      }
+      return li;
+    }));
+    const best = Math.min(...fresh.map((l) => l.best ?? Infinity));
+    if (best < record) {
+      const flag = $('#flag');
+      flag.hidden = false;
+      $('#flagcount').textContent = best;
+    }
+  }
+}).catch(() => {
+  for (const el of $$('.swept')) el.textContent = 'time not available';
+});
+
+// --- start -----------------------------------------------------------------------------------
+
+const wanted = () => decodeURIComponent(location.hash.slice(1));
+addEventListener('hashchange', () => { if (boards.has(wanted())) select(wanted(), { play: !calm() }); });
+const first = boards.has(wanted()) ? wanted() : [...boards.keys()][0];
+select(first, { play: !calm() });
+if (calm()) viewer.seek(1);

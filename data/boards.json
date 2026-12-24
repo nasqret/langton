@@ -1,0 +1,817 @@
+{
+ "boards": [
+  {
+   "id": "12",
+   "count": 12,
+   "visibility": "public",
+   "ant": [
+    0,
+    0
+   ],
+   "heading": 0,
+   "black": [
+    [
+     -2,
+     1
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     1,
+     11
+    ],
+    [
+     2,
+     -11
+    ],
+    [
+     2,
+     -3
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     11
+    ],
+    [
+     3,
+     -10
+    ],
+    [
+     4,
+     10
+    ],
+    [
+     9,
+     -2
+    ],
+    [
+     9,
+     4
+    ],
+    [
+     11,
+     -1
+    ]
+   ],
+   "people": [
+    "cai"
+   ],
+   "credit": "Peiyuan Cai",
+   "published": "2026-12-24T03:06:45Z",
+   "where": "GitHub",
+   "source": "https://github.com/Peiyuan-Cai/langton-ant-spiral-12",
+   "tools": "OpenAI Codex",
+   "story": "Reached from Cai's 14-square start by replacing three squares with a single one. The ant spends 36 more steps inside one small region and does the same as before outside it.",
+   "proofs": [
+    {
+     "kind": "paper",
+     "label": "Three-page proof",
+     "url": "https://github.com/Peiyuan-Cai/langton-ant-spiral-12/blob/6b82a159548e8b5914fdf0406af92279256d8164/paper/twelve-ams.pdf"
+    },
+    {
+     "kind": "lean",
+     "label": "Lean 4 proof by the author",
+     "url": "https://github.com/Peiyuan-Cai/langton-ant-spiral-12/blob/6b82a159548e8b5914fdf0406af92279256d8164/lean/Counterexample.lean"
+    }
+   ],
+   "links": [
+    {
+     "label": "Repository",
+     "url": "https://github.com/Peiyuan-Cai/langton-ant-spiral-12"
+    },
+    {
+     "label": "Coordinates in the original file",
+     "url": "https://github.com/Peiyuan-Cai/langton-ant-spiral-12/blob/6b82a159548e8b5914fdf0406af92279256d8164/seed.json"
+    }
+   ],
+   "licence": "No licence is stated for the repository."
+  },
+  {
+   "id": "14",
+   "count": 14,
+   "visibility": "public",
+   "ant": [
+    0,
+    0
+   ],
+   "heading": 0,
+   "black": [
+    [
+     -2,
+     1
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     1,
+     11
+    ],
+    [
+     2,
+     -3
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     11
+    ],
+    [
+     3,
+     -10
+    ],
+    [
+     4,
+     10
+    ],
+    [
+     9,
+     -2
+    ],
+    [
+     9,
+     4
+    ],
+    [
+     11,
+     -1
+    ],
+    [
+     0,
+     -13
+    ],
+    [
+     1,
+     -13
+    ],
+    [
+     2,
+     -9
+    ]
+   ],
+   "people": [
+    "cai"
+   ],
+   "credit": "Peiyuan Cai",
+   "published": "2026-12-24T03:06:45Z",
+   "where": "GitHub",
+   "source": "https://github.com/Peiyuan-Cai/langton-ant-spiral-12#how-we-got-from-fourteen-to-twelve",
+   "tools": "OpenAI Codex",
+   "story": "The step before the record. It appears only in the text of the 12-square repository: take the 12 squares, remove (2, −11) and add (0, −13), (1, −13) and (2, −9).",
+   "proofs": [],
+   "links": [
+    {
+     "label": "Description in the 12-square repository",
+     "url": "https://github.com/Peiyuan-Cai/langton-ant-spiral-12#how-we-got-from-fourteen-to-twelve"
+    }
+   ],
+   "licence": "No licence is stated for the repository."
+  },
+  {
+   "id": "15",
+   "count": 15,
+   "visibility": "public",
+   "ant": [
+    0,
+    0
+   ],
+   "heading": 0,
+   "black": [
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     -1
+    ],
+    [
+     4,
+     -1
+    ],
+    [
+     2,
+     -2
+    ],
+    [
+     4,
+     -2
+    ],
+    [
+     5,
+     -2
+    ],
+    [
+     -1,
+     -3
+    ],
+    [
+     2,
+     -3
+    ],
+    [
+     3,
+     -3
+    ],
+    [
+     1,
+     -4
+    ],
+    [
+     2,
+     -4
+    ],
+    [
+     1,
+     -6
+    ],
+    [
+     0,
+     -8
+    ]
+   ],
+   "people": [
+    "chance"
+   ],
+   "credit": "Not a chance and a friend",
+   "published": "2026-12-23T20:13:25Z",
+   "where": "X",
+   "source": "https://x.com/aa12312412516/status/2135832678465520070",
+   "tools": null,
+   "story": "Posted on X in reply to the 18-square announcement, 24 minutes after it. The author writes that the configuration was found with a friend, who is not named, and that the work is still in progress. The squares were read off the first frame of the animation in the post.",
+   "proofs": [],
+   "links": [
+    {
+     "label": "First post, announcing 15",
+     "url": "https://x.com/aa12312412516/status/2135831160525852831"
+    },
+    {
+     "label": "Post with the animation",
+     "url": "https://x.com/aa12312412516/status/2135832678465520070"
+    }
+   ],
+   "licence": null
+  },
+  {
+   "id": "18",
+   "count": 18,
+   "visibility": "public",
+   "ant": [
+    -2,
+    -9
+   ],
+   "heading": 3,
+   "black": [
+    [
+     -5,
+     -8
+    ],
+    [
+     -3,
+     -8
+    ],
+    [
+     -2,
+     -7
+    ],
+    [
+     -1,
+     -5
+    ],
+    [
+     -1,
+     -4
+    ],
+    [
+     0,
+     -3
+    ],
+    [
+     1,
+     -11
+    ],
+    [
+     1,
+     -10
+    ],
+    [
+     2,
+     -10
+    ],
+    [
+     2,
+     -6
+    ],
+    [
+     2,
+     -2
+    ],
+    [
+     3,
+     -7
+    ],
+    [
+     4,
+     -10
+    ],
+    [
+     4,
+     -9
+    ],
+    [
+     4,
+     -6
+    ],
+    [
+     4,
+     -5
+    ],
+    [
+     6,
+     -12
+    ],
+    [
+     6,
+     -11
+    ]
+   ],
+   "people": [
+    "naskrecki"
+   ],
+   "credit": "Bartosz Naskręcki",
+   "published": "2026-12-23T19:38:14Z",
+   "where": "Hexagon",
+   "source": "https://hexagonmath.org/abs/2612.06705v1",
+   "tools": "OpenAI Codex",
+   "story": "Two corner pieces of the 97-square spiral were shortened and put together in a different order. The new spiral grows more slowly, and a search running the ant backwards found a cheap way into it.",
+   "proofs": [
+    {
+     "kind": "paper",
+     "label": "Four-page paper",
+     "url": "https://hexagonmath.org/pdf/2612.06705v1"
+    },
+    {
+     "kind": "lean-reported",
+     "label": "Lean 4 check, reported in the paper",
+     "url": "https://hexagonmath.org/abs/2612.06705v1"
+    }
+   ],
+   "links": [
+    {
+     "label": "Paper on Hexagon",
+     "url": "https://hexagonmath.org/abs/2612.06705v1"
+    },
+    {
+     "label": "Announcement on X",
+     "url": "https://x.com/nasqret/status/2135825011575304242"
+    }
+   ],
+   "licence": "CC BY 4.0"
+  },
+  {
+   "id": "97",
+   "count": 97,
+   "visibility": "public",
+   "ant": [
+    0,
+    0
+   ],
+   "heading": 0,
+   "black": [
+    [
+     -8,
+     15
+    ],
+    [
+     -8,
+     19
+    ],
+    [
+     -8,
+     23
+    ],
+    [
+     -8,
+     37
+    ],
+    [
+     -6,
+     39
+    ],
+    [
+     -6,
+     40
+    ],
+    [
+     -5,
+     24
+    ],
+    [
+     -5,
+     34
+    ],
+    [
+     -5,
+     40
+    ],
+    [
+     -5,
+     41
+    ],
+    [
+     -4,
+     24
+    ],
+    [
+     -4,
+     29
+    ],
+    [
+     -4,
+     32
+    ],
+    [
+     -4,
+     33
+    ],
+    [
+     -4,
+     39
+    ],
+    [
+     -4,
+     40
+    ],
+    [
+     -4,
+     42
+    ],
+    [
+     -3,
+     2
+    ],
+    [
+     -3,
+     42
+    ],
+    [
+     -2,
+     3
+    ],
+    [
+     -2,
+     41
+    ],
+    [
+     -1,
+     1
+    ],
+    [
+     -1,
+     12
+    ],
+    [
+     -1,
+     15
+    ],
+    [
+     -1,
+     40
+    ],
+    [
+     0,
+     20
+    ],
+    [
+     0,
+     25
+    ],
+    [
+     0,
+     42
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     5,
+     42
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     41
+    ],
+    [
+     7,
+     44
+    ],
+    [
+     8,
+     -3
+    ],
+    [
+     8,
+     44
+    ],
+    [
+     9,
+     -3
+    ],
+    [
+     9,
+     43
+    ],
+    [
+     12,
+     0
+    ],
+    [
+     12,
+     42
+    ],
+    [
+     13,
+     1
+    ],
+    [
+     13,
+     43
+    ],
+    [
+     15,
+     -1
+    ],
+    [
+     15,
+     44
+    ],
+    [
+     16,
+     44
+    ],
+    [
+     18,
+     0
+    ],
+    [
+     20,
+     0
+    ],
+    [
+     20,
+     4
+    ],
+    [
+     22,
+     -2
+    ],
+    [
+     22,
+     2
+    ],
+    [
+     23,
+     40
+    ],
+    [
+     24,
+     44
+    ],
+    [
+     25,
+     0
+    ],
+    [
+     26,
+     42
+    ],
+    [
+     27,
+     43
+    ],
+    [
+     29,
+     0
+    ],
+    [
+     29,
+     44
+    ],
+    [
+     30,
+     2
+    ],
+    [
+     30,
+     44
+    ],
+    [
+     31,
+     43
+    ],
+    [
+     32,
+     5
+    ],
+    [
+     35,
+     39
+    ],
+    [
+     36,
+     3
+    ],
+    [
+     36,
+     40
+    ],
+    [
+     36,
+     44
+    ],
+    [
+     37,
+     2
+    ],
+    [
+     37,
+     5
+    ],
+    [
+     37,
+     39
+    ],
+    [
+     37,
+     43
+    ],
+    [
+     37,
+     44
+    ],
+    [
+     38,
+     23
+    ],
+    [
+     38,
+     32
+    ],
+    [
+     38,
+     40
+    ],
+    [
+     38,
+     43
+    ],
+    [
+     39,
+     1
+    ],
+    [
+     39,
+     6
+    ],
+    [
+     39,
+     20
+    ],
+    [
+     39,
+     30
+    ],
+    [
+     39,
+     33
+    ],
+    [
+     39,
+     38
+    ],
+    [
+     39,
+     41
+    ],
+    [
+     39,
+     42
+    ],
+    [
+     40,
+     2
+    ],
+    [
+     40,
+     9
+    ],
+    [
+     40,
+     15
+    ],
+    [
+     40,
+     18
+    ],
+    [
+     40,
+     19
+    ],
+    [
+     40,
+     23
+    ],
+    [
+     40,
+     29
+    ],
+    [
+     41,
+     3
+    ],
+    [
+     41,
+     4
+    ],
+    [
+     41,
+     16
+    ],
+    [
+     43,
+     12
+    ],
+    [
+     43,
+     16
+    ],
+    [
+     43,
+     26
+    ]
+   ],
+   "people": [
+    "offroad"
+   ],
+   "credit": "offroad-ant",
+   "published": "2026-12-23T11:48:56Z",
+   "where": "GitHub",
+   "source": "https://github.com/gtjmpaamgdgtpdj/langton-ant-97",
+   "tools": "Claude Opus 5.6",
+   "story": "The first start with fewer than 100 squares. A 288-square board was found without looking at the published example, then reduced by removing, adding and moving squares while the walk still ended in the same spiral.",
+   "proofs": [
+    {
+     "kind": "lean",
+     "label": "Lean 4 proof by the author",
+     "url": "https://github.com/gtjmpaamgdgtpdj/langton-ant-97/blob/f02fb32c62cf7a0e931552ffb3171c3bc4741d56/Langton97.lean"
+    }
+   ],
+   "links": [
+    {
+     "label": "Repository",
+     "url": "https://github.com/gtjmpaamgdgtpdj/langton-ant-97"
+    },
+    {
+     "label": "Coordinates in the original file",
+     "url": "https://github.com/gtjmpaamgdgtpdj/langton-ant-97/blob/f02fb32c62cf7a0e931552ffb3171c3bc4741d56/cells.txt"
+    }
+   ],
+   "licence": "MIT"
+  }
+ ]
+}

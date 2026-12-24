@@ -1,0 +1,277 @@
+{
+ "leads": [
+  {
+   "url": "https://github.com/Peiyuan-Cai/langton-ant-spiral-12",
+   "title": "Peiyuan-Cai/langton-ant-spiral-12",
+   "source": "GitHub repositories",
+   "seen": "2026-12-24T04:05:14Z",
+   "status": "reviewed",
+   "best": 12,
+   "board": {
+    "black": [
+     [
+      -2,
+      1
+     ],
+     [
+      1,
+      9
+     ],
+     [
+      1,
+      11
+     ],
+     [
+      2,
+      -11
+     ],
+     [
+      2,
+      -3
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      2,
+      11
+     ],
+     [
+      3,
+      -10
+     ],
+     [
+      4,
+      10
+     ],
+     [
+      9,
+      -2
+     ],
+     [
+      9,
+      4
+     ],
+     [
+      11,
+      -1
+     ]
+    ],
+    "ant": [
+     0,
+     0
+    ],
+    "heading": 0
+   }
+  },
+  {
+   "url": "https://github.com/gtjmpaamgdgtpdj/langton-ant-97",
+   "title": "gtjmpaamgdgtpdj/langton-ant-97",
+   "source": "GitHub repositories",
+   "seen": "2026-12-24T04:05:14Z",
+   "status": "reviewed",
+   "best": 97
+  },
+  {
+   "url": "https://github.com/hggy6frdch-hue/langton-ant-231",
+   "title": "hggy6frdch-hue/langton-ant-231",
+   "source": "GitHub repositories",
+   "seen": "2026-12-24T04:05:14Z",
+   "status": "reviewed",
+   "best": null
+  },
+  {
+   "url": "https://github.com/cairn100/turmites",
+   "title": "cairn100/turmites",
+   "source": "GitHub repositories",
+   "seen": "2026-12-24T04:05:14Z",
+   "status": "ignored",
+   "best": null
+  },
+  {
+   "url": "https://github.com/NovaNine/claude-langtons-ant",
+   "title": "NovaNine/claude-langtons-ant",
+   "source": "GitHub repositories",
+   "seen": "2026-12-24T04:05:14Z",
+   "status": "ignored",
+   "best": null
+  },
+  {
+   "url": "https://github.com/Peiyuan-Cai/langton-ant-spiral",
+   "title": "Peiyuan-Cai/langton-ant-spiral",
+   "source": "GitHub repositories",
+   "seen": "2026-12-24T04:05:14Z",
+   "status": "reviewed",
+   "best": null
+  },
+  {
+   "url": "https://github.com/SyntaxDavi/langtons-ant-spirals",
+   "title": "SyntaxDavi/langtons-ant-spirals",
+   "source": "GitHub repositories",
+   "seen": "2026-12-24T04:05:14Z",
+   "status": "reviewed",
+   "best": null
+  },
+  {
+   "url": "https://github.com/lcww1/turmite-lean",
+   "title": "lcww1/turmite-lean",
+   "source": "GitHub repositories",
+   "seen": "2026-12-24T04:05:14Z",
+   "status": "ignored",
+   "best": null
+  },
+  {
+   "url": "https://github.com/To-marigi/langtons-ant-highway",
+   "title": "To-marigi/langtons-ant-highway",
+   "source": "GitHub repositories",
+   "seen": "2026-12-24T04:05:14Z",
+   "status": "reviewed",
+   "best": null
+  },
+  {
+   "url": "https://github.com/chw5gvkd82-cpu/langtons-ant-spiral-seeds",
+   "title": "chw5gvkd82-cpu/langtons-ant-spiral-seeds",
+   "source": "GitHub repositories",
+   "seen": "2026-12-24T04:05:14Z",
+   "status": "reviewed",
+   "best": null
+  },
+  {
+   "url": "https://github.com/stoatworks-labs/langton",
+   "title": "stoatworks-labs/langton",
+   "source": "GitHub repositories",
+   "seen": "2026-12-24T04:05:14Z",
+   "status": "ignored",
+   "best": null
+  },
+  {
+   "url": "https://github.com/404RubberDuck/langton-ant",
+   "title": "404RubberDuck/langton-ant",
+   "source": "GitHub repositories",
+   "seen": "2026-12-24T04:05:14Z",
+   "status": "reviewed",
+   "best": null
+  },
+  {
+   "url": "https://github.com/imfinn/langton-ant",
+   "title": "imfinn/langton-ant",
+   "source": "GitHub repositories",
+   "seen": "2026-12-24T04:05:14Z",
+   "status": "reviewed",
+   "best": null
+  },
+  {
+   "url": "https://github.com/imfinn/langton-two-black",
+   "title": "imfinn/langton-two-black",
+   "source": "GitHub repositories",
+   "seen": "2026-12-24T04:05:14Z",
+   "status": "reviewed",
+   "best": null
+  },
+  {
+   "url": "https://github.com/Mutsu-Saki-841/Langton-Highway",
+   "title": "Mutsu-Saki-841/Langton-Highway",
+   "source": "GitHub repositories",
+   "seen": "2026-12-24T04:05:14Z",
+   "status": "reviewed",
+   "best": null
+  },
+  {
+   "url": "https://hexagonmath.org/abs/2612.06705v1",
+   "title": "An 18-square non-highway seed for Langton's ant",
+   "source": "Hexagon",
+   "seen": "2026-12-24T04:05:14Z",
+   "status": "reviewed",
+   "best": null
+  },
+  {
+   "url": "https://hexagonmath.org/abs/2612.05791v1",
+   "title": "Langton’s ant and a non-periodic turn sequence",
+   "source": "Hexagon",
+   "seen": "2026-12-24T04:05:14Z",
+   "status": "reviewed",
+   "best": null
+  },
+  {
+   "url": "https://hexagonmath.org/abs/2612.05796v1",
+   "title": "Growing spirals for Langton's ant: notched outlines and an infinite family",
+   "source": "Hexagon",
+   "seen": "2026-12-24T04:05:14Z",
+   "status": "reviewed",
+   "best": null
+  },
+  {
+   "url": "https://hexagonmath.org/abs/2612.04807v1",
+   "title": "Two smaller seeds for the expanding spiral of Langton's ant",
+   "source": "Hexagon",
+   "seen": "2026-12-24T04:05:14Z",
+   "status": "reviewed",
+   "best": null
+  },
+  {
+   "url": "https://hexagonmath.org/abs/2612.04270v1",
+   "title": "Langton's ant need not build a highway",
+   "source": "Hexagon",
+   "seen": "2026-12-24T04:05:14Z",
+   "status": "reviewed",
+   "best": null
+  },
+  {
+   "url": "https://aixiv.online/abs/2612.08429",
+   "title": "Langton’s ant and a non-periodic turn sequence",
+   "source": "aiXiv problem page",
+   "seen": "2026-12-24T04:05:14Z",
+   "status": "reviewed",
+   "best": null
+  },
+  {
+   "url": "https://aixiv.online/abs/2612.08396",
+   "title": "Growing spirals for Langton's ant: notched outlines and an infinite family",
+   "source": "aiXiv problem page",
+   "seen": "2026-12-24T04:05:14Z",
+   "status": "reviewed",
+   "best": null
+  },
+  {
+   "url": "https://aixiv.online/abs/2612.07875",
+   "title": "The highway conjecture for Langton's ant",
+   "source": "aiXiv problem page",
+   "seen": "2026-12-24T04:05:14Z",
+   "status": "reviewed",
+   "best": null
+  },
+  {
+   "url": "https://community.wolfram.com/t/langtons-ant-the-expanding-spiral-seed-is-down-to-236-black-squares/28919/1",
+   "title": "Post by Yasushi Kawaguchi",
+   "source": "Wolfram Community",
+   "seen": "2026-12-24T04:05:14Z",
+   "status": "reviewed",
+   "best": null
+  },
+  {
+   "url": "https://community.wolfram.com/t/langtons-ant-the-expanding-spiral-seed-is-down-to-236-black-squares/28919/2",
+   "title": "Post by Yasushi Kawaguchi",
+   "source": "Wolfram Community",
+   "seen": "2026-12-24T04:05:14Z",
+   "status": "reviewed",
+   "best": null
+  },
+  {
+   "url": "https://community.wolfram.com/t/langtons-ant-the-expanding-spiral-seed-is-down-to-236-black-squares/28919/4",
+   "title": "Post by Yasushi Kawaguchi",
+   "source": "Wolfram Community",
+   "seen": "2026-12-24T04:05:14Z",
+   "status": "reviewed",
+   "best": null
+  },
+  {
+   "url": "https://community.wolfram.com/t/langtons-ant-the-expanding-spiral-seed-is-down-to-236-black-squares/28919/5",
+   "title": "Post by Peiyuan Cai",
+   "source": "Wolfram Community",
+   "seen": "2026-12-24T04:05:14Z",
+   "status": "reviewed",
+   "best": null
+  }
+ ]
+}
