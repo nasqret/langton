@@ -1,6 +1,22 @@
 {
  "leads": [
   {
+   "url": "https://github.com/blueprint202609/langton-ant-19",
+   "title": "blueprint202609/langton-ant-19",
+   "source": "GitHub repositories",
+   "seen": "2026-12-24T08:13:47Z",
+   "status": "new",
+   "best": 19
+  },
+  {
+   "url": "https://hexagonmath.org/abs/2612.06991v1",
+   "title": "Twelve black squares suffice for Langton's ant to avoid the highway",
+   "source": "Hexagon",
+   "seen": "2026-12-24T08:13:47Z",
+   "status": "new",
+   "best": null
+  },
+  {
    "url": "https://github.com/Peiyuan-Cai/langton-ant-spiral-12",
    "title": "Peiyuan-Cai/langton-ant-spiral-12",
    "source": "GitHub repositories",
