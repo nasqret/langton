@@ -164,29 +164,157 @@ def detail(b, shown):
 </article>"""
 
 
-def lane(boards, columns=24):
-    best = boards[0]["count"]
-    have = {b["count"] for b in boards}
+# --- one place for each number of squares --------------------------------------------
+
+ROAD = 12              # numbers drawn as a road, twelve in a row
+NEAR = 24              # up to here each start has a picture of its own
+PLACES = {"github.com": "GitHub", "x.com": "X", "hexagonmath.org": "Hexagon",
+          "community.wolfram.com": "Wolfram Community", "nasqret.github.io": "this page"}
+
+
+def place(url):
+    return PLACES[url.split("/")[2]]
+
+
+def firsts(boards):
+    """The first start for each number. A start with a new number takes its place at once."""
+    rows = {r["count"]: r for r in json.loads((DATA / "firsts.json").read_text())["firsts"]}
+    for b in boards:
+        if b["published"] and b["count"] not in rows:
+            rows[b["count"]] = {"count": b["count"], "kind": "start", "who": None, "credit": b["credit"],
+                                "time": b["published"], "url": b["source"], "board": b["id"]}
+    return [rows[n] for n in sorted(rows)]
+
+
+def hundreds(rows):
+    """The groups behind the first two dozen: 24 to 99, 100 to 199 and so on."""
+    top = rows[-1]["count"]
+    return [(max(n, NEAR), min(n + 99, top)) for n in range(0, top + 1, 100)]
+
+
+def finder(r, people, key="name"):
+    return people[r["who"]][key] if r["who"] else r["credit"]
+
+
+def tell(r, people):
+    """Where the start with this number comes from, in words, with its links."""
+    n, name, kind = r["count"], finder(r, people), r["kind"]
+    source = {"url": r["url"], "label": f"Source on {place(r['url'])}"}
+    refs, shown = [source], r.get("squares")
+    if kind == "ours":
+        refs = [{"url": "#18", "label": "Our start with 18 squares"}] if n not in (13, 17, 20, 21, 23) else []
+        made = (f"It extends our start with 18 squares." if refs else f"It came out of a computer search run with {r['tools']}.")
+        text = f"We found nobody who had published a start with exactly {n} black squares, so we built this one by computer. {made}"
+    elif kind == "log":
+        text = f"{name} published the log of a long search. This board is one of its steps, on the way to a smaller start."
+    elif n == 740:
+        text = (f"{name} reported 219 boards that differ from the first start in a single square and never build a highway. "
+                "We found no list of them. The board shown is the first start without one of its squares.")
+    elif kind == "claim":
+        text = {382: f"{name} named it as a step on the way from 385 squares to 236."}.get(
+            n, f"{name} reported it as a variation of the start with 239 squares, made by swaps that remove two squares and add one.")
+    else:
+        text = f"{name} published this start."
+    if shown == "naskrecki":
+        text += " We found no list of its squares, so the board shown is one we built with the same number. It extends our start with 18 squares."
+    elif shown and shown != "gundersen":
+        text += f" We found no list of its squares, so the board shown is a step in the search log of {people[shown]['name']} with the same number."
+        refs.append({"url": r["squares_url"], "label": "The board shown"})
+    if "also" in r:
+        o = r["also"]
+        text += f" {people[o['who']]['name']} announced a start with the same number on {day(o['time'])}."
+        refs.append({"url": o["url"], "label": f"{people[o['who']]['short']} on {place(o['url'])}"})
+    return text, refs
+
+
+def number(r, people):
+    """Everything the page shows about one number, as a file of its own."""
+    f, n = r["facts"], r["count"]
+    text, refs = tell(r, people)
+    end = f["from"] + DOUBLE_LAPS * f["lap"] + f["lap_growth"] * DOUBLE_LAPS * (DOUBLE_LAPS - 1) // 2
+    steps = [(0, "Step 0, the start"), (f["settles"], f"Step {num(f['settles'])}, the pattern sets in"),
+             (f["from"], f"Step {num(f['from'])}, our check begins"), (end, f"Step {num(end)}, twelve double laps later")]
+    drop = (f"Every square matters. Remove any one of them and the ant is on the highway after {num(r['onsets'][0])} to {num(r['onsets'][1])} steps."
+            if r["needed"] == n else f"Of the {n} squares, {n - r['needed']} can be removed one at a time without bringing the highway back.")
+    drop += (f" On its whole walk, before and after this moment, the number of black squares never falls below {n}." if r["fewest"] == n else
+             f" On its walk the ant also meets a board with {r['fewest']} black squares.")
+    refs = refs + [{"url": f"sizes/#{n}", "label": f"{n} squares on the walk of the smallest start"}]
+    shown = r.get("squares")
+    credit = "built for this page" if r["kind"] == "ours" else finder(r, people)
+    if shown and shown != "gundersen":
+        credit += ", shown with a board " + ("built here" if shown == "naskrecki" else f"by {people[shown]['name']}")
+    return {"count": n, "credit": credit,
+            "title": f"{n} squares, built for this page" if r["kind"] == "ours" else
+                     f"{n} squares, announced by {finder(r, people)}" if shown else f"{n} squares by {finder(r, people)}",
+            "date": f"{day(r['time'])}, {when(r['time']):%H:%M} UTC, on {place(r['url'])}", "published": r["time"],
+            "story": text, "links": refs, "drop": drop, "ant": r["ant"], "heading": r["heading"], "heading_name": FACING[r["heading"]],
+            "black": r["black"], "facts": f, "certificate": r["certificate"], "end": end, "chapters": [{"step": s, "label": t} for s, t in steps]}
+
+
+def slot(r, people, inner):
+    """One place in the table: picture, number, finder, day."""
+    n, ours = r["count"], r["kind"] == "ours"
+    name = "Built here" if ours else finder(r, people, "short")
+    kind = {"ours": "built for this page", "log": "a step in a published search log", "claim": "announced"}.get(r["kind"], "published")
+    title = f"{n} squares, {kind}, {day(r['time'], year=False)}, {when(r['time']):%H:%M} UTC" + ("" if ours else f", {finder(r, people)}")
+    board = f' data-board="{e(r["board"])}"' if "board" in r else ""
+    cells = re.sub(r"(?<=[a-z])(?=\d)", "<wbr>", e(name))
+    return (f'<li{" class=ours" if ours else ""}><a href="#{e(r.get("board", n))}" data-n="{n}"{board} title="{e(title)}">{inner}'
+            f"<b>{n}</b><span>{cells}</span><small>{when(r['time']).day} {when(r['time']):%b}</small></a></li>")
+
+
+def road(rows, boards, people):
+    """The first numbers: always a highway, unknown, and from the record on a start for each."""
+    have, best = {r["count"]: r for r in rows}, rows[0]["count"]
+    proved = {0: ("Empty grid", None), 1: ("ke", "Hao Ke"), 2: ("imfinn", "imfinn"), 3: ("qunxing", "Qunxing")}
     cells = []
-    for n in range(columns):
-        kind = "done" if n <= 3 else "open" if n < best else "none"
-        small = "" if n in (0, 3, 4, best - 1, best, 15, 18, columns - 1) else " skip-small"
-        cells.append(f'<li class="{kind}{small}">{"<i></i>" if n in have else ""}<span>{n}</span></li>')
-    return (f'<div class="lane"><ol>{"".join(cells)}</ol>'
-            f'<div style="grid-template-columns:4fr {best - 4}fr {columns - best}fr">'
-            f"<p><b>Always a highway.</b> Proved for up to three squares.</p>"
-            f"<p><b>Nobody knows.</b> No proof, no example.</p>"
-            f"<p><b>A start without a highway exists</b> for {best} and every larger number. Black squares mark the starts above.</p></div></div>")
+    for n in range(ROAD):
+        if n in proved:
+            key, name = proved[n]
+            who = link(people[key]["links"][0][1], name) if name else key
+            cells.append(f'<li class="done"><i></i><b>{n}</b><span>{who}</span></li>')
+        elif n < best:
+            cells.append(f'<li class="open"><i></i><b>{n}</b><span>Free</span></li>')
+    by_id = {b["id"]: b for b in boards}
+    near = "".join(slot(r, people, seed_svg(by_id[r["board"]] if "board" in r else r)) for r in rows if r["count"] < NEAR)
+    free = words(best - 4).lower()
+    smaller = "place is" if best == 5 else "places are"
+    return (f'<ol class="road">{"".join(cells)}</ol>\n'
+            f'  <div class="under"><p><b>Always a highway.</b> Proved for one black square by Hao Ke, for two by imfinn and for three by Qunxing.</p>\n'
+            f'  <div class="invite"><h3>These {free} {smaller} free</h3>'
+            f"<p>Nobody has published a start with 4 to {best - 1} black squares that avoids the highway, or a proof that there is none. "
+            f"Find one and the place carries your name.</p>"
+            f'<p class="row"><a class="go" href="#check">Check your start</a><a class="go" href="{REPO}/issues/new">Send it to us on GitHub</a></p></div></div>\n'
+            f'  <ol class="slots near">{near}</ol>')
 
 
-def lane_text(boards, people):
-    def who(key, label):
-        return link(people[key]["links"][0][1], label)
-    best = boards[0]["count"]
-    return (f"{who('ke', 'Hao Ke')} proved that one black square always leads to the highway, {who('imfinn', 'imfinn')} "
-            f"did it for two and {who('qunxing', 'Qunxing')} for three. From {best} on every number is possible. The {best}-square walk "
-            f"adds or removes one black square at each step and their number grows without limit, so it passes through every larger number, "
-            f"and each board it passes is a start of its own.")
+def groups(rows, people):
+    """The other numbers, a hundred at a time, closed until somebody opens them."""
+    out = []
+    for low, high in hundreds(rows):
+        part = [r for r in rows if low <= r["count"] <= high]
+        others = {}
+        for r in part:
+            if r["kind"] != "ours":
+                others[r["who"]] = others.get(r["who"], 0) + 1
+        said = [f"{k} by {people[w]['short']}" for w, k in sorted(others.items(), key=lambda z: -z[1])]
+        said.append(f"{len(part) - sum(others.values())} built here")
+        marks = "".join(f"M{r['count'] - low} 0h1v1h-1z" for r in part if r["kind"] != "ours")
+        lines = high // 10 - low // 10 + 1
+        cells = "".join(slot(r, people, f'<i style="--x:{r["count"] % 10};--y:{r["count"] // 10 - low // 10}"></i>') for r in part)
+        out.append(f'<details><summary><b>{low} to {high}</b>'
+                   f'<svg viewBox="0 0 {high - low + 1} 1" preserveAspectRatio="none" aria-hidden="true"><path d="{marks}"/></svg>'
+                   f'<span>{", ".join(said)}</span></summary>'
+                   f'<ol class="slots" style="--s:url(img/firsts-{low}.png);--l:{lines};--from:{low % 5 + 1 if low % 5 else 1}">{cells}</ol></details>')
+    return "\n  ".join(out)
+
+
+def firsts_text(rows):
+    ours = sum(r["kind"] == "ours" for r in rows)
+    low, high = rows[0]["count"], rows[-1]["count"]
+    return (f"Each place belongs to the first start published with exactly that many black squares. From {low} to {high} every place is taken: "
+            f"{len(rows) - ours} by published starts, and {ours} by starts we built for this page because we found none. "
+            f"Click a number to watch it and to see its squares, its source and its proof.")
 
 
 def compare(boards):
@@ -271,6 +399,7 @@ def version():
 def page(boards, people, private):
     best = boards[0]
     title, rows = race(people)
+    rows_n = firsts(boards)
     twelve_title, thumbs = twelve()
     small = min((b for b in boards if b["published"]), key=lambda b: b["facts"]["read"])
     data = [{"id": b["id"], "credit": b["credit"], "ant": b["ant"], "heading": b["heading"], "black": b["black"],
@@ -282,14 +411,15 @@ def page(boards, people, private):
         "best": best["id"],
         "sign": sign(boards).replace("\n    ", "\n    "),
         "details": "\n".join(detail(b, i == 0) for i, b in enumerate(boards)),
-        "lane": lane(boards), "lane_text": lane_text(boards, people),
+        "firsts_text": firsts_text(rows_n), "road": road(rows_n, boards, people), "groups": groups(rows_n, people),
+        "low": rows_n[0]["count"], "high": rows_n[-1]["count"],
         "compare": compare(boards), "twelve_title": twelve_title, "twelve": thumbs, "race_title": title, "race": rows,
         "people": people_list(people), "links": links(), "repo": REPO,
         "fold_board": small["id"], "fold_count": small["count"],
         "footer_links": " ".join([link(REPO, "Source and data"), link("data/boards.json", "All starts as JSON"),
                                   link(f"{REPO}/blob/main/tools/fold.py", "The checking program")]),
     }
-    raw = {"sign", "details", "lane", "lane_text", "compare", "twelve", "race", "people", "links", "private_notice", "footer_links"}
+    raw = {"sign", "details", "road", "groups", "compare", "twelve", "race", "people", "links", "private_notice", "footer_links"}
     text = (SITE / "page.html").read_text()
     for key, value in fields.items():
         text = text.replace("{{" + key + "}}", str(value) if key in raw else e(value))
@@ -308,10 +438,10 @@ def write(out, private):
     out.mkdir(parents=True, exist_ok=True)
     (out / "index.html").write_text(page(boards, people, private))
     (out / ".nojekyll").write_text("")
-    sizes = ROOT / "sizes" / "index.html"
-    if sizes.is_file():
+    sizes = next((d for d in (ROOT / "sizes", ROOT / "public/sizes") if d.exists()), None)
+    if sizes:
         (out / "sizes").mkdir(exist_ok=True)
-        shutil.copy(sizes, out / "sizes" / "index.html")
+        shutil.copy(sizes / "index.html", out / "sizes/index.html")
     for name in ("site.css", "mark.svg"):
         shutil.copy(SITE / name, out / name)
     (out / "js").mkdir(exist_ok=True)
@@ -336,8 +466,12 @@ def write(out, private):
         {"about": "Starts from which Langton's ant never builds a highway: the first one and those with fewer than 100 black squares. "
                   "White: turn right. Black: turn left. x grows to the east, y to the north. Headings 0 to 3 are north, east, south, west.",
          "boards": listing}, ensure_ascii=False, indent=1) + "\n")
-    for name in ("race.json", "people.json", "links.json", "twelve.json"):
+    for name in ("race.json", "people.json", "links.json", "twelve.json", "firsts.json"):
         shutil.copy(DATA / name, out / "data" / name)
+    (out / "data/firsts").mkdir(exist_ok=True)
+    for r in firsts(boards):
+        if "board" not in r:
+            (out / f"data/firsts/{r['count']}.json").write_text(json.dumps(number(r, people), ensure_ascii=False, separators=(",", ":")) + "\n")
     images = ROOT / "media"
     for b in boards:
         for f in [*images.glob(f"{b['id']}-[0-9].png")]:
@@ -345,6 +479,8 @@ def write(out, private):
         for f in [images / f"{b['id']}.mp4", images / f"{b['id']}.gif"]:
             if f.exists():
                 shutil.copy(f, out / "media" / f.name)
+    for f in images.glob("firsts-*.png"):
+        shutil.copy(f, out / "img" / f.name)
     if (images / "card.png").exists():
         shutil.copy(images / "card.png", out / "img/card.png")
     for name in keep:
@@ -355,11 +491,11 @@ def write(out, private):
 
 def guard(out):
     """Refuse a public build that mentions any unpublished start."""
-    secret = [b for b in json.loads((DATA / "boards.json").read_text())["boards"] if b["visibility"] != "public"]
+    secret = [b for b in json.loads((DATA / "boards.json").read_text())["boards"] if b["visibility"] not in ("public", "table")]
     bad = []
     for path in out.rglob("*"):
         if path.is_file() and ".git/" not in str(path.relative_to(out)) + "/":
-            if any(path.name.split(".")[0].split("-")[0] == b["id"] for b in secret):
+            if path.parent.name != "firsts" and any(path.name.split(".")[0].split("-")[0] == b["id"] for b in secret):
                 bad.append(f"{path}: file for an unpublished start")
             if path.suffix in {".html", ".json", ".csv", ".js", ".md", ".svg", ".py", ".yml", ".lean", ".txt"}:
                 text = path.read_text()

@@ -2,10 +2,6 @@
 
 **Dashboard: https://nasqret.github.io/langton/**
 
-[Explore every size from 12 to 741](https://nasqret.github.io/langton/sizes/) · [Construction and independent checks](sizes/README.md)
-
-For each of these 730 sizes a start derived from Cai’s 12-square board spirals forever. Erasing any one of its black squares produces a highway. The historical examples below keep their original credits.
-
 Langton's ant turns right on a white square and left on a black one, flips the
 square and steps forward. From almost every start people have tried it ends up
 building a "highway", a pattern that repeats every 104 steps. On 16 December 2026
@@ -28,16 +24,36 @@ black squares, with credits, pictures, animations and links, and checks each one
 | 97 | [offroad-ant](https://github.com/gtjmpaamgdgtpdj/langton-ant-97) | 2026-12-23 11:48 |
 | 741 | [Benjamin Gundersen](https://github.com/404RubberDuck/langton-ant) | 2026-12-16 23:47 |
 
+## A start for every number
+
+[The first start for each number of squares](https://nasqret.github.io/langton/#first)
+has one place for every number from 0 to 741. Zero to three black squares always
+lead to the highway. From 12 on every place is taken, by the first start published
+with exactly that number or, where we found none, by one we built. Each of those
+is the smallest board on its whole walk, and each of its squares is needed.
+**The places from 4 to 11 are free.** Find a start for one of them, or an earlier
+one for any other place, and it goes to you: please
+[open an issue](https://github.com/nasqret/langton/issues/new).
+
+A single walk can also pass through every number.
+[Every size from 12 to 741](https://nasqret.github.io/langton/sizes/) runs Peiyuan
+Cai's 12 squares backwards and picks a board for each number. Erasing any one
+black square of it brings the highway back
+([construction and independent checks](sizes/README.md)).
+
 ## What is here
 
 | Path | Contents |
 |---|---|
 | `data/boards.json` | the starts: coordinates, the ant, credits, sources |
 | `data/certificates/` | the finite check for each start, as JSON |
+| `data/firsts.json` | the first start for each number of squares, with its source and its check |
+| `sizes/` | every size on the walk of the 12-square start, with proofs |
 | `data/race.json`, `people.json`, `links.json` | the timeline, the people, further links |
 | `data/leads.json` | pages found by the web sweep |
 | `tools/fold.py` | the checking program (Python, standard library only) |
 | `site/js/fold.js` | the same check, written again for the browser |
+| `tools/needed.cpp` | takes away one square at a time and looks for the highway |
 | `tools/watch.py` | the web sweep |
 | `tools/build.py` | builds the site |
 | `tools/render.py` | draws the pictures and films |
@@ -46,7 +62,10 @@ black squares, with credits, pictures, animations and links, and checks each one
 
 ```
 python3 tests/test_fold.py       every start passes, damaged ones are refused
+python3 tests/test_firsts.py     the same for the start of every number
 node tests/agree.mjs             the browser program agrees with the Python program
+node tests/firsts.mjs            and does so for every number
+python3 sizes/catalogue.py --check --jobs 4      every size on one walk
 python3 tools/build.py           writes the site to build/public
 ```
 

@@ -3,6 +3,7 @@
     python3 tools/render.py              all boards in data/boards.json
     python3 tools/render.py 12 card      only these
     python3 tools/render.py stills       all still pictures, no films
+    python3 tools/render.py firsts       small pictures of the starts for each number
 
 Writes media. Needs Pillow, NumPy, ffmpeg and gifski.
 """
@@ -19,7 +20,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 from ant import STEP
-from build import load, num
+from build import firsts, hundreds, load, num
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "media"
@@ -142,6 +143,29 @@ def plate(w, h, b, step=None):
     return img.resize((w, h), Image.LANCZOS)
 
 
+def sprites(cell=144):
+    """The first start for each number of squares, ten in a row, a hundred in a file, black on clear."""
+    boards = load()
+    rows, by_id = firsts(boards), {b["id"]: b for b in boards}
+    for low, high in hundreds(rows):
+        img = Image.new("P", (10 * cell, (high // 10 - low // 10 + 1) * cell), 0)
+        img.putpalette([*WHITE, *BLACK])
+        d = ImageDraw.Draw(img)
+        for r in rows:
+            n = r["count"]
+            if not low <= n <= high:
+                continue
+            black = by_id[r["board"]]["black"] if "board" in r else r["black"]
+            xs, ys = [x for x, _ in black], [y for _, y in black]
+            w, h = max(xs) - min(xs) + 1, max(ys) - min(ys) + 1
+            k = max(1, (cell - 2) // max(w, h))
+            left, top = n % 10 * cell + (cell - k * w) // 2, (n // 10 - low // 10) * cell + (cell - k * h) // 2
+            for x, y in black:
+                px, py = left + (x - min(xs)) * k, top + (max(ys) - y) * k
+                d.rectangle([px, py, px + k - 1, py + k - 1], fill=1)
+        img.save(OUT / f"firsts-{low}.png", transparency=0, bits=1, optimize=True)
+
+
 def chapters(b):
     walk = Board(b)
     for i, c in enumerate(b["chapters"]):
@@ -225,6 +249,8 @@ if __name__ == "__main__":
     chosen = [b for b in everything if not wanted - {"stills"} or b["id"] in wanted]
     if not wanted - {"stills"} or "card" in wanted:
         card(everything)
+    if not wanted - {"stills"} or "firsts" in wanted:
+        sprites()
     films = [b for b in chosen if b["visibility"] == "public" and "stills" not in wanted]
     with ProcessPoolExecutor(5) as pool:
         list(pool.map(job, [("chapters", b) for b in chosen]))

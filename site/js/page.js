@@ -1,6 +1,6 @@
-import { HEADINGS } from './ant.js';
+import { HEADINGS, Walk } from './ant.js';
 import { Folding } from './folding.js';
-import { Viewer } from './viewer.js';
+import { Viewer, frame, still } from './viewer.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -46,35 +46,130 @@ const viewer = new Viewer($('#board'), (v) => {
 
 let current = null;
 
-function select(id, { play = false, push = false } = {}) {
-  const b = boards.get(id);
-  if (!b) return;
+/** Show a start: b from the list above, or one from the table of all numbers. */
+function open(b, { play = false, push = false } = {}) {
   current = b;
   edit(false);
   for (const a of $$('.sign a')) {
-    if (a.dataset.board === id) a.setAttribute('aria-current', 'true');
+    if (a.dataset.board === b.id) a.setAttribute('aria-current', 'true');
     else a.removeAttribute('aria-current');
   }
   for (const a of $$('.board')) {
-    a.hidden = a.id !== `b${id}`;
+    a.hidden = a.id !== `b${b.id}`;
     a.removeAttribute('data-more');
   }
-  $('#chapters').replaceChildren(...b.chapters.map(({ step, label, image }) => {
+  $('#chapters').replaceChildren(...b.chapters.map(({ step, label, image, picture }) => {
     const button = document.createElement('button');
     button.type = 'button';
     button.dataset.step = step;
-    const img = Object.assign(new Image(180, 135), { src: image, alt: '', decoding: 'async' });
     const text = document.createElement('span');
     text.textContent = label;
-    button.append(img, text);
+    button.append(picture ?? Object.assign(new Image(180, 135), { src: image, alt: '', decoding: 'async' }), text);
     button.onclick = () => { viewer.pause(); viewer.fit(); viewer.toStep(step); };
     return button;
   }));
   viewer.pause();
   viewer.load(b, b.end);
-  if (push) history.replaceState(null, '', `#${id}`);
+  caption(b);
+  if (push) history.replaceState(null, '', `#${b.id === 'number' ? b.count : b.id}`);
   if (play) viewer.play();
 }
+
+function select(id, options) {
+  if (boards.has(id)) open(boards.get(id), options);
+}
+
+// One start for each number of squares. Those without a file of their own above are fetched when needed.
+
+const slots = new Map($$('.slots a').map((a) => [Number(a.dataset.n), a]));
+const files = new Map();
+let asked = 0;
+
+async function go(n, options) {
+  const slot = slots.get(n);
+  if (!slot) return;
+  const mine = ++asked;
+  if (slot.dataset.board) { select(slot.dataset.board, options); return; }
+  if (!files.has(n)) {
+    files.set(n, fetch(`data/firsts/${n}.json`).then((r) => {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }));
+  }
+  let d;
+  try {
+    d = await files.get(n);
+  } catch {
+    files.delete(n);
+    if (mine === asked) $('#shown').textContent = `The start with ${n} squares could not be loaded. Try again.`;
+    return;
+  }
+  if (mine !== asked) return;
+  const box = frame(d), walk = new Walk(d);
+  const chapters = d.chapters.map((c) => ({ ...c, picture: still(walk.to(c.step), box, 360, 270) }));
+  certs.set('number', Promise.resolve(d.certificate));
+  describe(d);
+  open({ ...d, id: 'number', chapters }, options);
+}
+
+/** Who and how many, over the board, with the way to the neighbours. */
+function caption(b) {
+  const n = b.black.length, bold = document.createElement('b');
+  bold.textContent = `${n} squares`;
+  $('#shown').replaceChildren(bold, ` ${b.credit}`);
+  for (const [button, m, text] of [[$('#less'), n - 1, `‹ ${n - 1}`], [$('#more'), n + 1, `${n + 1} ›`]]) {
+    button.textContent = text;
+    button.disabled = !slots.has(m);
+    button.title = slots.has(m) ? `Show the start with ${m} squares` : 'No start is known';
+    button.onclick = () => go(m, { play: viewer.playing || !calm(), push: true });
+  }
+  for (const [m, a] of slots) {
+    if (m === n && (a.dataset.board ?? 'number') === b.id) a.setAttribute('aria-current', 'true');
+    else a.removeAttribute('aria-current');
+  }
+}
+
+/** Fill in the details of a start from the table. */
+function describe(d) {
+  const field = (name) => $(`#bnumber [data-field="${name}"]`);
+  const minus = (t) => String(t).replace(/-/g, '−');
+  for (const name of ['title', 'date', 'story', 'drop']) field(name).textContent = d[name];
+  field('links').replaceChildren(...d.links.map(({ url, label }) => {
+    const item = document.createElement('li');
+    item.append(Object.assign(document.createElement('a'), { href: url, textContent: label }));
+    return item;
+  }));
+  const f = d.facts;
+  field('facts').replaceChildren(...[
+    ['Box of the start', `${f.box[0]} × ${f.box[1]}`],
+    ['Ant', minus(`(${d.ant.join(', ')}), facing ${HEADINGS[d.heading]}`)],
+    ['Pattern sets in at step', num(f.settles)],
+    ['Black squares gained per double lap', f.gain],
+    ['Extra steps per double lap', f.lap_growth],
+  ].map(([name, value]) => {
+    const row = document.createElement('div');
+    row.append(Object.assign(document.createElement('dt'), { textContent: name }), Object.assign(document.createElement('dd'), { textContent: value }));
+    return row;
+  }));
+  field('coords').textContent = minus(d.black.map((c) => `(${c.join(', ')})`).join(', '));
+  field('file').href = `data/firsts/${d.count}.json`;
+  $('#bnumber output').textContent = '';
+}
+
+const toBoard = () => panel.scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' });
+
+$('#first').addEventListener('click', (e) => {
+  const slot = e.target.closest('.slots a');
+  if (!slot || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault();
+  go(Number(slot.dataset.n), { play: !calm(), push: true });
+  toBoard();
+});
+$('#jump').onsubmit = (e) => {
+  e.preventDefault();
+  go(Number($('#jumpto').value), { play: !calm(), push: true });
+  toBoard();
+};
 
 $('.sign').addEventListener('click', (e) => {
   const row = e.target.closest('a[data-board]');
@@ -155,7 +250,7 @@ for (const button of $$('.board [data-check]')) {
   button.onclick = async () => {
     const id = button.dataset.check, out = button.nextElementSibling;
     out.textContent = 'Checking.';
-    const answer = await ask('check', boards.get(id), await certificate(id));
+    const answer = await ask('check', boards.get(id) ?? current, await certificate(id));
     out.textContent = answer.verdict === 'spiral'
       ? `Passed in ${ms(answer.ms)}. ${num(answer.facts.labels)} positions in the pattern fold correctly, and none of the ${num(answer.facts.differ)} leftover squares is ever read.`
       : say(answer);
@@ -199,7 +294,7 @@ $('.compare tbody').addEventListener('click', (e) => {
   if (!link) return;
   e.preventDefault();
   select(link.dataset.board, { play: !calm(), push: true });
-  panel.scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' });
+  toBoard();
 });
 
 // --- all starts with 12 squares ----------------------------------------------------
@@ -379,7 +474,13 @@ fetch('data/watch.json', { cache: 'no-cache' }).then((r) => r.json()).then((w) =
 // --- start -----------------------------------------------------------------------------------
 
 const wanted = () => decodeURIComponent(location.hash.slice(1));
-addEventListener('hashchange', () => { if (boards.has(wanted())) select(wanted(), { play: !calm() }); });
-const first = boards.has(wanted()) ? wanted() : [...boards.keys()][0];
-select(first, { play: !calm() });
+function follow() {
+  const id = wanted();
+  if (boards.has(id)) select(id, { play: !calm() });
+  else if (slots.has(Number(id))) go(Number(id), { play: !calm() });
+  else return false;
+  return true;
+}
+addEventListener('hashchange', follow);
+if (!follow() || !current) select([...boards.keys()][0], { play: !calm() });
 if (calm()) viewer.seek(1);

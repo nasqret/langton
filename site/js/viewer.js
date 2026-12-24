@@ -64,9 +64,7 @@ export class Viewer {
     this.board = board;
     this.end = end;
     this.walk = new Walk(board);
-    const xs = board.black.map((c) => c[0]).concat(board.ant[0]);
-    const ys = board.black.map((c) => c[1]).concat(board.ant[1]);
-    this.box = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+    this.box = frame(board);
     this.follow = true;
     this.camera = null;
     this.toStep(at);
@@ -344,4 +342,25 @@ export class Viewer {
     ctx.fill();
     ctx.restore();
   }
+}
+
+/** A still picture of a walk, drawn like the board on screen. */
+export function still(walk, box, width, height) {
+  const v = Object.create(Viewer.prototype);
+  const canvas = Object.assign(document.createElement('canvas'), { width, height });
+  Object.assign(v, {
+    canvas, ctx: canvas.getContext('2d'), walk, box, ratio: 2, w: width / 2, h: height / 2, editing: false,
+    small: document.createElement('canvas'), middle: document.createElement('canvas'),
+  });
+  v.readColours();
+  v.camera = v.target();
+  v.paint();
+  return canvas;
+}
+
+/** The box around the black squares and the ant: left, right, bottom, top. */
+export function frame(board) {
+  const xs = board.black.map((c) => c[0]).concat(board.ant[0]);
+  const ys = board.black.map((c) => c[1]).concat(board.ant[1]);
+  return [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
 }

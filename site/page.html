@@ -26,6 +26,7 @@
 <header class="top">
   <a class="brand" href="#top"><img src="mark.svg" alt="" width="36" height="36">No highway</a>
   <nav aria-label="Sections">
+    <a href="#first">Every number</a>
     <a href="#compare">Compare</a>
     <a href="#race">The race</a>
     <a href="#check">Check a start</a>
@@ -51,6 +52,10 @@
   </nav>
 
   <div class="viewer" id="viewer" tabindex="-1">
+    <div class="shown">
+      <p id="shown" role="status"></p>
+      <div class="pair" role="group" aria-label="Neighbouring numbers of squares"><button type="button" id="less"></button><button type="button" id="more"></button></div>
+    </div>
     <div class="stage">
       <canvas id="board" role="img" aria-label="The ant running from the chosen start. Its position and the number of black squares are given below."></canvas>
       <noscript><img class="still" src="img/{{best}}-3.png" alt="The board of the smallest start after the pattern has set in"><p>The ant runs only with JavaScript switched on. Every start below links to a film.</p></noscript>
@@ -86,12 +91,46 @@
 
 <section class="details" aria-label="About this start">
 {{details}}
+<article class="board" id="bnumber" hidden>
+  <h2 data-field="title"></h2>
+  <p data-field="date"></p>
+  <div class="cols">
+    <div>
+      <h3>Where it comes from</h3>
+      <p data-field="story"></p>
+      <ul class="plain refs" data-field="links"></ul>
+    </div>
+    <div>
+      <h3>What the ant does</h3>
+      <dl class="facts" data-field="facts"></dl>
+    </div>
+    <div>
+      <h3>How we know it never ends</h3>
+      <p>The certificate is part of the file. Our Python program and your browser check it.</p>
+      <button type="button" data-check="number">Check it now</button><output></output>
+      <p class="small" data-field="drop"></p>
+    </div>
+    <div>
+      <h3>Black squares</h3>
+      <p class="coords" id="cnumber" tabindex="0" data-field="coords"></p>
+      <div class="row"><button type="button" data-copy="#cnumber">Copy</button><a data-field="file" href="data/firsts.json">JSON</a> <a href="#first">All numbers</a></div>
+    </div>
+  </div>
+</article>
 </section>
 
-<section class="known">
-  <h2>What is known for each number of squares</h2>
-  {{lane}}
-  <p>{{lane_text}}</p>
+<section id="first">
+  <h2>The first start for each number of squares</h2>
+  <p>{{firsts_text}}</p>
+  {{road}}
+  <div class="jump">
+    <h3>24 to {{high}}</h3>
+    <form id="jump"><label for="jumpto">Go to a number</label><input id="jumpto" type="number" min="{{low}}" max="{{high}}" step="1" inputmode="numeric" required><button type="submit">Show</button></form>
+    <p class="legend"><span class="key other"></span>published by others <span class="key ours"></span>built for this page</p>
+  </div>
+  {{groups}}
+  <p class="note" id="sizes"><b>What counts.</b> A single walk passes through many numbers of black squares. Run backwards, the 12 squares of Peiyuan Cai pass through every number from 12 to 741, and <a href="sizes/">a page of its own shows all of these boards</a>. So for the empty places we built starts with a walk of their own: on the whole walk, before and after, no board has fewer black squares, and if you remove any single square the highway comes back. Other people’s starts are shown as they published them, at the time of the post or commit, in UTC. We proved every board in this table with two programs. <a href="data/firsts.json">All of them as JSON</a></p>
+  <p class="note">Do you know an earlier one? <a href="{{repo}}/issues/new">Tell us</a> and the place goes to its finder.</p>
 </section>
 
 <section id="compare">
@@ -123,11 +162,6 @@
 
 <section id="race">
   <h2>{{race_title}}</h2>
-  <details id="sizes">
-    <summary>Every size from 12 to 741 · expand the full table</summary>
-    <p>These 730 derived starts all spiral. Erase any one black square and the ant builds a highway. <a href="sizes/">Open the table in a full page</a> or <a href="https://github.com/nasqret/langton/tree/main/sizes">read the proof</a>.</p>
-    <iframe src="sizes/#13" title="730 spiral starts by size" loading="lazy" style="width:100%;height:78vh;border:0"></iframe>
-  </details>
   <p>Every small square below is one black square of a published start. Each row links to its source. Grey rows were not records when they appeared.</p>
   {{race}}
   <p class="note">Times are those of the post or commit, in UTC. Counts above 100 are given as their authors report them. We checked the first start and every one under 100 ourselves.</p>
