@@ -137,7 +137,7 @@
        "https://github.com/Aether-254/langtonsant/tree/main/research/spiral-joints"
       ]
      ],
-     "note": "One Lean file is not public yet, so others cannot build the proof so far. In our own simulation all 16 patterns last for 40 million steps. Aether-254 found another kind of mark in simulations. Every later lap copies it into the new wall."
+     "note": "In our own simulation all 16 patterns last for 40 million steps. Aether-254 found another kind of mark in simulations. Every later lap copies it into the new wall."
     },
     {
      "id": "squares",
