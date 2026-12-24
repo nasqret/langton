@@ -112,11 +112,15 @@
    "short": "Ellwood",
    "about": "Pen name",
    "role": "race",
-   "did": "Gave starts with 231, 221 and 220 squares, each with a Lean proof.",
+   "did": "Gave starts with 231, 221 and 220 squares, each with a Lean proof. Proved that a pattern written into a wall of a spiral stays there for ever.",
    "links": [
     [
      "Code and Lean proof",
      "https://github.com/hggy6frdch-hue/langton-ant-231"
+    ],
+    [
+     "Patterns in a wall",
+     "https://github.com/hggy6frdch-hue/langton-wall-memory"
     ]
    ]
   },
@@ -226,7 +230,7 @@
    "short": "Aether-254",
    "about": "GitHub name",
    "role": "lower",
-   "did": "Gave a separate Lean proof for one black square. Showed that no finite start ends on a highway with a period below 138 other than the known one of 104 steps. Proved in Lean that two infinite families of inner corners repeat lap after lap.",
+   "did": "Gave a separate Lean proof for one black square. Showed that no finite start ends on a highway with a period below 138 other than the known one of 104 steps. Proved in Lean that two infinite families of inner corners repeat lap after lap. Found marks in the wall of a spiral that every later lap copies.",
    "links": [
     [
      "Lean project",
@@ -268,15 +272,55 @@
   },
   {
    "id": "tomarigi",
-   "name": "To-marigi",
-   "short": "To-marigi",
-   "about": "Pseudonym",
+   "name": "Kenichi Osaki",
+   "short": "Osaki",
+   "about": "To-marigi on GitHub",
    "role": "lower",
-   "did": "Every pattern with up to six black squares in the 11 × 11 box around the ant leads to the highway. All 4,050,906,850 were checked by computer.",
+   "did": "Checked more than four billion small patterns by computer. All lead to the highway. Proved the same for every vertical line of black squares and for many starts with squares far apart.",
    "links": [
     [
-     "Census and proof",
+     "Census and programs",
      "https://github.com/To-marigi/langtons-ant-highway"
+    ],
+    [
+     "Paper on lines",
+     "https://doi.org/10.5281/zenodo.25234111"
+    ],
+    [
+     "Paper on squares far apart",
+     "https://doi.org/10.5281/zenodo.25454565"
+    ]
+   ]
+  },
+  {
+   "id": "kersh",
+   "name": "Joshua Kersh",
+   "short": "Kersh",
+   "role": "lower",
+   "about": "joshkersh2000-wq on GitHub",
+   "did": "Proved that every solid black bar up to four squares thick, of any length, leads to the highway.",
+   "links": [
+    [
+     "Paper and programs",
+     "https://github.com/joshkersh2000-wq/Solid-bars-langtons-ant"
+    ]
+   ]
+  },
+  {
+   "id": "iason",
+   "name": "Iason Sklavenitis",
+   "short": "Sklavenitis",
+   "role": "lower",
+   "about": "iasonS on GitHub",
+   "did": "Gave a second proof that no highway is shorter than 104 steps, with Lean and a verified checker. Also made an atlas of 28 ants with other rules.",
+   "links": [
+    [
+     "The proof",
+     "https://github.com/iasonS/langtons-ant/tree/main/highway-104"
+    ],
+    [
+     "The atlas",
+     "https://github.com/iasonS/langtons-ant"
     ]
    ]
   },
@@ -378,7 +422,7 @@
    "short": "Josh Miller",
    "about": "josh150 on GitHub",
    "role": "lower",
-   "did": "Leads Wander, a project in which AI agents look for proofs. Showed in Lean that the ant with the rule RRRLL never builds a highway from the empty grid, and more about ants with other rules.",
+   "did": "Leads Wander, a project in which AI agents look for proofs. Showed in Lean that the ant with the rule RRRLL never builds a highway from the empty grid, what such ants conserve, and more about ants with other rules.",
    "links": [
     [
      "Wander, all proofs",

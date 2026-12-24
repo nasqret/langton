@@ -152,6 +152,26 @@
      "lcww1/turmite-highway-atlas",
      "https://github.com/lcww1/turmite-highway-atlas",
      "Highways of ants with other rules"
+    ],
+    [
+     "joshkersh2000-wq/Solid-bars-langtons-ant",
+     "https://github.com/joshkersh2000-wq/Solid-bars-langtons-ant",
+     "Every solid bar up to four squares thick leads to the highway"
+    ],
+    [
+     "hggy6frdch-hue/langton-wall-memory",
+     "https://github.com/hggy6frdch-hue/langton-wall-memory",
+     "Patterns in a spiral's wall that stay for ever, in Lean"
+    ],
+    [
+     "josh150/ant-conservation-laws",
+     "https://github.com/josh150/ant-conservation-laws",
+     "What ants such as RRRLL conserve, in Lean"
+    ],
+    [
+     "iasonS/langtons-ant",
+     "https://github.com/iasonS/langtons-ant",
+     "An atlas of 28 ants, and a second proof about highways of 104 steps"
     ]
    ]
   },

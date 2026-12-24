@@ -54,9 +54,13 @@
   {
    "id": "third",
    "question": "Highway, growing spiral, or something else?",
-   "known": "Every finite start whose fate is known ends in one of these two ways.",
+   "known": "Every finite start whose fate is known ends in one of these two ways. The wall of a spiral can carry marks that every lap copies. Aether-254 looks for marks that also move along the wall, and has found none so far.",
    "settle": "A finite start that provably ends in neither, or a proof that there is none.",
    "links": [
+    [
+     "Marks in the wall",
+     "#proved-memory"
+    ],
     [
      "The open thread",
      "https://github.com/nasqret/langton/issues/1"

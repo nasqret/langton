@@ -120,6 +120,26 @@
      "note": "The Lean proof is about walls without end. An L with 703 black squares has the shortest corner. We checked with our program that it never builds a highway."
     },
     {
+     "id": "memory",
+     "says": "A pattern can stay in the wall of a growing spiral for ever. For each 1 in a pattern of four bits, flip three squares in a wall of the 19-square spiral. The ant returns to its old path and never comes back to the pattern.",
+     "by": [
+      "ellwood"
+     ],
+     "when": "2026-12-24",
+     "how": "lean",
+     "links": [
+      [
+       "Note and Lean files",
+       "https://github.com/hggy6frdch-hue/langton-wall-memory"
+      ],
+      [
+       "The other kind, by Aether-254",
+       "https://github.com/Aether-254/langtonsant/tree/main/research/spiral-joints"
+      ]
+     ],
+     "note": "One Lean file is not public yet, so others cannot build the proof so far. In our own simulation all 16 patterns last for 40 million steps. Aether-254 found another kind of mark in simulations. Every later lap copies it into the new wall."
+    },
+    {
      "id": "squares",
      "says": "There are infinitely many square spirals. Each corner of the first one can be stretched, 30 steps at a time.",
      "by": [
@@ -251,7 +271,7 @@
     },
     {
      "id": "six",
-     "says": "Up to six black squares in the 11 × 11 box around the ant. All 4,050,906,850 patterns were checked.",
+     "says": "Everything in the 5 × 5 square with the ant in its centre. Also up to six black squares in the 11 × 11 square around the ant, which is 4,050,906,850 patterns.",
      "by": [
       "tomarigi"
      ],
@@ -276,6 +296,59 @@
       [
        "Lean proof",
        "https://github.com/oliverboersma/langtons-ant-4x4/tree/main/lean"
+      ]
+     ]
+    },
+    {
+     "id": "bars",
+     "says": "Every solid black bar up to four squares thick, of any length, with the ant on any of its squares.",
+     "by": [
+      "kersh"
+     ],
+     "when": "2026-10-25",
+     "how": "program",
+     "links": [
+      [
+       "Paper and programs",
+       "https://github.com/joshkersh2000-wq/Solid-bars-langtons-ant"
+      ]
+     ]
+    },
+    {
+     "id": "lines",
+     "says": "Every vertical line of black squares, of any length and in any column, if its upper end lies one row above the ant.",
+     "by": [
+      "tomarigi"
+     ],
+     "when": "2026-12-15",
+     "how": "program",
+     "links": [
+      [
+       "Paper",
+       "https://doi.org/10.5281/zenodo.25234111"
+      ],
+      [
+       "Programs",
+       "https://github.com/To-marigi/langtons-ant-highway/tree/main/paper5"
+      ]
+     ]
+    },
+    {
+     "id": "apart",
+     "says": "Many starts whose black squares lie far apart, with any number of them. A test that never runs the ant shows it from the places of the squares alone.",
+     "by": [
+      "tomarigi"
+     ],
+     "when": "2026-12-21",
+     "how": "program",
+     "links": [
+      [
+       "Paper",
+       "https://doi.org/10.5281/zenodo.25454565"
+      ],
+      [
+       "Programs",
+       "https://github.com/To-marigi/langtons-ant-highway/tree/main/paper6"
       ]
      ]
     },
@@ -319,7 +392,8 @@
      "id": "shortest",
      "says": "No highway repeats in fewer than 104 steps, and one that repeats in exactly 104 is the known one.",
      "by": [
-      "imfinn"
+      "imfinn",
+      "iason"
      ],
      "when": "2026-11-29",
      "how": "lean",
@@ -327,8 +401,13 @@
       [
        "Guide and Lean proof",
        "https://imfinn.github.io/langton-ant/shortest-highway/"
+      ],
+      [
+       "Second proof",
+       "https://github.com/iasonS/langtons-ant/tree/main/highway-104"
       ]
-     ]
+     ],
+     "note": "The second proof, of 1 December 2026, takes another road. In it a verified checker settles 12,753 cases."
     },
     {
      "id": "138",
@@ -526,6 +605,21 @@
       [
        "Second check, by a registry",
        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000158"
+      ]
+     ]
+    },
+    {
+     "id": "charges",
+     "says": "Take a rule with an odd number of right turns and then two left turns, such as RRRLL, on a board with even sides that wraps around. Every additive quantity that this ant conserves is known. Each is built from one sum for every row and column and from parities.",
+     "by": [
+      "josh"
+     ],
+     "when": "2026-12-24",
+     "how": "lean",
+     "links": [
+      [
+       "Lean proof",
+       "https://github.com/josh150/ant-conservation-laws"
       ]
      ]
     }
