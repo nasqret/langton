@@ -4,7 +4,7 @@
   {
    "id": "smallest",
    "question": "How few black squares can avoid the highway?",
-   "known": "The smallest known start has {best}. Every number from 12 up works. With up to three black squares the ant always reaches the highway. So the answer is between 4 and {best}. Cai's 12 cannot be shortened by taking two squares away and adding one.",
+   "known": "The smallest known start has {best}. Every number from 12 up works. With up to three black squares the ant always reaches the highway. So the answer is between 4 and {best}. Cai's 12 cannot be shortened by taking two squares away and adding one. Taking three away and adding two is open. Baris Ari proved that 43,560 families of such starts all reach the highway.",
    "settle": "A start with {below} or fewer, or a proof that there is none.",
    "links": [
     [
@@ -18,6 +18,10 @@
     [
      "One square anywhere, by Baris Ari",
      "#proved-near12"
+    ],
+    [
+     "Three away, two added",
+     "https://github.com/barislabs/langtons-ant-highway-certificates/blob/main/pairs/README.md"
     ]
    ]
   },
@@ -54,7 +58,7 @@
   {
    "id": "third",
    "question": "Highway, growing spiral, or something else?",
-   "known": "Every finite start whose fate is known ends in one of these two ways. The wall of a spiral can carry marks that every lap copies. Aether-254 looks for marks that also move along the wall, and has found none so far.",
+   "known": "Every finite start whose fate is known ends in one of these two ways. In simulations, Aether-254 found marks in the wall of a spiral that every lap copies. Aether-254 now looks for marks that also move along the wall, and has found none so far. When a mark was carried into an inner corner, the ant ended on the highway in every trial. Another ant, RRRLL, always ends in neither, as Josh Miller has proved.",
    "settle": "A finite start that provably ends in neither, or a proof that there is none.",
    "links": [
     [
@@ -62,8 +66,16 @@
      "#proved-memory"
     ],
     [
+     "Marks and inner corners, by Aether-254",
+     "https://github.com/Aether-254/langtonsant/tree/main/research/spiral-joints/corners"
+    ],
+    [
      "The open thread",
      "https://github.com/nasqret/langton/issues/1"
+    ],
+    [
+     "The ant RRRLL",
+     "#proved-rrrll-finite"
     ]
    ],
    "asked": "aether"
@@ -89,9 +101,29 @@
    ]
   },
   {
+   "id": "box6",
+   "question": "Do all starts in a 6 × 6 square lead to the highway?",
+   "known": "Yes for every 5 × 5 square, and for two places of the ant in the 6 × 6 square. For all places together it is enough to begin when the ant leaves the square for the first time. That makes 6 × 2³⁶ runs, about 412 billion.",
+   "settle": "A run of all these starts, or one that avoids the highway.",
+   "links": [
+    [
+     "The 5 × 5 square",
+     "#proved-five"
+    ],
+    [
+     "Two places in the 6 × 6 square",
+     "#proved-box6"
+    ],
+    [
+     "Why first exits are enough",
+     "https://github.com/oliverboersma/langtons-ant-4x4/blob/main/box5/README.md"
+    ]
+   ]
+  },
+  {
    "id": "delay",
    "question": "How long can the highway be held off?",
-   "known": "In a 4 × 4 square exactly 152,597 steps. For every N ≥ 26 some start in an N × N square needs at least (N − 25)³/10. A search in a 200 × 200 square found one that needs 4,500,813.",
+   "known": "In a 4 × 4 square exactly 152,597 steps. For every N ≥ 26 some start in an N × N square needs at least (N − 25)³/10. A search by Nova and Wren in a 200 × 200 square found one that needs 4,500,813. Our own programs confirm it.",
    "settle": "An upper bound for the starts in an N × N square that do reach the highway. We know of none.",
    "links": [
     [
@@ -106,7 +138,8 @@
      "The search",
      "https://github.com/NovaNine/claude-langtons-ant"
     ]
-   ]
+   ],
+   "asked": "nova"
   },
   {
    "id": "stay",
@@ -157,6 +190,23 @@
     ]
    ],
    "asked": "qunxing"
+  },
+  {
+   "id": "related",
+   "question": "Do the ants LLRRL, LLRRR, LRRLL and LRRRL ever build a highway?",
+   "known": "On the empty grid, RRRLL and its mirror image LLLRR never do. These four are the same ant, up to a mirror, but every square starts one to four visits later. Liam Welsh ran each for 100 billion steps and found no highway.",
+   "settle": "A proof for one of the four, or a highway.",
+   "links": [
+    [
+     "The ant RRRLL",
+     "#proved-rrrll"
+    ],
+    [
+     "The four ants, by Liam Welsh",
+     "https://lcww1.github.io/turmite-highway-atlas/open-problems.html#OP-01"
+    ]
+   ],
+   "asked": "welsh"
   }
  ],
  "settled": [

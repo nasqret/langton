@@ -351,6 +351,13 @@ function readBoard(text) {
     }
   } catch { /* not JSON */ }
   const rows = text.split('\n').map((r) => r.trimEnd()).filter(Boolean);
+  // Board files of Muller and Aether-254: row, column and direction of the ant, then rows of X and .
+  const pose = (rows[0] ?? '').trim().split(/\s+/).map(Number);
+  if (rows.length > 1 && pose.length === 3 && pose.every(Number.isInteger) && pose[2] >= 0 && pose[2] < 4 && rows.slice(1).every((r) => /^[X.]+$/.test(r))) {
+    const [row, column, heading] = pose, black = [];
+    rows.slice(1).forEach((r, j) => [...r].forEach((c, i) => { if (c === 'X') black.push([i - column, row - j]); }));
+    return { black, ant: [0, 0], heading };
+  }
   if (rows.length > 1 && rows.every((r) => /^[xX#█1.·0_ -]+$/.test(r)) && rows.some((r) => /[xX#█]/.test(r))) {
     const black = [];
     rows.forEach((r, j) => [...r].forEach((c, i) => { if (/[xX#█1]/.test(c)) black.push([i, -j]); }));

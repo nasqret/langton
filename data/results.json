@@ -40,8 +40,13 @@
       [
        "Lean proof",
        "https://github.com/Peiyuan-Cai/langton-ant-spiral-12"
+      ],
+      [
+       "In the second model",
+       "https://github.com/Aether-254/langtonsant/blob/main/HighwayCounterexample.lean"
       ]
-     ]
+     ],
+     "note": "Aether-254 has carried the proof over to a second Lean model of the ant."
     },
     {
      "id": "every",
@@ -100,8 +105,13 @@
       [
        "Pictures",
        "https://syntaxdavi.github.io/langtons-ant-spirals/"
+      ],
+      [
+       "The boards",
+       "https://github.com/SyntaxDavi/langtons-ant-spirals/tree/main/boards"
       ]
-     ]
+     ],
+     "note": "All 26 boards in Muller's repository also pass our two programs."
     },
     {
      "id": "corners",
@@ -133,11 +143,19 @@
        "https://github.com/hggy6frdch-hue/langton-wall-memory"
       ],
       [
+       "Rebuilt by Aether-254",
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8040228317"
+      ],
+      [
+       "The proof it builds on",
+       "https://github.com/blueprint202609/langton-ant-19"
+      ],
+      [
        "The other kind, by Aether-254",
        "https://github.com/Aether-254/langtonsant/tree/main/research/spiral-joints"
       ]
      ],
-     "note": "In our own simulation all 16 patterns last for 40 million steps. Aether-254 found another kind of mark in simulations. Every later lap copies it into the new wall."
+     "note": "Aether-254 built the Lean proof again and confirms it. It builds on the Lean proof for the 19-square spiral by blueprint202609, which is based on offroad-ant's. In our own simulation all 16 patterns last for 40 million steps. Aether-254 found another kind of mark in simulations. Every later lap copies it into the new wall."
     },
     {
      "id": "squares",
@@ -201,9 +219,17 @@
       [
        "Proof",
        "https://github.com/oliverboersma/langtons-ant-4x4/blob/main/PROOF.md"
+      ],
+      [
+       "OEIS",
+       "https://oeis.org/A126978"
+      ],
+      [
+       "Lean proof by Aether-254",
+       "https://github.com/Aether-254/langtonsant/blob/main/BlankHighway.lean"
       ]
      ],
-     "note": "The number was known from simulations long before."
+     "note": "The number was known from simulations long before, and OEIS credits J. Propp. Aether-254 proved in Lean on 21 November 2026 that the highway from the empty grid lasts for ever."
     },
     {
      "id": "one",
@@ -271,7 +297,7 @@
     },
     {
      "id": "six",
-     "says": "Everything in the 5 × 5 square with the ant in its centre. Also up to six black squares in the 11 × 11 square around the ant, which is 4,050,906,850 patterns.",
+     "says": "Up to six black squares in the 11 × 11 square around the ant, which is 4,050,906,850 patterns.",
      "by": [
       "tomarigi"
      ],
@@ -298,6 +324,47 @@
        "https://github.com/oliverboersma/langtons-ant-4x4/tree/main/lean"
       ]
      ]
+    },
+    {
+     "id": "five",
+     "says": "Everything that fits into a 5 × 5 square together with the ant, after at most 351,374 steps. One pattern needs that many.",
+     "by": [
+      "boersma"
+     ],
+     "when": "2026-12-24",
+     "how": "program",
+     "links": [
+      [
+       "Report and program",
+       "https://github.com/oliverboersma/langtons-ant-4x4/tree/main/box5"
+      ],
+      [
+       "The ant in the centre, by evanmack45",
+       "https://github.com/evanmack45/langtons-ant-highway"
+      ]
+     ],
+     "note": "With the ant in the centre, evanmack45 had shown it on 19 September 2026. Mira and Kenichi Osaki did that part again."
+    },
+    {
+     "id": "box6",
+     "says": "Every pattern in a 6 × 6 square, for two places of the ant next to its middle. Each time these are 68,719,476,736 starts.",
+     "by": [
+      "whosedreams",
+      "mira"
+     ],
+     "when": "2026-10-21",
+     "how": "program",
+     "links": [
+      [
+       "One place, by whosedreams",
+       "https://github.com/elder-plinius/V3R1T4S/pull/613"
+      ],
+      [
+       "The other, by Mira",
+       "https://github.com/prestonericson7-lang/miras-ant"
+      ]
+     ],
+     "note": "whosedreams published the first on 21 October, Mira the second on 26 November 2026. The longest delay is 385,888 steps."
     },
     {
      "id": "bars",
@@ -503,6 +570,25 @@
      "note": "In Lean since December 2026."
     },
     {
+     "id": "parity",
+     "says": "Count the black squares in a row, and one more if the ant stands in this row and faces along it. The number stays even for ever, or odd for ever. The same holds for columns.",
+     "by": [
+      "ledbetter"
+     ],
+     "when": "2019-08-23",
+     "how": "paper",
+     "links": [
+      [
+       "Answer on Mathematics Stack Exchange",
+       "https://math.stackexchange.com/a/3319606"
+      ],
+      [
+       "All such laws on a board that wraps around, by Daniel Duncan",
+       "https://doi.org/10.5281/zenodo.24489039"
+      ]
+     ]
+    },
+    {
      "id": "stay",
      "says": "For every N ≥ 26 some start keeps the ant inside an N × N square for at least 5(N − 8)³/16 steps. No start keeps it there for more than exponentially many.",
      "by": [
@@ -587,7 +673,27 @@
        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000166"
       ]
      ],
-     "note": "In a billion steps it gets no farther than 25 squares away."
+     "note": "In a billion steps it gets no farther than 25 squares away. The same holds for LLLRR, its mirror image."
+    },
+    {
+     "id": "rrrll-finite",
+     "says": "The same is true for RRRLL from every start with finitely many changed squares. So this ant ends neither on a highway nor in a growing spiral like Gundersen's.",
+     "by": [
+      "josh"
+     ],
+     "when": "2026-12-24",
+     "how": "lean",
+     "links": [
+      [
+       "Lean proof",
+       "https://github.com/josh150/rrrll-finite-starts"
+      ],
+      [
+       "The argument",
+       "https://github.com/josh150/rrrll-finite-starts/blob/main/PROOF.md"
+      ]
+     ],
+     "note": "In our own runs from 60 random starts it got about three squares farther each time the number of steps grew tenfold."
     },
     {
      "id": "matched",
@@ -620,8 +726,13 @@
       [
        "Lean proof",
        "https://github.com/josh150/ant-conservation-laws"
+      ],
+      [
+       "For Langton's ant, by Daniel Duncan",
+       "https://doi.org/10.5281/zenodo.24489039"
       ]
-     ]
+     ],
+     "note": "Daniel Duncan had done the same for Langton's ant itself in November 2026."
     }
    ]
   }

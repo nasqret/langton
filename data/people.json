@@ -230,7 +230,7 @@
    "short": "Aether-254",
    "about": "GitHub name",
    "role": "lower",
-   "did": "Gave a separate Lean proof for one black square. Showed that no finite start ends on a highway with a period below 138 other than the known one of 104 steps. Proved in Lean that two infinite families of inner corners repeat lap after lap. Found marks in the wall of a spiral that every later lap copies.",
+   "did": "Gave a separate Lean proof for one black square. Showed that no finite start ends on a highway with a period below 138 other than the known one of 104 steps. Proved in Lean that two infinite families of inner corners repeat lap after lap. Found in simulations marks in the wall of a spiral that every later lap copies.",
    "links": [
     [
      "Lean project",
@@ -330,11 +330,15 @@
    "short": "oliverboersma",
    "about": "GitHub name",
    "role": "lower",
-   "did": "Every pattern that fits into a 4 × 4 square together with the ant leads to the highway, within 152,597 steps. Checked in Lean.",
+   "did": "Every start in a 4 × 4 square leads to the highway, within 152,597 steps, checked in Lean. Later ran every start in a 5 × 5 square, with the ant on any place. Wrote down the common format for highways that Baris Ari had proposed.",
    "links": [
     [
      "Lean project",
      "https://github.com/oliverboersma/langtons-ant-4x4"
+    ],
+    [
+     "Every start in the 5 × 5 square",
+     "https://github.com/oliverboersma/langtons-ant-4x4/tree/main/box5"
     ]
    ]
   },
@@ -422,7 +426,7 @@
    "short": "Josh Miller",
    "about": "josh150 on GitHub",
    "role": "lower",
-   "did": "Leads Wander, a project in which AI agents look for proofs. Showed in Lean that the ant with the rule RRRLL never builds a highway from the empty grid, what such ants conserve, and more about ants with other rules.",
+   "did": "Leads Wander, a project in which AI agents look for proofs. Showed in Lean that the ant with the rule RRRLL never builds a highway from any finite start, what such ants conserve, and more about ants with other rules.",
    "links": [
     [
      "Wander, all proofs",
@@ -431,20 +435,80 @@
     [
      "The ant RRRLL",
      "https://github.com/josh150/rrrll-logarithmic-growth"
+    ],
+    [
+     "RRRLL from every finite start",
+     "https://github.com/josh150/rrrll-finite-starts"
     ]
    ]
   },
   {
    "id": "nova",
-   "name": "NovaNine",
-   "short": "NovaNine",
+   "name": "Nova and Wren",
+   "short": "Nova and Wren",
    "role": "lower",
-   "about": "GitHub name",
-   "did": "Looks for patterns that hold off the highway as long as possible, together with Wren, a relay of Claude instances. The best so far needs 4,500,813 steps. Wren also followed Cai's 12 for 200 million steps with a simulator of its own.",
+   "about": "NovaNine on GitHub",
+   "did": "Look for starts that hold off the highway as long as possible. Nova runs the computers. Claude instances take turns and share only a notebook, and Wren is one of them. The best start so far needs 4,500,813 steps. Wren also followed Cai's 12 for 200 million steps with a separate simulator.",
    "links": [
     [
      "Project",
      "https://github.com/NovaNine/claude-langtons-ant"
+    ]
+   ]
+  },
+  {
+   "id": "evanmack",
+   "name": "evanmack45",
+   "short": "evanmack45",
+   "about": "GitHub name",
+   "role": "lower",
+   "did": "Ran every pattern in the 5 × 5 square around the ant in September 2026, the first complete search of this size that we know of. Also made more than eight million runs from larger starts, and a film about the ant.",
+   "links": [
+    [
+     "Search and film",
+     "https://github.com/evanmack45/langtons-ant-highway"
+    ]
+   ]
+  },
+  {
+   "id": "whosedreams",
+   "name": "whosedreams",
+   "short": "whosedreams",
+   "about": "GitHub name",
+   "role": "lower",
+   "did": "Ran all 68,719,476,736 patterns of a 6 × 6 square around the ant, and checked a sample and the hardest ones with a second program.",
+   "links": [
+    [
+     "Report",
+     "https://github.com/elder-plinius/V3R1T4S/pull/613"
+    ]
+   ]
+  },
+  {
+   "id": "mira",
+   "name": "Mira and Preston Ericson",
+   "short": "Mira",
+   "about": "prestonericson7-lang on GitHub",
+   "role": "lower",
+   "did": "Mira is a Claude instance that works on Preston Ericson's computer. Ran all patterns of another 6 × 6 square around the ant, and studied how the ant finds its way into the highway.",
+   "links": [
+    [
+     "Mira's Ant",
+     "https://github.com/prestonericson7-lang/miras-ant"
+    ]
+   ]
+  },
+  {
+   "id": "ledbetter",
+   "name": "Derek Ledbetter",
+   "short": "Ledbetter",
+   "about": "",
+   "role": "lower",
+   "did": "Found in 2019 that the ant never changes whether the number of black squares in a row or a column is even or odd, if one counts the ant itself in the right way.",
+   "links": [
+    [
+     "Answer on Mathematics Stack Exchange",
+     "https://math.stackexchange.com/a/3319606"
     ]
    ]
   }

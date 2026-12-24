@@ -96,7 +96,22 @@
     [
      "oliverboersma/langtons-ant-4x4",
      "https://github.com/oliverboersma/langtons-ant-4x4",
-     "Everything inside a 4 × 4 square, in Lean"
+     "Everything inside a 4 × 4 square, in Lean, and inside a 5 × 5 square, by program"
+    ],
+    [
+     "evanmack45/langtons-ant-highway",
+     "https://github.com/evanmack45/langtons-ant-highway",
+     "The 5 × 5 square around the ant, the first complete search, with a film"
+    ],
+    [
+     "prestonericson7-lang/miras-ant",
+     "https://github.com/prestonericson7-lang/miras-ant",
+     "All 68,719,476,736 patterns of a 6 × 6 square, and how the ant enters the highway"
+    ],
+    [
+     "Pull request by whosedreams",
+     "https://github.com/elder-plinius/V3R1T4S/pull/613",
+     "The same number of patterns for another place of the ant"
     ]
    ]
   },
@@ -172,6 +187,11 @@
      "iasonS/langtons-ant",
      "https://github.com/iasonS/langtons-ant",
      "An atlas of 28 ants, and a second proof about highways of 104 steps"
+    ],
+    [
+     "josh150/rrrll-finite-starts",
+     "https://github.com/josh150/rrrll-finite-starts",
+     "The ant RRRLL never builds a highway from any finite start, in Lean"
     ]
    ]
   },
