@@ -6,6 +6,8 @@
 
 These 730 starts are derived from [Peiyuan Cai’s 12-square example](https://github.com/Peiyuan-Cai/langton-ant-spiral-12). They share its future up to a change of place, orientation and time. The table distinguishes them from the [historical discoveries](https://nasqret.github.io/langton/#race), beginning with [Benjamin Gundersen’s 741](https://github.com/404RubberDuck/langton-ant). See also [Cai’s intermediate boards](https://github.com/Peiyuan-Cai/langton-ant-spiral/tree/d658d4b2f5743271069ada8a3cf4618b59ef85aa/records) and [the L-shaped example at 594](https://github.com/SyntaxDavi/langtons-ant-spirals). Source links are a guide to other examples at those sizes. A blank is no claim of priority.
 
+The starting coordinates come from [Peiyuan Cai’s paper](https://hexagonmath.org/2612.06991v1) and [seed file](https://github.com/Peiyuan-Cai/langton-ant-spiral-12/blob/main/seed.json), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The 12-square row preserves those coordinates. Rows 13–741 apply inverse moves, translations and rotations.
+
 The single-deletion property is local. It says nothing about removing two or more squares together, moving the ant or using a different arrangement. In particular it leaves the minimum open.
 
 ## Get a board

@@ -80,7 +80,7 @@ footer{padding-top:20px;font-size:.87rem;line-height:1.7;color:var(--slate)}
 <p class="note">The first visit to a size sometimes gives a board that fails our stronger test. We use the second or third visit in those cases. A finite check proves the spiral continues forever. A separate translation test proves a repeating highway after each single deletion. We only claim the deletion result for sizes 12–741.</p>
 </details>
 </main>
-<footer>These are derived starts. The <a href="https://nasqret.github.io/langton/#race" target="_top">historical timeline</a> credits the original discoveries, from <a href="https://github.com/404RubberDuck/langton-ant">Gundersen’s 741</a> to <a href="https://github.com/Peiyuan-Cai/langton-ant-spiral-12">Cai’s 12</a>. The smallest possible size is open. <a href="https://github.com/nasqret/langton/blob/main/sizes/sizes.csv">Table CSV</a></footer>
+<footer>These are derived starts. The <a href="https://nasqret.github.io/langton/#race" target="_top">historical timeline</a> credits the original discoveries, from <a href="https://github.com/404RubberDuck/langton-ant">Gundersen’s 741</a> to <a href="https://github.com/Peiyuan-Cai/langton-ant-spiral-12">Cai’s 12</a>. The smallest possible size is open. Base coordinates from <a href="https://hexagonmath.org/2612.06991v1">Peiyuan Cai</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Sizes 13–741 use inverse moves, translations and rotations. <a href="https://github.com/nasqret/langton/blob/main/sizes/sizes.csv">Table CSV</a></footer>
 <script>
 'use strict';
 // BEGIN GENERATED
@@ -538,7 +538,7 @@ function choose(n){
   $('steps').textContent=fmt(r.back_steps);$('read').textContent=fmt(r.last);$('tested').textContent=n+' / '+n;
   $('boardTitle').textContent=n+' squares';$('copy').textContent='Copy board';
   $('source').textContent=n===12?'Peiyuan Cai’s original start.':'Reaches Cai’s 12-square start in '+fmt(r.back_steps)+(r.back_steps===1?' move.':' moves.');
-  if(data.refs[n]){$('source').append(' Sources at this size:');references($('source'),n);}
+  if(data.refs[n]){$('source').append(' See also');references($('source'),n);}
   $('coords').textContent=r.board.black.map(z=>'('+z.join(', ')+')').join('  ');
   $('square').replaceChildren(...r.board.black.map((z,i)=>new Option('('+z.join(', ')+')',String(i))));
   $('square').value='0';selectSquare();
