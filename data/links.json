@@ -124,6 +124,11 @@
      "Highways, groups and undecidability, in Lean"
     ],
     [
+     "Wander, by Josh Miller",
+     "https://josh150.github.io/",
+     "Proofs about ants with other rules, in Lean"
+    ],
+    [
      "josh150/langton-separated-clocks",
      "https://github.com/josh150/langton-separated-clocks",
      "Clocks that bound how long an ant can stay in a square"

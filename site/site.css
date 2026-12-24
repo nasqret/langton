@@ -286,6 +286,7 @@ th[aria-sort="descending"] button::after { transform: translateY(3px) rotate(180
 .results td:first-child { width: 50%; }
 .results tbody th { padding-top: 30px; font-size: 1.25rem; font-weight: 800; border-bottom-width: 1px; border-color: var(--line); }
 .results small { display: block; font-size: 0.9375rem; color: var(--muted); }
+.results th small { max-width: 72ch; margin-top: 4px; font-weight: 400; line-height: 1.45; }
 .results td:last-child { padding-right: 0; }
 .results .refs { display: table-cell; }
 .results .refs a { display: block; }

@@ -482,7 +482,8 @@ def results(boards, people):
         f'<button type="button" data-how="{k}" aria-pressed="false">{said[k]} {n}</button>' for k, n in total.items())
     body = []
     for t in topics:
-        body.append(f'<tbody><tr><th colspan="4" scope="rowgroup">{e(t["title"])}</th></tr>')
+        about = f'<small>{e(t["about"])}</small>' if "about" in t else ""
+        body.append(f'<tbody><tr><th colspan="4" scope="rowgroup">{e(t["title"])}{about}</th></tr>')
         for r in t["results"]:
             how = CHECKED[r["how"]]
             by = " ".join([also([f'<a href="#who-{w}">{e(people[w]["short"])}</a>' for w in r["by"]]), e(r.get("also", ""))]).strip()

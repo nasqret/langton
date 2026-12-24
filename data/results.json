@@ -430,6 +430,70 @@
      ]
     }
    ]
+  },
+  {
+   "title": "Ants with other rules",
+   "about": "These ants count the visits to every square. RRRLL turns right on the first three visits to a square and left on the next two, then starts again. Langton's ant is RL.",
+   "results": [
+    {
+     "id": "pairs",
+     "says": "If the rule is made of equal pairs, such as LLRR, the ant on the empty grid comes back to its first square and direction infinitely often.",
+     "by": [],
+     "also": "Gale, Propp, Sutherland and Troubetzkoy",
+     "when": "1995",
+     "how": "lean",
+     "links": [
+      [
+       "Paper",
+       "https://arxiv.org/abs/math/9501233"
+      ],
+      [
+       "Lean, Josh Miller",
+       "https://github.com/josh150/matched-ants"
+      ]
+     ],
+     "note": "In Lean since December 2026."
+    },
+    {
+     "id": "rrrll",
+     "says": "The ant RRRLL on the empty grid gets farther from its start only as fast as the logarithm of the number of steps. So it never builds a highway.",
+     "by": [
+      "josh"
+     ],
+     "when": "2026-12-19",
+     "how": "lean",
+     "links": [
+      [
+       "Lean proof",
+       "https://github.com/josh150/rrrll-logarithmic-growth"
+      ],
+      [
+       "Second check, by a registry",
+       "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000166"
+      ]
+     ],
+     "note": "In a billion steps it gets no farther than 25 squares away."
+    },
+    {
+     "id": "matched",
+     "says": "Two ants can have the same statistics in their first four moves from a random start, and yet on the empty grid one builds a highway and the other always comes back.",
+     "by": [
+      "josh"
+     ],
+     "when": "2026-12-20",
+     "how": "lean",
+     "links": [
+      [
+       "Lean proof",
+       "https://github.com/josh150/matched-ants"
+      ],
+      [
+       "Second check, by a registry",
+       "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000158"
+      ]
+     ]
+    }
+   ]
   }
  ]
 }
