@@ -10,6 +10,10 @@ The starting coordinates come from [Peiyuan Cai’s paper](https://hexagonmath.o
 
 The single-deletion property is local. It says nothing about removing two or more squares together, moving the ant or using a different arrangement. In particular it leaves the minimum open.
 
+## All larger sizes
+
+**For every integer $n\ge12$ there is a start with exactly $n$ black squares whose turns are not eventually periodic.** The [illustrated proof and calculator](https://nasqret.github.io/langton/sizes/proof/) explain why the same construction continues without an upper limit. [Replay the theorem in Lean](proof/README.md). The single-deletion result above concerns the 730 selected starts.
+
 ## Get a board
 
 Open `index.html` in a browser, expand the table and select any size. Download the board with its certificate or a CSV of its black squares. The page works offline. Clicking a black square selects a deletion to replay. All boards start at the origin facing north, with east and north positive. The ant turns right on white and left on black, flips and steps. Step zero is the first departure.
@@ -43,7 +47,7 @@ Translate the ant to the origin and rotate the whole state so that it faces nort
 
 ## Why every larger population occurs
 
-There is a useful stronger observation about the range of sizes. Start a second ordinary ant on the same board at $(0,-1)$ facing south. At every instant it sits one step behind the ant being run backward and faces in the opposite direction. A black square makes both turn left and a white one makes both turn right. After the flip, the second ant steps to the next square to be undone. This proves by induction that the second ant paints precisely the boards of $B_t$.
+The Lean proof starts the comparison at step 804 using a half-plane. The following independent calculation starts one period earlier using only squares along translated paths. Start a second ordinary ant on the same board at $(0,-1)$ facing south. At every instant it sits one step behind the ant being run backward and faces in the opposite direction. A black square makes both turn left and a white one makes both turn right. After the flip, the second ant steps to the next square to be undone. This proves by induction that the second ant paints precisely the boards of $B_t$.
 
 At time 700 this second ant has 112 black squares. The translation test below verifies a 104-step highway with 58 right and 46 left turns. The population at $700+104k$ is therefore $112+12k$. Each move changes it by exactly one. Starting at 12 and becoming unbounded, it must attain **every integer at least 12**.
 

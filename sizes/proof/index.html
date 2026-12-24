@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A spiral at every size from twelve onward · Langton’s ant</title>
+<meta name="description" content="For every integer n ≥ 12, some n black squares give Langton’s ant a turn sequence that is never eventually periodic. Read the proof, inspect one period and replay the Lean formalization.">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132d32;--sub:#435f64;--blue:#065a81;--green:#006143;--rule:#ccdad7;--fog:#eef5f2;--paper:#fff;--warm:#ab380d}
+body{margin:0;color:var(--ink);background:#fafbf8;font:17px/1.58 system-ui,sans-serif}
+article,nav,footer{max-width:954px;padding-inline:clamp(16px,5vw,56px);margin:auto}
+nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav,footer{font-size:.87rem;font-weight:600;padding-block:21px}
+nav a{text-decoration:none}a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px;text-decoration-line:underline}
+header{border-top:1px solid var(--rule);padding-top:clamp(25px,4vw,47px)}
+h1,h2,.statement,.equation,.math{font-family:Georgia,"Times New Roman",serif}
+h1,h2{font-weight:500;line-height:1.04;letter-spacing:-.036em;text-wrap:balance}
+h1{font-size:clamp(2.42rem,6.6vw,4.52rem);margin:0 0 24px;max-width:19ch}
+h2{font-size:clamp(1.72rem,4vw,2.38rem);margin:0 0 15px}
+h3,.label{font:700 .77rem/1.45 system-ui,sans-serif;letter-spacing:.105em;text-transform:uppercase;color:var(--green)}
+h3{margin:0 0 8px}p{margin:0 0 .92em}p:last-child{margin-bottom:0}
+b,strong{font-weight:650}section{margin-block:36px;scroll-margin-top:12px}sub,sup{line-height:0}
+.theorem{padding:18px clamp(17px,3vw,30px);border-left:4px solid var(--green);background:#deefe6}
+.statement{font-size:clamp(1.32rem,3vw,1.66rem);line-height:1.34;letter-spacing:-.008em;margin-top:8px}
+.dek{font-size:1.08rem;color:var(--sub);margin:18px 0}
+.jump{font-size:.93rem;display:flex;flex-wrap:wrap;gap:8px 26px}
+hr{border:none;border-top:1px solid var(--rule);margin:32px 0}
+.math{font-style:italic;font-size:1.09em}
+.equation{font-variant-numeric:lining-nums tabular-nums;font-size:clamp(1.19rem,3.8vw,1.53rem);line-height:1.46;text-align:center;padding:11px 0 18px;overflow-wrap:anywhere}
+.panel{padding:clamp(14px,3vw,24px);background:white;border:1px solid var(--rule);margin:21px 0;border-radius:10px}
+figure{margin:0}figcaption,.note,.small{font-size:.91rem;line-height:1.53;color:var(--sub)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(9px,3vw,26px);padding-top:4px}
+canvas{display:block;width:100%;height:auto;aspect-ratio:1/1}
+.board{text-align:center;background:#f8faf8;border:1px solid #e2eae7}
+.caption{padding:6px 3px 8px;font-size:clamp(.8rem,2vw,1rem);font-variant-numeric:tabular-nums}
+.caption span{display:block;color:var(--sub);font-size:.93em}
+input,button{font:inherit;color:var(--ink);min-height:43px;max-width:100%;padding:7px 12px;border:1px solid #a8bbba;border-radius:6px;background:white}
+button{cursor:pointer;font-size:.95rem;font-weight:600}button:hover{background:var(--fog)}button:disabled{opacity:.5;cursor:default}
+.primary{color:white;background:#154447;border-color:#154447}.primary:hover{background:#005e50}
+input:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #de8f00;outline-offset:3px}
+.controls{display:flex;align-items:center;gap:10px;margin:12px 0}
+#phase{min-width:0;flex:1;cursor:pointer;accent-color:var(--green);padding:0}
+#matched{color:var(--green);font-weight:650}
+#calc{background:var(--fog);border-radius:8px;padding:clamp(15px,3vw,26px)}
+form{margin:8px 0 14px;display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+#amount{flex:1;min-width:8rem;font-variant-numeric:tabular-nums}
+#answer{font-size:1.1rem;overflow-wrap:anywhere}#arithmetic{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#download{margin:4px 0 12px}#choices{display:flex;flex-wrap:wrap;gap:5px 13px;margin:0 0 11px}
+#choices button{border:0;min-height:28px;padding:0 3px;background:none;color:var(--blue);text-decoration:underline;text-underline-offset:3px;font-size:.91rem}
+summary{cursor:pointer;color:var(--blue);font-weight:550;margin-top:12px}
+details p{margin:12px 0}.mono,code,pre{font: .91em/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+pre{margin:16px 0;padding:16px 18px;background:#12373c;color:#f5fcf9;white-space:pre-wrap;border-radius:6px}
+li{margin:6px 0}ol{padding-left:24px}footer{border-top:1px solid var(--rule);font-weight:500}
+@media(max-width:540px){body{font-size:16px}nav,footer{font-size:.8rem}section{margin-block:27px}.pair{gap:7px}.panel{padding:12px}.caption{font-size:.79rem}#phase{width:37%}.controls{gap:5px}form label{width:100%}#amount{width:10rem}pre{font-size:.79rem;padding:13px}}
+@media print{body{font-size:11pt;background:white}nav,.jump,footer,#calc,.controls{display:none}header{padding-top:0}h1{font-size:31pt}h2{font-size:19pt}pre{color:black;background:#eee}a{color:inherit}.panel,.theorem,pre{break-inside:avoid}h2,h3{break-after:avoid}.pair{max-width:440px;margin:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="Site"><a href="../../">← Langton’s ant</a><a href="../">Explore 730 starts →</a></nav>
+<article>
+<header>
+<h1>A spiral at every size from twelve onward</h1>
+<div class="theorem">
+<div class="label">Theorem · Verified in Lean 4.28.0</div>
+<p class="statement">For every integer <i>n</i> ≥ 12 there is a configuration of exactly <i>n</i> black squares for which the turns of Langton’s ant are not eventually periodic.</p>
+</div>
+<p class="dek">One spiral supplies all the examples. Follow it backwards and the ant builds a highway. Follow that highway forwards and the ant eventually reaches the spiral.</p>
+<div class="jump"><a href="#proof">Read the proof</a><a href="#calc">Choose a size</a><a href="#lean">Replay in Lean</a></div>
+</header>
+<hr>
+<section id="proof">
+<h2>1. Undo a move</h2>
+<p>On the square grid the ant turns right on white and left on black, flips the colour under it, then advances one square. Its turns are <em>eventually periodic</em> if, after some finite time, a fixed nonempty block of turns repeats forever.</p>
+<p>Let <i>B</i><sub>0</sub> be <a href="https://github.com/Peiyuan-Cai/langton-ant-spiral-12">Peiyuan Cai’s twelve-square start</a>. Cai proved that its turns are not eventually periodic. Write <i>B</i><sub>t</sub> for the state obtained by undoing <i>t</i> moves. A state includes the ant’s position and heading and the colour of every square.</p>
+<p>Step back once along the current heading. If that square is now black, the forward ant saw white and turned right, so erase it and turn left. If it is white, paint it black and turn right. In either case we have recovered the preceding state. Starting at <i>B</i><sub>t</sub> and running forwards for <i>t</i> moves therefore recovers <i>B</i><sub>0</sub> exactly.</p>
+<details><summary>The twelve coordinates and the convention</summary>
+<p>The ant starts at (0, 0) facing north, with <i>x</i> increasing east and <i>y</i> increasing north. Every square except the following twelve is white.</p>
+<p class="mono">(-2, 1) &nbsp; (1, 9) &nbsp; (1, 11) &nbsp; (2, -11) &nbsp; (2, -3) &nbsp; (2, 0)<br>(2, 11) &nbsp; (3, -10) &nbsp; (4, 10) &nbsp; (9, -2) &nbsp; (9, 4) &nbsp; (11, -1)</p>
+</details>
+</section>
+<section id="window">
+<h2>2. Find the highway going backwards</h2>
+<p>Put a second ant one step behind the first, facing the opposite way. It starts at (0, −1) facing south. At each inverse move it is already standing on the square to be flipped. It makes the same turn as the inverse move, flips, then advances to the next square to be undone. By induction this ordinary ant produces exactly the colourings of <i>B</i><sub>t</sub>.</p>
+<p>Watch this second ant for 104 moves, starting at time 804. Put <span class="math">v</span> = (−2, 2) and let <i>H</i> be the half-plane <i>y</i> − <i>x</i> ≥ 17. The <a href="https://github.com/nasqret/langton/blob/main/sizes/proof/Sizes.lean#L29-L40">finite check in Lean</a> verifies three facts.</p>
+<ol>
+<li>The ant moves from (−8, 11) to (−10, 13), facing south at both ends.</li>
+<li>Every square read in these 104 moves lies in <i>H</i>.</li>
+<li>For every square <i>p</i> in <i>H</i>, its colour at time 804 equals the colour of <i>p</i> + <i>v</i> at time 908. It suffices to compare the two finite sets of black squares in the corresponding regions. All other squares there are white.</li>
+</ol>
+<figure class="panel" id="viewer" hidden>
+<div class="row"><h3>Two walks, 104 moves apart</h3><span class="small" id="rLabel">Offset 0 of 104</span></div>
+<div class="pair">
+<div class="board"><canvas width="704" height="704" id="left" role="img" aria-label="Earlier reverse board with the matching half-plane shaded green"></canvas><div class="caption"><b id="earlier">Step 804</b><span id="before">124 black squares</span></div></div>
+<div class="board"><canvas width="704" height="704" id="right" role="img" aria-label="Later reverse board aligned to the same half-plane"></canvas><div class="caption"><b id="later">Step 908</b><span id="after">136 black squares</span></div></div>
+</div>
+<div class="controls"><button type="button" id="prev" aria-label="Previous offset">−</button><input id="phase" aria-label="Offset into the period" type="range" min="0" max="104" value="0"><button id="next" type="button" aria-label="Next offset">+</button><button type="button" id="reset">Reset</button></div>
+<figcaption><span id="matched" aria-live="polite"></span> The right board has been shifted two squares east and two south to align the green regions. The orange arrow is the second ant. Move the slider to compare the walks one step at a time. The grey regions may differ.</figcaption>
+</figure>
+<p>Why does one check suffice? A matching colour and heading give the same turn, so both ants flip corresponding squares and advance in parallel. This preserves the match throughout the block. The translated region <i>H</i> + <i>v</i> lies inside <i>H</i>, since translation increases <i>y</i> − <i>x</i> by four. The next block therefore stays inside the same region and the argument repeats indefinitely. The old trail outside it never enters the comparison.</p>
+</section>
+<section>
+<h2>3. Every population occurs</h2>
+<p>Let <i>b</i>(<i>t</i>) be the number of black squares in <i>B</i><sub>t</sub>. The check gives <i>b</i>(804) = 124 and <i>b</i>(908) = 136. White reads add one black square and black reads remove one. The 104 reads repeat, with 58 white and 46 black, so the net gain is always twelve.</p>
+<div class="equation"><i>b</i>(<i>t</i> + 104) = <i>b</i>(<i>t</i>) + 12 &nbsp; for <i>t</i> ≥ 804.<br><i>b</i>(804 + 104<i>k</i>) = 124 + 12<i>k</i> &nbsp; for <i>k</i> ≥ 0.</div>
+<p>The population starts at twelve and grows without bound. It can go down as well as up, but a change of exactly one can never skip an integer. Given any <i>n</i> ≥ 12, choose a time <i>t</i> with <i>b</i>(<i>t</i>) = <i>n</i>. The formal proof gives the bound <i>t</i> ≤ 804 + 104⌈<i>n</i>/12⌉.</p>
+<p>After its first <i>t</i> moves the forward ant from <i>B</i><sub>t</sub> follows Cai’s turn sequence exactly. Every tail of an eventually periodic sequence would itself be eventually periodic. Cai’s theorem excludes this, which proves the claim. &nbsp;∎</p>
+</section>
+<section id="calc" hidden>
+<h2>Choose a size</h2>
+<p>How many moves backwards give the first occurrence of your population? Try a million or a number with many more digits.</p>
+<form id="choose"><label for="amount">Black squares</label><input id="amount" type="text" inputmode="numeric" autocomplete="off" value="1000000" maxlength="160" required><button class="primary" type="submit">Find time</button></form>
+<div id="choices"><button type="button">12</button><button type="button">97</button><button type="button">741</button><button type="button">1000</button><button type="button">1000000</button></div>
+<div role="status"><p id="answer"></p><p class="note" id="arithmetic"></p></div>
+<button type="button" id="download" hidden>Download the start as JSON</button>
+<p class="note">For up to 10,000 squares you can also download the state in Cai’s coordinates. The <a href="../">730 examples</a> sometimes use a later visit to the same population to satisfy an extra test.</p>
+<details><summary>How the calculator gets the first time</summary>
+<p class="note">Check times 0 through 803 directly. Every later time has a unique form <i>s</i> + 104<i>k</i> with 804 ≤ <i>s</i> ≤ 907 and <i>k</i> ≥ 0. For each of these 104 values of <i>s</i>, solve <i>n</i> = <i>b</i>(<i>s</i>) + 12<i>k</i>. Keep the nonnegative integer solutions and take the earliest time. This uses exact integer arithmetic. The calculator illustrates the proof and is separate from the formal verification.</p>
+</details>
+</section>
+<section id="lean">
+<h2>Replay the proof in Lean</h2>
+<p>The conclusion in <a href="https://github.com/nasqret/langton/blob/main/sizes/proof/Join.lean#L66-L68">Join.lean</a> uses <code>Exact</code> to require a list of <i>n</i> distinct points containing every black square and no white square.</p>
+<pre><code>theorem all_sizes_nonperiodic (n : Nat) (hn : 12 ≤ n) :
+    ∃ s, Exact s n ∧ ¬ EventuallyPeriodic s :=
+  nonperiodic_family target n hn</code></pre>
+<p>With Lean 4.28.0 and <code>leanchecker</code> available, run the following in a terminal.</p>
+<pre><code>git clone --depth 1 https://github.com/nasqret/langton.git
+cd langton/sizes/proof
+bash check.sh</code></pre>
+<p>The <a href="https://github.com/nasqret/langton/tree/main/sizes/proof">five source files</a> use Lean’s standard distribution. The script checks their hashes, compiles them at trust level zero and replays the proof in a fresh kernel. The theorem depends only on <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p>
+<details><summary>Follow the argument through the files</summary>
+<ol>
+<li><a href="https://github.com/nasqret/langton/blob/main/sizes/proof/SizeBase.lean#L286-L307">Reversibility</a> and the <a href="https://github.com/nasqret/langton/blob/main/sizes/proof/SizeBase.lean#L241-L253">translation check</a> apply to the ordinary ant.</li>
+<li><a href="https://github.com/nasqret/langton/blob/main/sizes/proof/Sizes.lean">Sizes.lean</a> checks the specific finite window and proves recovery.</li>
+<li><a href="https://github.com/nasqret/langton/blob/main/sizes/proof/Result.lean#L53-L119">Result.lean</a> proves growth, interpolation and the time bound.</li>
+<li><a href="https://github.com/nasqret/langton/blob/main/sizes/proof/Cai.lean#L1488">Cai.lean</a> supplies the original nonperiodicity argument.</li>
+<li><a href="https://github.com/nasqret/langton/blob/main/sizes/proof/Join.lean">Join.lean</a> proves the two definitions agree on all moves and on the initial state, then applies Cai’s theorem.</li>
+</ol>
+</details>
+</section>
+<hr>
+<section>
+<h3>What remains open</h3>
+<p>Every example here follows the same spiral after a finite prefix. The theorem gives no lower bound on the smallest possible start. The <a href="../">table from 12 to 741</a> has a separate computer-assisted check that removing any one black square from each selected start produces a highway. We make no such assertion here for all sizes.</p>
+<p class="small">Construction and formalization by Bartosz Naskręcki with AI assistance. The starting pattern is from <a href="https://hexagonmath.org/2612.06991v1">Peiyuan Cai</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). The formalization incorporates <a href="https://github.com/Peiyuan-Cai/langton-ant-spiral-12/blob/a4baa035151822c85247b982f154661ea3296f44/lean/Counterexample.lean">Cai’s proof</a>, adapted from <a href="https://github.com/gtjmpaamgdgtpdj/langton-ant-97">offroad-ant</a>. Both original MIT notices accompany the sources.</p>
+</section>
+</article>
+<footer><a href="../../">Langton’s ant</a><a href="../">Table of 730 starts</a><a href="https://github.com/nasqret/langton/tree/main/sizes/proof">Source on GitHub ↗</a></footer>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const seed=[[-2,1],[1,9],[1,11],[2,-11],[2,-3],[2,0],[2,11],[3,-10],[4,10],[9,-2],[9,4],[11,-1]];
+const dx=[0,1,0,-1], dy=[1,0,-1,0];
+const key=(x,y)=>x+','+y;
+function initial(){
+  return {x:0,y:-1,d:2,black:new Set(seed.map(p=>key(...p)))};
+}
+function move(a){
+  const cell=key(a.x,a.y);
+  const wasBlack=a.black.delete(cell);
+  if(!wasBlack)a.black.add(cell);
+  a.d=(a.d+(wasBlack?3:1))%4;
+  a.x+=dx[a.d]; a.y+=dy[a.d];
+}
+function blackPoints(a){
+  return Array.from(a.black,p=>p.split(',').map(Number));
+}
+function forwardStart(t){
+  const a=initial();
+  for(let i=0;i<t;i++)move(a);
+  const heading=(a.d+2)%4;
+  return {ant:[a.x+dx[heading],a.y+dy[heading]],heading,black:blackPoints(a)};
+}
+const counts=[],windows=[];
+{
+  const a=initial();
+  for(let i=0;i<=1012;i++){
+    counts.push(a.black.size);
+    if(i>=804)windows.push({x:a.x,y:a.y,d:a.d,black:new Set(a.black)});
+    move(a);
+  }
+}
+function compare(r){
+  const a=windows[r], b=windows[r+104];
+  const matched=(s,tx,ty)=>blackPoints(s).map(([x,y])=>[x+tx,y+ty]).filter(([x,y])=>y-x>=17);
+  const u=matched(a,0,0), v=matched(b,2,-2);
+  if(a.y-a.x<17 || b.x!==a.x-2 || b.y!==a.y+2 || b.d!==a.d ||
+     b.black.size!==a.black.size+12 || u.length!==v.length ||
+     !u.every(([x,y])=>b.black.has(key(x-2,y+2))))throw Error('Reverse comparison failed');
+  return u.length;
+}
+function draw(el,a,tx,ty){
+  const ctx=el.getContext('2d'), w=el.width/32;
+  const col=x=>(x+17)*w, row=y=>(18-y)*w;
+  ctx.fillStyle='#f0f3f2';ctx.fillRect(0,0,el.width,el.height);
+  ctx.fillStyle='#cbead9';
+  for(let x=-17;x<=14;x++)for(let y=-13;y<=18;y++){
+    if(y-x>=17)ctx.fillRect(col(x),row(y),w,w);
+  }
+  ctx.strokeStyle='#ffffff';ctx.lineWidth=1.2;ctx.beginPath();
+  for(let i=0;i<=32;i++){
+    ctx.moveTo(i*w,0);ctx.lineTo(i*w,el.height);
+    ctx.moveTo(0,i*w);ctx.lineTo(el.width,i*w);
+  }
+  ctx.stroke();
+  for(const [x0,y0] of blackPoints(a)){
+    const x=x0+tx,y=y0+ty;
+    ctx.fillStyle=(y-x>=17)?'#063d34':'#586569';
+    ctx.fillRect(col(x)+1,row(y)+1,w-2,w-2);
+  }
+  ctx.save();
+  ctx.translate(col(a.x+tx)+w/2,row(a.y+ty)+w/2);
+  ctx.rotate(a.d*Math.PI/2);
+  ctx.beginPath();ctx.moveTo(0,-w*1.03);ctx.lineTo(.79*w,.71*w);
+  ctx.lineTo(0,.42*w);ctx.lineTo(-.79*w,.71*w);ctx.closePath();
+  ctx.lineWidth=4;ctx.strokeStyle='white';ctx.stroke();ctx.fillStyle='#c64909';ctx.fill();ctx.restore();
+}
+function render(r){
+  const a=windows[r], b=windows[r+104], matches=compare(r);
+  byId('phase').value=String(r);
+  byId('rLabel').textContent='Offset '+r+' of 104';
+  byId('matched').textContent=matches+' matching black squares in green. All other squares there agree in white.';
+  for(const [s,id,title,count,t,tx,ty] of [[a,'left','earlier','before',804,0,0],[b,'right','later','after',908,2,-2]]){
+    byId(title).textContent='Step '+(t+r);
+    byId(count).textContent=s.black.size+' black squares';
+    const canvas=byId(id);
+    canvas.setAttribute('aria-label','Step '+(t+r)+', '+s.black.size+' black squares, ant at ('+s.x+', '+s.y+') facing '+['north','east','south','west'][s.d]+'.');
+    draw(canvas,s,tx,ty);
+  }
+  byId('prev').disabled=r===0;
+  byId('next').disabled=r===104;
+}
+function first(n){
+  let best=null;
+  for(let s=0;s<908;s++){
+    const diff=n-BigInt(counts[s]);
+    if(diff<0n || diff%12n!==0n || (s<804 && diff!==0n))continue;
+    const k=diff/12n, t=BigInt(s)+104n*k;
+    if(!best || best.t>t)best={s,k,t};
+  }
+  if(best===null)throw Error('No reverse time');
+  return best;
+}
+const fmt=x=>x.toLocaleString('en-US');
+function calculate(){
+  const raw=byId('amount').value.trim(), button=byId('download');
+  button.hidden=true; button.onclick=null;
+  if(!/^[0-9]{1,160}$/.test(raw) || BigInt(raw)<12n){
+    byId('answer').textContent='Enter an integer of 12 or more, using digits only.';
+    byId('arithmetic').textContent=''; return;
+  }
+  const n=BigInt(raw),{s,k,t}=first(n);
+  byId('answer').textContent='The first board with '+fmt(n)+' black squares occurs after '+fmt(t)+' inverse '+(t===1n?'move.':'moves.');
+  byId('arithmetic').textContent=k===0n?'Direct count at step '+s+'. Running forward the same number of moves recovers the original twelve-square state.':
+    'At step '+s+' there are '+counts[s]+' black squares. Add '+fmt(k)+' complete periods. The time is '+s+' + 104 × '+fmt(k)+' = '+fmt(t)+' and the population is '+counts[s]+' + 12 × '+fmt(k)+' = '+fmt(n)+'.';
+  if(n<=10000n){
+    button.hidden=false;
+    button.onclick=()=>{
+      const board=forwardStart(Number(t));
+      if(BigInt(board.black.length)!==n)throw Error('Population mismatch');
+      const url=URL.createObjectURL(new Blob([JSON.stringify({size:Number(n),back_steps:Number(t),board})+'\n'],{type:'application/json'}));
+      const link=document.createElement('a');
+      link.href=url;link.download='langton-'+n+'-first.json';
+      document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+    };
+  }
+}
+byId('choose').onsubmit=e=>{e.preventDefault();calculate()};
+byId('amount').oninput=calculate;
+for(const b of byId('choices').querySelectorAll('button')){
+  b.onclick=()=>{byId('amount').value=b.textContent;calculate()};
+}
+byId('phase').oninput=e=>render(Number(e.target.value));
+byId('prev').onclick=()=>render(Math.max(0,Number(byId('phase').value)-1));
+byId('next').onclick=()=>render(Math.min(104,Number(byId('phase').value)+1));
+byId('reset').onclick=()=>render(0);
+for(let r=0;r<=104;r++)compare(r);
+calculate();byId('calc').hidden=false;
+render(0);byId('viewer').hidden=false;
+</script>
+</body></html>
