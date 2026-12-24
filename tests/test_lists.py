@@ -45,6 +45,7 @@ class Lists(unittest.TestCase):
             with self.subTest(q["id"]):
                 self.assertTrue(q["question"].endswith("?") and q["known"] and q["settle"])
                 self.assertIn(q.get("asked", "cai"), PEOPLE)
+                self.assertLessEqual(set(q.get("working", [])), set(PEOPLE))
                 self.links(q["links"])
         for q in data["settled"]:
             self.links([q["link"]])

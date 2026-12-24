@@ -179,6 +179,23 @@
    ]
   },
   {
+   "id": "walls",
+   "question": "Is there a spiral with another kind of wall?",
+   "known": "In every known spiral the ant runs along the wall on a highway of its own: 4 squares in 32 steps, 4.6 times as fast as the highway of 104 steps. Among small walls, our programs found five more that the ant can rebuild lap after lap. The simplest is a single black line. A spiral also needs corners that are rebuilt, and for these five walls no such corner is known.",
+   "settle": "A finite start whose spiral has another wall.",
+   "links": [
+    [
+     "The six walls, with a check",
+     "https://github.com/nasqret/langton/blob/main/tools/walls.py"
+    ],
+    [
+     "The open thread",
+     "https://github.com/nasqret/langton/issues/1"
+    ]
+   ],
+   "asked": "naskrecki"
+  },
+  {
    "id": "lean3",
    "question": "Can the theorem on three squares be checked in Lean?",
    "known": "One and two squares are done. The proof for three combines a written argument with large computations.",
@@ -206,7 +223,34 @@
      "https://lcww1.github.io/turmite-highway-atlas/open-problems.html#OP-01"
     ]
    ],
-   "asked": "welsh"
+   "asked": "welsh",
+   "working": [
+    "josh"
+   ]
+  },
+  {
+   "id": "home",
+   "question": "Does the ant RRRLL settle to 22.24% of its time at home?",
+   "known": "Home is the unit square that this ant circles first. In 6 billion steps on the empty grid we measure 22.241%. The study slow-ants counts all boards that fit as equally likely. This leads to the Ising model of physics, which gives 22.241% as well. Josh Miller proved that the share stays at 2% or more in the long run. Nobody has proved that it settles at all.",
+   "settle": "A proof that the share has a limit, or a run that drifts away from this number.",
+   "links": [
+    [
+     "The conjecture, in slow-ants",
+     "https://github.com/rayhandestian/slow-ants#the-ising-correspondence"
+    ],
+    [
+     "At least 2%, by Josh Miller",
+     "https://github.com/josh150/rrrll-logarithmic-growth"
+    ],
+    [
+     "Josh Miller in the open thread",
+     "https://github.com/nasqret/langton/issues/1#issuecomment-8042210142"
+    ]
+   ],
+   "asked": "rayhan",
+   "working": [
+    "josh"
+   ]
   }
  ],
  "settled": [

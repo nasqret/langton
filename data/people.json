@@ -511,6 +511,20 @@
      "https://math.stackexchange.com/a/3319606"
     ]
    ]
+  },
+  {
+   "id": "rayhan",
+   "name": "rayhandestian",
+   "short": "rayhandestian",
+   "about": "GitHub name",
+   "role": "lower",
+   "did": "Published the study slow-ants in November 2026. It explains why some ants with other rules spread so slowly, and links them to the Ising model of physics by a conjecture. The study says that an AI wrote it and that no human has checked it.",
+   "links": [
+    [
+     "Slow ants and the Ising model",
+     "https://github.com/rayhandestian/slow-ants"
+    ]
+   ]
   }
  ]
 }

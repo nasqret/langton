@@ -192,6 +192,11 @@
      "josh150/rrrll-finite-starts",
      "https://github.com/josh150/rrrll-finite-starts",
      "The ant RRRLL never builds a highway from any finite start, in Lean"
+    ],
+    [
+     "rayhandestian/slow-ants",
+     "https://github.com/rayhandestian/slow-ants",
+     "Why some ants with other rules spread so slowly, and a conjectured link to the Ising model"
     ]
    ]
   },

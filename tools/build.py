@@ -497,17 +497,22 @@ def results(boards, people):
             f'{"".join(body)}</table>')
 
 
+def names(ids, people):
+    return also([f'<a href="#who-{w}">{e(people[w]["short"])}</a>' for w in ids])
+
+
 def questions(boards, people):
     """What is open, and what has been settled."""
     data = asked(boards)
     asks = "".join(
         f'<article id="open-{e(q["id"])}"><h3>{e(q["question"])}</h3><dl><dt>Known</dt><dd>{e(q["known"])}</dd><dt>Would settle it</dt><dd>{e(q["settle"])}</dd></dl>'
         f'<p class="refs">{"".join(link(u, t) for t, u in q["links"])}'
-        + (f'<span>Asked by <a href="#who-{q["asked"]}">{e(people[q["asked"]]["short"])}</a></span>' if "asked" in q else "") + "</p></article>"
+        + (f'<span>Asked by {names([q["asked"]], people)}</span>' if "asked" in q else "")
+        + (f'<span>Working on it: {names(q["working"], people)}</span>' if "working" in q else "") + "</p></article>"
         for q in data["open"])
     done = "".join(f'<li><b>{e(q["question"])}</b> {e(q["answer"])} {e(q["text"])} {since(q["when"])}. {link(q["link"][1], q["link"][0])}</li>' for q in data["settled"])
     asks += (f'<article class="invite"><h3>Your question</h3><p>What puzzles you about the ant? Do you know the answer to one of these questions, '
-             f'or are you working on one? Tell the others.</p><p class="row"><a class="go" href="{THREAD}">Open thread on GitHub</a></p></article>')
+             f'or are you working on one? Tell the others, and your name goes next to it.</p><p class="row"><a class="go" href="{THREAD}">Open thread on GitHub</a></p></article>')
     return f'<div class="asks">{asks}</div>\n  <h3>Settled</h3><ul class="plain settled">{done}</ul>'
 
 

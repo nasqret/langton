@@ -86,6 +86,7 @@ corrections, questions.
 | `data/leads.json` | pages found by the web sweep |
 | `tools/fold.py` | the checking program (Python, standard library only) |
 | `tools/highway.py` | proves that a start ends on the highway, from a file in the [common format](https://github.com/oliverboersma/langtons-ant-4x4/blob/main/certificates/FORMAT.md) |
+| `tools/walls.py` | six walls that the ant can rebuild lap after lap, and a check |
 | `site/js/fold.js` | the same check, written again for the browser |
 | `tools/needed.cpp` | takes away one square at a time and looks for the highway |
 | `tools/watch.py` | the web sweep |
@@ -98,6 +99,7 @@ corrections, questions.
 python3 tests/test_fold.py       every start passes, damaged ones are refused
 python3 tests/test_firsts.py     the same for the start of every number
 python3 tests/test_highway.py    true certificates for highways pass, false ones are refused
+python3 tests/test_walls.py      the six walls are rebuilt in every lap
 node tests/agree.mjs             the browser program agrees with the Python program
 node tests/firsts.mjs            and does so for every number
 python3 tests/test_lists.py      the lists are complete, and the walk backwards meets every number
