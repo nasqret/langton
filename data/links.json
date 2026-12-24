@@ -6,7 +6,7 @@
    ["Muller, Growing spirals for Langton's ant", "https://hexagonmath.org/abs/2612.05796v1", "Other outlines and an infinite family, 22 December"],
    ["Cao Hu, Langton's ant and a non-periodic turn sequence", "https://hexagonmath.org/abs/2612.05791v1", "Independent re-check, 22 December"],
    ["Naskręcki, An 18-square non-highway seed", "https://hexagonmath.org/abs/2612.06705v1", "18 squares, 23 December"],
-   ["Cai, Twelve black squares suffice", "https://github.com/Peiyuan-Cai/langton-ant-spiral-12/blob/6b82a159548e8b5914fdf0406af92279256d8164/paper/twelve-ams.pdf", "12 squares, 24 December"]
+   ["Cai, Twelve black squares suffice", "https://hexagonmath.org/abs/2612.06991v1", "12 squares, 24 December"]
   ]},
   {"title": "Code and formal proofs", "links": [
    ["404RubberDuck/langton-ant", "https://github.com/404RubberDuck/langton-ant", "First example, Lean 4 with Mathlib"],

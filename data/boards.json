@@ -71,8 +71,8 @@
    "proofs": [
     {
      "kind": "paper",
-     "label": "Three-page proof",
-     "url": "https://github.com/Peiyuan-Cai/langton-ant-spiral-12/blob/6b82a159548e8b5914fdf0406af92279256d8164/paper/twelve-ams.pdf"
+     "label": "Paper on Hexagon",
+     "url": "https://hexagonmath.org/abs/2612.06991v1"
     },
     {
      "kind": "lean",
@@ -90,7 +90,7 @@
      "url": "https://github.com/Peiyuan-Cai/langton-ant-spiral-12/blob/6b82a159548e8b5914fdf0406af92279256d8164/seed.json"
     }
    ],
-   "licence": "No licence is stated for the repository."
+   "licence": "Code under the MIT licence, paper and coordinates under CC BY 4.0."
   },
   {
    "id": "14",
@@ -175,7 +175,7 @@
      "url": "https://github.com/Peiyuan-Cai/langton-ant-spiral-12#how-we-got-from-fourteen-to-twelve"
     }
    ],
-   "licence": "No licence is stated for the repository."
+   "licence": "Code under the MIT licence, paper and coordinates under CC BY 4.0."
   },
   {
    "id": "15",
