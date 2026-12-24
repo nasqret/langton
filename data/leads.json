@@ -1,6 +1,31 @@
 {
  "leads": [
   {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8039292467",
+   "title": "Answer by Aether-254 in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-24T16:23:56Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8039193143",
+   "title": "Answer by oliverboersma in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-24T16:23:56Z",
+   "status": "new",
+   "best": null,
+   "mentions": 4
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8039171116",
+   "title": "Answer by hggy6frdch-hue in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-24T16:23:56Z",
+   "status": "new",
+   "best": null
+  },
+  {
    "url": "https://github.com/barislabs/langtons-ant-highway-certificates",
    "title": "barislabs/langtons-ant-highway-certificates",
    "source": "GitHub repositories",
