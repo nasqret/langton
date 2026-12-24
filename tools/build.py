@@ -96,12 +96,13 @@ def sign(boards):
     """The start that settled the question, then the smallest starts."""
     def row(b, plate, chosen):
         date = day(b["published"], year=False) if b["published"] else "Not published"
+        date += f", {e(b['more'])}" if b.get("more") else ""
         plate = f'<span class="plate">{plate}</span>' if plate else ""
         return (f'<a href="#{e(b["id"])}" data-board="{e(b["id"])}"{' aria-current="true"' if chosen else ""}>'
                 f'{seed_svg(b)}<span class="who">{e(b["credit"])}{plate}<small>{date}</small></span>'
                 f'<span class="num">{b["count"]}</span></a>')
     first = [row(b, "The first", False) for b in boards if b.get("first")]
-    rest = [row(b, "Record" if b["count"] == boards[0]["count"] and b["published"] else "", i == 0)
+    rest = [row(b, "Record" if i == 0 else "", i == 0)
             for i, b in enumerate(boards) if not b.get("first")]
     return "\n    ".join(["<h2>First start without a highway</h2>"] + first + ["<h2>Smallest starts since</h2>"] + rest)
 
@@ -207,6 +208,17 @@ def compare(boards):
     return "\n".join(rows)
 
 
+def twelve():
+    """Title and thumbnails of all published starts with 12 squares."""
+    data = json.loads((DATA / "twelve.json").read_text())
+    cells = []
+    for i, s in enumerate(data["starts"], 1):
+        b = {"black": s["black"], "ant": [0, 0], "heading": 0}
+        label = f"Start {i} by {s['by']}, pattern sets in at step {num(s['settles'])}"
+        cells.append(f'<button type="button" data-start="{i - 1}" title="{e(label)}" aria-label="{e(label)}">{seed_svg(b)}</button>')
+    return f"All {len(cells)} published starts with {data['count']} squares", "".join(cells)
+
+
 def race(people):
     rows, last, out = json.loads((DATA / "race.json").read_text())["race"], None, []
     best = min(r["count"] for r in rows)
@@ -218,7 +230,7 @@ def race(people):
             out.append(f"<h3>{day(r['time'], year=False)}</h3><ol>")
         full, rest = divmod(r["count"], 5)
         dots = f'<i class="dots" style="--c:{full}"></i>' + (f'<i class="dots" style="--c:1;--r:{rest}"></i>' if rest else "")
-        kind = "now" if r["count"] == best else "" if r["record"] else "also"
+        kind = "also" if not r["record"] else "now" if r["count"] == best else ""
         note = f"<span>{e(r['note'])}</span>" if r["note"] else ""
         out.append(f'<li class="{kind}"><time datetime="{r["time"]}">{when(r["time"]):%H:%M}</time>'
                    f'<a href="{e(r["url"])}" title="{e(r["where"])}">{e(people[r["who"]]["short"])}</a><b>{r["count"]}</b>'
@@ -259,6 +271,7 @@ def version():
 def page(boards, people, private):
     best = boards[0]
     title, rows = race(people)
+    twelve_title, thumbs = twelve()
     small = min((b for b in boards if b["published"]), key=lambda b: b["facts"]["read"])
     data = [{"id": b["id"], "credit": b["credit"], "ant": b["ant"], "heading": b["heading"], "black": b["black"],
              "end": b["end"], "chapters": b["chapters"]} for b in boards]
@@ -270,13 +283,13 @@ def page(boards, people, private):
         "sign": sign(boards).replace("\n    ", "\n    "),
         "details": "\n".join(detail(b, i == 0) for i, b in enumerate(boards)),
         "lane": lane(boards), "lane_text": lane_text(boards, people),
-        "compare": compare(boards), "race_title": title, "race": rows,
+        "compare": compare(boards), "twelve_title": twelve_title, "twelve": thumbs, "race_title": title, "race": rows,
         "people": people_list(people), "links": links(), "repo": REPO,
         "fold_board": small["id"], "fold_count": small["count"],
         "footer_links": " ".join([link(REPO, "Source and data"), link("data/boards.json", "All starts as JSON"),
                                   link(f"{REPO}/blob/main/tools/fold.py", "The checking program")]),
     }
-    raw = {"sign", "details", "lane", "lane_text", "compare", "race", "people", "links", "private_notice", "footer_links"}
+    raw = {"sign", "details", "lane", "lane_text", "compare", "twelve", "race", "people", "links", "private_notice", "footer_links"}
     text = (SITE / "page.html").read_text()
     for key, value in fields.items():
         text = text.replace("{{" + key + "}}", str(value) if key in raw else e(value))
@@ -316,10 +329,10 @@ def write(out, private):
         shutil.copy(DATA / "certificates" / f"{b['id']}.json", out / f"data/certificates/{b['id']}.json")
         (out / f"img/{b['id']}.svg").write_text(seed_svg(b, 'role="img"', "#17191a") + "\n")
     (out / "data/boards.json").write_text(json.dumps(
-        {"about": "Starts with fewer than 100 black squares from which Langton's ant never builds a highway. "
+        {"about": "Starts from which Langton's ant never builds a highway: the first one and those with fewer than 100 black squares. "
                   "White: turn right. Black: turn left. x grows to the east, y to the north. Headings 0 to 3 are north, east, south, west.",
          "boards": listing}, ensure_ascii=False, indent=1) + "\n")
-    for name in ("race.json", "people.json", "links.json"):
+    for name in ("race.json", "people.json", "links.json", "twelve.json"):
         shutil.copy(DATA / name, out / "data" / name)
     images = ROOT / "media"
     for b in boards:

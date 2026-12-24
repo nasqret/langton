@@ -8,6 +8,10 @@ data/leads.json is kept in the repository. Each lead is a page somebody
 published, with a status: "new" until a person has read it, then "reviewed" or
 "ignored". data/watch.json describes the last sweep and is only published.
 
+A repository that was read before and has new commits since becomes "new" again,
+with "changed": the time of the last commit. New results are sometimes only
+described in words, in a file that was there before.
+
 Coordinates found in repositories, abstracts and posts are tested with
 fold.check, so "best" is a fact and not a claim: such a start exists there. Who
 found it, and when, still needs a reader.
@@ -263,11 +267,18 @@ def sweep(leads, seen, record, full=False):
                 # A repository is news when it holds a proved start under 100, or is about this question.
                 if not lead and not best and not RESULT.search(x["text"]):
                     continue
-            if lead and not (best and best < (lead.get("best") or 100)):
+            better = best and best < ((lead or {}).get("best") or 100)
+            # Known repositories with results: report every change, somebody has to read it.
+            again = bool(lead and x.get("repo") and lead["status"] != "ignored" and lead.get("best") and x["when"] > lead["seen"])
+            if lead and not better and not again:
                 continue
+            if again and not better:
+                best, board = lead["best"], None
             mentions = [int(n) for n in COUNT.findall(x["text"]) if 4 <= int(n) < record]
             fresh = {"url": x["url"], "title": x["title"], "source": name, "seen": now.isoformat().replace("+00:00", "Z"),
                      "status": "new", "best": best}
+            if again:
+                fresh["changed"] = x["when"]
             if board and best <= record:
                 fresh["board"] = board
             if mentions:

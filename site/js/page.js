@@ -202,6 +202,23 @@ $('.compare tbody').addEventListener('click', (e) => {
   panel.scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' });
 });
 
+// --- all starts with 12 squares ----------------------------------------------------
+
+let twelve = null;
+$('.thumbs').addEventListener('click', async (e) => {
+  const button = e.target.closest('[data-start]');
+  if (!button) return;
+  twelve ??= fetch('data/twelve.json').then((r) => r.json());
+  const i = Number(button.dataset.start), start = (await twelve).starts[i];
+  edit(false);
+  for (const b of $$('.thumbs button')) b.setAttribute('aria-pressed', b === button);
+  viewer.load({ black: start.black, ant: [0, 0], heading: 0, edited: true }, start.settles + 60000);
+  verdict.hidden = false;
+  verdict.textContent = `Start ${i + 1} by ${start.by}. The pattern sets in at step ${num(start.settles)}.`;
+  panel.scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' });
+  if (!calm()) viewer.play();
+});
+
 // --- check a board of your own --------------------------------------------------------
 
 function readBoard(text) {
@@ -339,16 +356,16 @@ fetch('data/watch.json', { cache: 'no-cache' }).then((r) => r.json()).then((w) =
       a.rel = 'nofollow noopener';
       a.textContent = l.url.replace(/^https?:\/\//, '');
       const note = document.createElement('span');
-      note.textContent = `${l.source}, seen ${stamp(l.seen)}`;
+      note.textContent = l.changed ? `${l.source}, changed ${stamp(l.changed)}, not read again yet` : `${l.source}, seen ${stamp(l.seen)}`;
       li.append(a, note);
-      if (l.best) {
+      if (l.best && !l.changed) {
         const best = document.createElement('strong');
         best.textContent = `Contains a start with ${l.best} black squares that passes our check.`;
         li.append(best);
       }
       return li;
     }));
-    const best = Math.min(...fresh.map((l) => l.best ?? Infinity));
+    const best = Math.min(...fresh.filter((l) => !l.changed || l.board).map((l) => l.best ?? Infinity));
     if (best < record) {
       const flag = $('#flag');
       flag.hidden = false;

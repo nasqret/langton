@@ -22,7 +22,7 @@
    "did": "Brought the record from 231 down to 116 within eleven hours, then to 14 and 12.",
    "links": [["12 squares", "https://github.com/Peiyuan-Cai/langton-ant-spiral-12"], ["173 to 116 squares", "https://github.com/Peiyuan-Cai/langton-ant-spiral"]]},
   {"id": "offroad", "name": "offroad-ant", "short": "offroad-ant", "about": "Pseudonym", "role": "race",
-   "did": "Published the first start under 100, with 97 squares, and a compact Lean proof that others have since adapted.",
+   "did": "Published the first start under 100, with 97 squares, and a compact Lean proof that others have since adapted. Then found 42 more starts with 12 squares.",
    "links": [["Code and Lean proof", "https://github.com/gtjmpaamgdgtpdj/langton-ant-97"]]},
   {"id": "blueprint", "name": "blueprint202609", "short": "blueprint202609", "about": "GitHub name", "role": "race",
    "did": "Gave a 19-square start in another kind of spiral, with a Lean proof and an animation.",

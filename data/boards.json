@@ -3936,6 +3936,88 @@
     }
    ],
    "licence": "MIT for the board, CC BY 4.0 for the paper"
+  },
+  {
+   "id": "12b",
+   "count": 12,
+   "visibility": "public",
+   "ant": [
+    0,
+    0
+   ],
+   "heading": 0,
+   "black": [
+    [
+     -2,
+     1
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     1,
+     11
+    ],
+    [
+     2,
+     -3
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     11
+    ],
+    [
+     4,
+     -12
+    ],
+    [
+     4,
+     10
+    ],
+    [
+     5,
+     -12
+    ],
+    [
+     9,
+     -2
+    ],
+    [
+     9,
+     4
+    ],
+    [
+     11,
+     -1
+    ]
+   ],
+   "people": [
+    "offroad"
+   ],
+   "credit": "offroad-ant",
+   "published": "2026-12-24T09:35:13Z",
+   "where": "GitHub",
+   "source": "https://github.com/gtjmpaamgdgtpdj/langton-ant-97",
+   "tools": "Claude Opus 5.6",
+   "more": "42 starts",
+   "story": "One of 42 further starts with 12 squares. All of them keep the first six squares that the ant meets in Cai's start and choose the other six again. Offroad-ant ran each for 30 million steps. We proved all 42.",
+   "proofs": [],
+   "links": [
+    {
+     "label": "The list of 42 and notes on the search",
+     "url": "https://github.com/gtjmpaamgdgtpdj/langton-ant-97/blob/96c945fd42c4b0e4df629c3de813a7f4f1f6e357/README.md#notes-that-may-help"
+    },
+    {
+     "label": "Repository",
+     "url": "https://github.com/gtjmpaamgdgtpdj/langton-ant-97"
+    }
+   ],
+   "licence": "MIT"
   }
  ]
 }

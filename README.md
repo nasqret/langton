@@ -15,6 +15,7 @@ black squares, with credits, pictures, animations and links, and checks each one
 | Black squares | Found by | Published (UTC) |
 |---:|---|---|
 | 12 | [Peiyuan Cai](https://github.com/Peiyuan-Cai/langton-ant-spiral-12) | 2026-12-24 03:06 |
+| 12 | [offroad-ant](https://github.com/gtjmpaamgdgtpdj/langton-ant-97) | 2026-12-24 09:35 |
 | 14 | [Peiyuan Cai](https://github.com/Peiyuan-Cai/langton-ant-spiral-12#how-we-got-from-fourteen-to-twelve) | 2026-12-24 03:06 |
 | 15 | [Not a chance and a friend](https://x.com/aa12312412516/status/2135832678465520070) | 2026-12-23 20:13 |
 | 18 | [Bartosz Naskręcki](https://hexagonmath.org/abs/2612.06705v1) | 2026-12-23 19:38 |

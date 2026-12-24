@@ -1,6 +1,14 @@
 {
  "leads": [
   {
+   "url": "https://github.com/gtjmpaamgdgtpdj/langton-ant-97",
+   "title": "gtjmpaamgdgtpdj/langton-ant-97",
+   "source": "GitHub repositories",
+   "seen": "2026-12-24T10:30:00Z",
+   "status": "reviewed",
+   "best": 12
+  },
+  {
    "url": "https://github.com/blueprint202609/langton-ant-19",
    "title": "blueprint202609/langton-ant-19",
    "source": "GitHub repositories",
@@ -80,14 +88,6 @@
     ],
     "heading": 0
    }
-  },
-  {
-   "url": "https://github.com/gtjmpaamgdgtpdj/langton-ant-97",
-   "title": "gtjmpaamgdgtpdj/langton-ant-97",
-   "source": "GitHub repositories",
-   "seen": "2026-12-24T04:05:14Z",
-   "status": "reviewed",
-   "best": 97
   },
   {
    "url": "https://github.com/hggy6frdch-hue/langton-ant-231",

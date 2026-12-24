@@ -29,5 +29,6 @@
   {"count": 15, "who": "chance", "time": "2026-12-23T20:13:25Z", "url": "https://x.com/aa12312412516/status/2135831160525852831", "where": "X", "note": "The author says it was found the day before", "record": true},
   {"count": 14, "who": "cai", "time": "2026-12-24T03:06:45Z", "url": "https://github.com/Peiyuan-Cai/langton-ant-spiral-12#how-we-got-from-fourteen-to-twelve", "where": "GitHub", "note": "Published together with 12", "record": false},
   {"count": 12, "who": "cai", "time": "2026-12-24T03:06:45Z", "url": "https://github.com/Peiyuan-Cai/langton-ant-spiral-12", "where": "GitHub", "note": "", "record": true},
-  {"count": 19, "who": "blueprint", "time": "2026-12-24T07:48:50Z", "url": "https://github.com/blueprint202609/langton-ant-19", "where": "GitHub", "note": "Another kind of spiral", "record": false}
+  {"count": 19, "who": "blueprint", "time": "2026-12-24T07:48:50Z", "url": "https://github.com/blueprint202609/langton-ant-19", "where": "GitHub", "note": "Another kind of spiral", "record": false},
+  {"count": 12, "who": "offroad", "time": "2026-12-24T09:35:13Z", "url": "https://github.com/gtjmpaamgdgtpdj/langton-ant-97/blob/96c945fd42c4b0e4df629c3de813a7f4f1f6e357/README.md#notes-that-may-help", "where": "GitHub", "note": "42 more starts with 12 squares", "record": false}
 ]}
