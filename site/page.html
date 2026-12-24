@@ -26,11 +26,12 @@
 <header class="top">
   <a class="brand" href="#top"><img src="mark.svg" alt="" width="36" height="36">No highway</a>
   <nav aria-label="Sections">
-    <a href="#first">Every number</a>
-    <a href="#compare">Compare</a>
-    <a href="#race">The race</a>
+    <a href="#every">Every number</a>
+    <a href="#proved">What is proved</a>
+    <a href="#open">What is open</a>
     <a href="#check">Check a start</a>
-    <a href="#proof">The proof</a>
+    <a href="#race">The race</a>
+    <a href="#compare">Compare</a>
     <a href="#people">People</a>
     <a href="#updates">Updates</a>
     <a href="#links">Links</a>
@@ -119,6 +120,31 @@
 </article>
 </section>
 
+<section id="every">
+  <h2>Every number from 12 up works</h2>
+  <div class="proof">
+    <div class="steps">
+      <p class="theorem">For every whole number <i>n</i> ≥ 12 there is a start with exactly <i>n</i> black squares from which the turns of the ant never become periodic. In particular, the ant never builds a highway.</p>
+      <ol>
+        <li>Take the 12 squares of Peiyuan Cai. From there the ant spirals forever.</li>
+        <li>Run the ant backwards. Each step back changes the number of black squares by one, up or down.</li>
+        <li>On its way back the ant soon follows a highway, and every 104 steps leave 12 more black squares. So the number climbs without end. It cannot skip a value on the way.</li>
+        <li>Stop where the number is <i>n</i>. From this board the ant walks back to the 12 squares and then spirals forever.</li>
+      </ol>
+      <p>Proved by Bartosz Naskręcki with OpenAI’s Codex on 24 December 2026, starting from Cai’s result. The whole proof is checked in Lean 4, down to its three standard axioms. It says nothing about fewer than 12. <a href="#open-smallest">That question is open</a>.</p>
+      <p class="row">{{theorem_link}}</p>
+    </div>
+    <figure>
+      <h3>Black squares, going back from Cai’s start</h3>
+      <div class="climb">{{climb}}<div id="climbboard" role="img" aria-label="The board at the chosen moment"></div></div>
+      <label for="climbto">Choose the number of black squares</label>
+      <input type="range" id="climbto" min="12" max="200" value="100">
+      <figcaption id="climbsaid" role="status">Steps back from the start, left to right.</figcaption>
+      <button type="button" id="climbgo">Watch the ant from here</button>
+    </figure>
+  </div>
+</section>
+
 <section id="first">
   <h2>The first start for each number of squares</h2>
   <p>{{firsts_text}}</p>
@@ -131,6 +157,48 @@
   {{groups}}
   <p class="note" id="sizes"><b>What counts.</b> A single walk passes through many numbers of black squares. Run backwards, the 12 squares of Peiyuan Cai pass through every number from 12 to 741, and <a href="sizes/">a page of its own shows all of these boards</a>. So for the empty places we built starts with a walk of their own: on the whole walk, before and after, no board has fewer black squares, and if you remove any single square the highway comes back. Other people’s starts are shown as they published them, at the time of the post or commit, in UTC. We proved every board in this table with two programs. <a href="data/firsts.json">All of them as JSON</a></p>
   <p class="note">Do you know an earlier one? <a href="{{repo}}/issues/new">Tell us</a> and the place goes to its finder.</p>
+</section>
+
+<section id="proved">
+  <h2>What is proved</h2>
+  <p>Results about the ant by everyone in this community, with their sources. The mark tells how each proof was checked. As far as we know, none of the results from 2026 has been refereed yet.</p>
+  {{results}}
+  <p class="note"><b>Lean</b> is a proof assistant: it checked every step of the whole proof. “With compiled code” means that long computations ran outside its small trusted core. <b>Program</b> means an argument written for people, with a finite part that a program checks, <a href="#proof">for example like this</a>. <b>On paper</b> means an argument written for people. Dates are those of the paper, post or commit.</p>
+  <p class="note">Is your result missing, or is something wrong? <a href="{{thread}}">Tell us in the open thread</a>. <a href="data/results.json">The list as JSON</a></p>
+</section>
+
+<section id="open">
+  <h2>What is open</h2>
+  <p>For decades the big question was the highway conjecture: from every finite start, the ant ends up on the highway. It is false. These questions are open, as far as we know. Pick one and make it yours.</p>
+  {{open}}
+  <p class="note"><a href="data/open.json">The questions as JSON</a></p>
+</section>
+
+<section id="check">
+  <h2>Check a start of your own</h2>
+  <p>Paste the black squares of any start. Your browser runs the ant and then either finds the highway or proves that it never comes.</p>
+  <form id="try" data-repo="https://github.com/nasqret/langton">
+    <div class="paste">
+      <label for="squares">Black squares</label>
+      <textarea id="squares" name="squares" rows="9" spellcheck="false" placeholder="One square per line as x y, with y pointing up. Lists such as (−2, 1), (1, 9) and drawings made of X and . work too."></textarea>
+    </div>
+    <div class="side">
+    <div class="pose">
+      <label>Ant at x <input name="x" type="number" value="0" step="1"></label>
+      <label>y <input name="y" type="number" value="0" step="1"></label>
+      <label>facing <select name="heading"><option value="0">north</option><option value="1">east</option><option value="2">south</option><option value="3">west</option></select></label>
+    </div>
+    <div class="row"><button type="submit" class="go">Check</button><button type="button" id="fill">Use the start shown above</button></div>
+    <div id="tried" role="status"></div>
+    </div>
+  </form>
+</section>
+
+<section id="race">
+  <h2>{{race_title}}</h2>
+  <p>Every small square below is one black square of a published start. Each row links to its source. Grey rows were not records when they appeared.</p>
+  {{race}}
+  <p class="note">Times are those of the post or commit, in UTC. Counts above 100 are given as their authors report them. We checked the first start and every one under 100 ourselves.</p>
 </section>
 
 <section id="compare">
@@ -158,33 +226,6 @@
   <p>Peiyuan Cai found the first one. The other 42, by offroad-ant, share its first six squares. All of them end in the same spiral, and we proved each one. Click a picture to watch it.</p>
   <div class="thumbs">{{twelve}}</div>
   <p class="note"><a href="data/twelve.json">All coordinates as JSON</a></p>
-</section>
-
-<section id="race">
-  <h2>{{race_title}}</h2>
-  <p>Every small square below is one black square of a published start. Each row links to its source. Grey rows were not records when they appeared.</p>
-  {{race}}
-  <p class="note">Times are those of the post or commit, in UTC. Counts above 100 are given as their authors report them. We checked the first start and every one under 100 ourselves.</p>
-</section>
-
-<section id="check">
-  <h2>Check a start of your own</h2>
-  <p>Paste the black squares of any start. Your browser runs the ant and then either finds the highway or proves that it never comes.</p>
-  <form id="try" data-repo="https://github.com/nasqret/langton">
-    <div class="paste">
-      <label for="squares">Black squares</label>
-      <textarea id="squares" name="squares" rows="9" spellcheck="false" placeholder="One square per line as x y, with y pointing up. Lists such as (−2, 1), (1, 9) and drawings made of X and . work too."></textarea>
-    </div>
-    <div class="side">
-    <div class="pose">
-      <label>Ant at x <input name="x" type="number" value="0" step="1"></label>
-      <label>y <input name="y" type="number" value="0" step="1"></label>
-      <label>facing <select name="heading"><option value="0">north</option><option value="1">east</option><option value="2">south</option><option value="3">west</option></select></label>
-    </div>
-    <div class="row"><button type="submit" class="go">Check</button><button type="button" id="fill">Use the start shown above</button></div>
-    <div id="tried" role="status"></div>
-    </div>
-  </form>
 </section>
 
 <section id="proof">

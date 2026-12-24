@@ -38,8 +38,10 @@ jobs:
           python3 -B tests/test_ant.py
           python3 -B tests/test_fold.py
           python3 -B tests/test_firsts.py
+          python3 -B tests/test_lists.py
           node tests/agree.mjs
           node tests/firsts.mjs
+          node tests/climb.mjs
 
       - name: Look for new starts on the web
         env:

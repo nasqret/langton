@@ -1,4 +1,5 @@
 import { HEADINGS, Walk } from './ant.js';
+import { connect } from './climb.js';
 import { Folding } from './folding.js';
 import { Viewer, frame, still } from './viewer.js';
 
@@ -296,6 +297,29 @@ $('.compare tbody').addEventListener('click', (e) => {
   select(link.dataset.board, { play: !calm(), push: true });
   toBoard();
 });
+
+// --- a start for every number --------------------------------------------------------
+
+connect(boards.get('12'), (board, n, steps) => {
+  edit(false);
+  viewer.load({ ...board, edited: true }, steps + 60000);
+  caption({ ...board, id: 'climb', credit: steps ? 'on the way to Peiyuan Cai’s start' : 'Peiyuan Cai' });
+  verdict.hidden = false;
+  verdict.textContent = steps ? `After ${num(steps)} ${steps === 1 ? 'step' : 'steps'} the ant reaches Cai’s 12 squares, then it spirals forever.` : 'Cai’s 12 squares.';
+  toBoard();
+  if (!calm()) viewer.play();
+});
+
+// --- what is proved ------------------------------------------------------------------
+
+for (const button of $$('.choose button')) {
+  button.onclick = () => {
+    const how = button.dataset.how;
+    for (const b of $$('.choose button')) b.setAttribute('aria-pressed', b === button);
+    for (const row of $$('.results tr[data-how]')) row.hidden = Boolean(how) && row.dataset.how !== how;
+    for (const body of $$('.results tbody')) body.hidden = ![...body.rows].some((r) => r.dataset.how && !r.hidden);
+  };
+}
 
 // --- all starts with 12 squares ----------------------------------------------------
 

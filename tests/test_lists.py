@@ -1,0 +1,82 @@
+"""The lists of results and open questions, and the walk behind the theorem for every number."""
+
+import json
+import re
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import build  # noqa: E402
+from ant import walk  # noqa: E402
+
+PEOPLE = {p["id"]: p for p in json.loads((ROOT / "data/people.json").read_text())["people"]}
+BOARDS = [b for b in json.loads((ROOT / "data/boards.json").read_text())["boards"] if b["visibility"] == "public"]
+LOCAL = re.compile(r"#[a-z]+|sizes/(proof/)?")
+
+
+class Lists(unittest.TestCase):
+    def links(self, pairs):
+        self.assertTrue(pairs)
+        for text, url in pairs:
+            self.assertTrue(text.strip())
+            self.assertTrue(url.startswith("https://") or LOCAL.fullmatch(url), url)
+
+    def test_results(self):
+        rows = [r for t in build.proved(BOARDS)["topics"] for r in t["results"]]
+        self.assertEqual(len({r["id"] for r in rows}), len(rows))
+        for r in rows:
+            with self.subTest(r["id"]):
+                self.assertIn(r["how"], build.CHECKED)
+                self.assertTrue(r["by"] or r["also"])
+                self.assertLessEqual(set(r["by"]), set(PEOPLE))
+                self.assertRegex(r["when"], r"^\d{4}(-\d\d(-\d\d)?)?$")
+                self.assertTrue(r["says"].endswith("."))
+                self.links(r["links"])
+
+    def test_questions(self):
+        data = build.asked(BOARDS)
+        self.assertNotIn("{", json.dumps(data).replace('{"', "").replace("{}", ""))
+        self.assertEqual(len({q["id"] for q in data["open"]}), len(data["open"]))
+        for q in data["open"]:
+            with self.subTest(q["id"]):
+                self.assertTrue(q["question"].endswith("?") and q["known"] and q["settle"])
+                self.assertIn(q.get("asked", "cai"), PEOPLE)
+                self.links(q["links"])
+        for q in data["settled"]:
+            self.links([q["link"]])
+
+    def test_a_new_record_joins_by_itself(self):
+        base = next(b for b in BOARDS if b["id"] == "12")
+        new = base | {"id": "11", "count": 11, "credit": "Somebody", "published": "2027-01-01T00:00:00Z", "source": "https://example.org/", "proofs": []}
+        row = build.proved([*BOARDS, new])["topics"][0]["results"][1]
+        self.assertEqual((row["says"], row["also"], row["how"]), ("Eleven black squares are enough.", "Somebody", "program"))
+        first = build.asked([*BOARDS, new])["open"][0]
+        self.assertIn("between 4 and 11", first["known"])
+        self.assertIn("10 or fewer", first["settle"])
+
+
+class EveryNumber(unittest.TestCase):
+    """The finite part of the theorem, once more in Python."""
+
+    def test_backwards(self):
+        base = next(b for b in BOARDS if b["id"] == build.BASE)
+        counts = build.backwards(base, 9000)
+        self.assertEqual(counts[0], 12)
+        self.assertTrue(all(abs(a - b) == 1 for a, b in zip(counts, counts[1:])))
+        self.assertTrue(all(b == a + 12 for a, b in zip(counts[804:], counts[908:])))
+        self.assertLessEqual(set(range(12, 742)), set(counts))
+
+    def test_and_forwards_again(self):
+        base = next(b for b in BOARDS if b["id"] == build.BASE)
+        (x, y), h, n = base["ant"], base["heading"], 2000
+        dx, dy = build.STEP[h]
+        _, board, (u, v), g = walk(base["black"], (x - dx, y - dy), (h + 2) % 4, n)
+        dx, dy = build.STEP[g]
+        _, again, pos, heading = walk(board, (u - dx, v - dy), (g + 2) % 4, n)
+        self.assertEqual((again, pos, heading), ({tuple(z) for z in base["black"]}, (x, y), h))
+
+
+if __name__ == "__main__":
+    unittest.main()

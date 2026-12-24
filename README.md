@@ -24,6 +24,32 @@ black squares, with credits, pictures, animations and links, and checks each one
 | 97 | [offroad-ant](https://github.com/gtjmpaamgdgtpdj/langton-ant-97) | 2026-12-23 11:48 |
 | 741 | [Benjamin Gundersen](https://github.com/404RubberDuck/langton-ant) | 2026-12-16 23:47 |
 
+## Every number from 12 up works
+
+**Theorem.** For every whole number n ≥ 12 there is a start with exactly n black
+squares from which the turns of the ant never become periodic. In particular, the
+ant never builds a highway.
+
+Run Peiyuan Cai's 12 squares backwards. Each step changes the number of black
+squares by one, and in the long run every 104 steps leave 12 more. So the number
+passes through every value from 12 up, and from each of these boards the ant walks
+back to Cai's start and spirals forever. Proved by Bartosz Naskręcki with OpenAI's
+Codex and checked in Lean 4
+([statement and picture](https://nasqret.github.io/langton/#every),
+[full proof with its Lean files](https://nasqret.github.io/langton/sizes/proof/)).
+
+## What is proved, what is open
+
+* [What is proved](https://nasqret.github.io/langton/#proved) lists the results of
+  everybody who works on the ant, with sources, and says how each proof was
+  checked: in Lean, by a program, or on paper.
+* [What is open](https://nasqret.github.io/langton/#open) lists the open questions,
+  what is known about each and what would settle it.
+
+Both lists are plain files, `data/results.json` and `data/open.json`. If your result
+or your question is missing, please write in the
+[open thread](https://github.com/nasqret/langton/issues/1).
+
 ## A start for every number
 
 [The first start for each number of squares](https://nasqret.github.io/langton/#first)
@@ -55,6 +81,7 @@ corrections, questions.
 | `data/certificates/` | the finite check for each start, as JSON |
 | `data/firsts.json` | the first start for each number of squares, with its source and its check |
 | `sizes/` | every size on the walk of the 12-square start, with proofs |
+| `data/results.json`, `data/open.json` | what is proved, by whom and how it was checked; what is open |
 | `data/race.json`, `people.json`, `links.json` | the timeline, the people, further links |
 | `data/leads.json` | pages found by the web sweep |
 | `tools/fold.py` | the checking program (Python, standard library only) |
@@ -71,6 +98,8 @@ python3 tests/test_fold.py       every start passes, damaged ones are refused
 python3 tests/test_firsts.py     the same for the start of every number
 node tests/agree.mjs             the browser program agrees with the Python program
 node tests/firsts.mjs            and does so for every number
+python3 tests/test_lists.py      the lists are complete, and the walk backwards meets every number
+node tests/climb.mjs             so does the one in the browser
 python3 sizes/catalogue.py --check --jobs 4      every size on one walk
 python3 tools/build.py           writes the site to build/public
 ```

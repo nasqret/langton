@@ -1,0 +1,435 @@
+{
+ "about": "What is proved about Langton's ant, by whom, and how each proof was checked. how: lean = the whole proof is checked in Lean by its kernel; native = the whole proof is in Lean, with long computations run as compiled code; program = an argument for people, with the finite part checked by a program; paper = an argument for people. Dates are those of the paper, post or commit.",
+ "topics": [
+  {
+   "title": "Starts that never build a highway",
+   "results": [
+    {
+     "id": "741",
+     "says": "There is a finite start from which the ant never builds a highway. So the highway conjecture is false.",
+     "by": [
+      "gundersen"
+     ],
+     "when": "2026-12-16",
+     "how": "lean",
+     "links": [
+      [
+       "Paper",
+       "https://hexagonmath.org/abs/2612.04270v1"
+      ],
+      [
+       "Lean proof",
+       "https://github.com/404RubberDuck/langton-ant"
+      ]
+     ],
+     "note": "The first one has 741 black squares."
+    },
+    {
+     "id": "12",
+     "says": "Twelve black squares are enough.",
+     "by": [
+      "cai"
+     ],
+     "when": "2026-12-24",
+     "how": "lean",
+     "links": [
+      [
+       "Paper",
+       "https://hexagonmath.org/abs/2612.06991v1"
+      ],
+      [
+       "Lean proof",
+       "https://github.com/Peiyuan-Cai/langton-ant-spiral-12"
+      ]
+     ]
+    },
+    {
+     "id": "every",
+     "says": "For every whole number n ≥ 12 there is a start with exactly n black squares whose turns never become periodic.",
+     "by": [
+      "naskrecki"
+     ],
+     "when": "2026-12-24",
+     "how": "lean",
+     "links": [
+      [
+       "Theorem",
+       "#every"
+      ],
+      [
+       "Proof",
+       "sizes/proof/"
+      ]
+     ],
+     "also": "with OpenAI’s Codex",
+     "note": "It starts from the 12 squares of Peiyuan Cai."
+    },
+    {
+     "id": "spare",
+     "says": "For every number from 12 to 741 there is such a start in which no black square can be spared. Take away any one and the highway comes back.",
+     "by": [
+      "naskrecki"
+     ],
+     "when": "2026-12-24",
+     "how": "program",
+     "links": [
+      [
+       "All 730 boards",
+       "sizes/"
+      ],
+      [
+       "Programs",
+       "https://github.com/nasqret/langton/tree/main/sizes"
+      ]
+     ],
+     "also": "with OpenAI’s Codex"
+    },
+    {
+     "id": "outlines",
+     "says": "The spiral need not be a plain square. It can look like an L, a T, a plus or a staircase.",
+     "by": [
+      "muller"
+     ],
+     "when": "2026-12-22",
+     "how": "program",
+     "links": [
+      [
+       "Paper",
+       "https://hexagonmath.org/abs/2612.05796v1"
+      ],
+      [
+       "Pictures",
+       "https://syntaxdavi.github.io/langtons-ant-spirals/"
+      ]
+     ]
+    },
+    {
+     "id": "squares",
+     "says": "There are infinitely many square spirals. Each corner of the first one can be stretched, 30 steps at a time.",
+     "by": [
+      "muller"
+     ],
+     "when": "2026-12-22",
+     "how": "program",
+     "links": [
+      [
+       "Paper",
+       "https://hexagonmath.org/abs/2612.05796v1"
+      ]
+     ]
+    },
+    {
+     "id": "rectangles",
+     "says": "There are infinitely many rectangular spirals, and no two of them end in the same turns.",
+     "by": [
+      "cai"
+     ],
+     "when": "2026-12-22",
+     "how": "lean",
+     "links": [
+      [
+       "Lean proof",
+       "https://github.com/Peiyuan-Cai/langton-ant-spiral/blob/main/lean/RectResults.lean"
+      ]
+     ]
+    },
+    {
+     "id": "flips",
+     "says": "Flip any single square in the frame of the first start. Of the 6,708 boards, 2,678 build a highway and 219 leave the spiral and find it again. On the others the ant never sees the change.",
+     "by": [
+      "caohu"
+     ],
+     "when": "2026-12-22",
+     "how": "program",
+     "links": [
+      [
+       "Paper",
+       "https://hexagonmath.org/abs/2612.05791v1"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Starts that always reach the highway",
+   "results": [
+    {
+     "id": "empty",
+     "says": "The empty grid, after 9,977 steps and not earlier.",
+     "by": [
+      "boersma"
+     ],
+     "when": "2026-12-10",
+     "how": "program",
+     "links": [
+      [
+       "Proof",
+       "https://github.com/oliverboersma/langtons-ant-4x4/blob/main/PROOF.md"
+      ]
+     ],
+     "note": "The number was known from simulations long before."
+    },
+    {
+     "id": "one",
+     "says": "One black square, anywhere.",
+     "by": [
+      "ke",
+      "aether"
+     ],
+     "when": "2026-08-23",
+     "how": "lean",
+     "links": [
+      [
+       "First proof",
+       "https://github.com/kehao95/langtons-ant-core/commit/10cbfc9b"
+      ],
+      [
+       "Paper",
+       "https://doi.org/10.5281/zenodo.23675960"
+      ],
+      [
+       "Second proof",
+       "https://github.com/Aether-254/langtonsant"
+      ]
+     ],
+     "note": "The second proof, of November 2026, needs no compiled code."
+    },
+    {
+     "id": "two",
+     "says": "Two black squares, anywhere.",
+     "by": [
+      "imfinn"
+     ],
+     "when": "2026-10-05",
+     "how": "native",
+     "links": [
+      [
+       "Guide",
+       "https://imfinn.github.io/langton-ant/two-black/"
+      ],
+      [
+       "Lean proof",
+       "https://github.com/imfinn/langton-two-black"
+      ]
+     ]
+    },
+    {
+     "id": "three",
+     "says": "Three black squares, anywhere. If none is more than R squares away along a row or a column, the highway begins after at most 730R + 631,910 steps, and that bound is reached.",
+     "by": [
+      "qunxing"
+     ],
+     "when": "2026-12-17",
+     "how": "program",
+     "links": [
+      [
+       "Summary",
+       "https://github.com/Mutsu-Saki-841/Langton-Highway/blob/main/README.en.md"
+      ],
+      [
+       "Paper",
+       "https://github.com/Mutsu-Saki-841/Langton-Highway/blob/main/volume-ii/output/pdf/three-black-cells.pdf"
+      ]
+     ],
+     "note": "Nobody outside the project has reviewed it yet."
+    },
+    {
+     "id": "six",
+     "says": "Up to six black squares in the 11 × 11 box around the ant. All 4,050,906,850 patterns were checked.",
+     "by": [
+      "tomarigi"
+     ],
+     "when": "2026-12-09",
+     "how": "program",
+     "links": [
+      [
+       "Note and programs",
+       "https://github.com/To-marigi/langtons-ant-highway"
+      ]
+     ]
+    },
+    {
+     "id": "4x4",
+     "says": "Everything that fits into a 4 × 4 square together with the ant, after at most 152,597 steps. One pattern needs that many.",
+     "by": [
+      "boersma"
+     ],
+     "when": "2026-12-10",
+     "how": "native",
+     "links": [
+      [
+       "Lean proof",
+       "https://github.com/oliverboersma/langtons-ant-4x4/tree/main/lean"
+      ]
+     ]
+    },
+    {
+     "id": "random",
+     "says": "Most sparse random starts. Put R black squares at random into the square of radius R around the ant. As R grows, the chance of the highway stays above 93 percent.",
+     "by": [
+      "qunxing"
+     ],
+     "when": "2026-12-17",
+     "how": "program",
+     "links": [
+      [
+       "Summary",
+       "https://github.com/Mutsu-Saki-841/Langton-Highway/blob/main/README.en.md"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Highways",
+   "results": [
+    {
+     "id": "shortest",
+     "says": "No highway repeats in fewer than 104 steps, and one that repeats in exactly 104 is the known one.",
+     "by": [
+      "imfinn"
+     ],
+     "when": "2026-11-29",
+     "how": "lean",
+     "links": [
+      [
+       "Guide and Lean proof",
+       "https://imfinn.github.io/langton-ant/shortest-highway/"
+      ]
+     ]
+    },
+    {
+     "id": "138",
+     "says": "A finite start cannot end on any other highway that repeats in fewer than 138 steps.",
+     "by": [
+      "aether"
+     ],
+     "when": "2026-12-16",
+     "how": "lean",
+     "links": [
+      [
+       "Lean proof",
+       "https://github.com/Aether-254/langtonsant/tree/main/artifact/dot-2026-12-12-period-137"
+      ]
+     ]
+    },
+    {
+     "id": "even",
+     "says": "Every highway repeats after an even number of steps.",
+     "by": [
+      "unabel"
+     ],
+     "when": "2026-12",
+     "how": "lean",
+     "links": [
+      [
+       "Lean proof",
+       "https://github.com/Un-Abel-Ian-One/langtons-ant-lean/blob/main/Lpl/HighwayCycle.lean"
+      ]
+     ]
+    },
+    {
+     "id": "four",
+     "says": "Every highway gains black squares, and the gain in one period is divisible by four.",
+     "by": [
+      "jillhewar"
+     ],
+     "when": "2026-08-17",
+     "how": "paper",
+     "links": [
+      [
+       "Paper",
+       "https://atharva12456.github.io/langtons-ant-highway/paper.pdf"
+      ]
+     ]
+    },
+    {
+     "id": "speed",
+     "says": "From every finite start the average velocity of the ant tends to a limit with rational coordinates. The limit is not zero exactly when the ant ends on a highway.",
+     "by": [
+      "imfinn"
+     ],
+     "when": "2026-12-11",
+     "how": "lean",
+     "links": [
+      [
+       "Velocity",
+       "https://imfinn.github.io/langton-ant/velocity/"
+      ],
+      [
+       "Speed and highways",
+       "https://imfinn.github.io/langton-ant/positive-speed/"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The ant from any start",
+   "results": [
+    {
+     "id": "unbounded",
+     "says": "The ant never stays in a bounded area.",
+     "by": [
+      "bt"
+     ],
+     "when": "1992",
+     "how": "lean",
+     "links": [
+      [
+       "Paper",
+       "https://doi.org/10.1007/BF01049035"
+      ],
+      [
+       "Lean, Un-Abel-Ian-One",
+       "https://github.com/Un-Abel-Ian-One/langtons-ant-lean/blob/main/Lpl/Unbounded.lean"
+      ],
+      [
+       "Lean, barislabs",
+       "https://github.com/barislabs/langtons-ant-unbounded"
+      ]
+     ],
+     "note": "In Lean since December 2026."
+    },
+    {
+     "id": "stay",
+     "says": "For every N ≥ 26 some start keeps the ant inside an N × N square for at least 5(N − 8)³/16 steps. No start keeps it there for more than exponentially many.",
+     "by": [
+      "imfinn"
+     ],
+     "when": "2026-12-12",
+     "how": "lean",
+     "links": [
+      [
+       "Lower bound",
+       "https://imfinn.github.io/langton-ant/square-stacks/"
+      ],
+      [
+       "Upper bound",
+       "https://imfinn.github.io/langton-ant/square-cubic/"
+      ],
+      [
+       "Earlier upper bound by Hao Ke",
+       "https://doi.org/10.5281/zenodo.23844652"
+      ]
+     ]
+    },
+    {
+     "id": "growth",
+     "says": "From any finite start, the number of black squares grows in the long run by at most 5 in every 11 steps.",
+     "by": [
+      "cai"
+     ],
+     "when": "2026-12-22",
+     "how": "lean",
+     "links": [
+      [
+       "Proof",
+       "https://github.com/Peiyuan-Cai/langton-ant-spiral/blob/main/bounds/isolation/README.md"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

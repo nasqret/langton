@@ -176,7 +176,7 @@
    "short": "Naskręcki",
    "about": "Adam Mickiewicz University, Poznań",
    "role": "race",
-   "did": "Went from 97 to 18 by building a new, more slowly growing spiral. Keeps this page.",
+   "did": "Went from 97 to 18 by building a new, more slowly growing spiral. With OpenAI’s Codex, proved that every number from 12 up works. Keeps this page.",
    "links": [
     [
      "Paper",
@@ -240,7 +240,7 @@
    "short": "imfinn",
    "about": "Pseudonym",
    "role": "lower",
-   "did": "Two black squares, anywhere, always lead to the highway. Checked in Lean.",
+   "did": "Two black squares, anywhere, always lead to the highway. No highway is shorter than 104 steps. Many more results on how fast and how long the ant travels, all in Lean.",
    "links": [
     [
      "Lean project",
@@ -291,6 +291,76 @@
     [
      "Lean project",
      "https://github.com/oliverboersma/langtons-ant-4x4"
+    ]
+   ]
+  },
+  {
+   "id": "unabel",
+   "name": "Un-Abel-Ian-One",
+   "short": "Un-Abel-Ian-One",
+   "role": "lower",
+   "about": "GitHub name",
+   "did": "Showed that every highway repeats after an even number of steps. Also proved again that the ant never stays in a bounded area. Checked in Lean.",
+   "links": [
+    [
+     "Lean project",
+     "https://github.com/Un-Abel-Ian-One/langtons-ant-lean"
+    ]
+   ]
+  },
+  {
+   "id": "jillhewar",
+   "name": "Atharva Jillhewar",
+   "short": "Jillhewar",
+   "role": "lower",
+   "about": "",
+   "did": "Found conditions that every highway must meet and excluded all periods up to 48.",
+   "links": [
+    [
+     "Paper",
+     "https://atharva12456.github.io/langtons-ant-highway/paper.pdf"
+    ]
+   ]
+  },
+  {
+   "id": "bt",
+   "name": "Leonid Bunimovich and Serge Troubetzkoy",
+   "short": "Bunimovich and Troubetzkoy",
+   "role": "lower",
+   "about": "",
+   "did": "Proved in 1992 that the ant never stays in a bounded area, whatever the start.",
+   "links": [
+    [
+     "Paper",
+     "https://doi.org/10.1007/BF01049035"
+    ]
+   ]
+  },
+  {
+   "id": "barislabs",
+   "name": "barislabs",
+   "short": "barislabs",
+   "role": "lower",
+   "about": "GitHub name",
+   "did": "Wrote a short Lean proof that the ant never stays in a bounded area.",
+   "links": [
+    [
+     "Lean project",
+     "https://github.com/barislabs/langtons-ant-unbounded"
+    ]
+   ]
+  },
+  {
+   "id": "nova",
+   "name": "NovaNine",
+   "short": "NovaNine",
+   "role": "lower",
+   "about": "GitHub name",
+   "did": "Looks for patterns that hold off the highway as long as possible. The best so far needs 4,500,813 steps.",
+   "links": [
+    [
+     "Project",
+     "https://github.com/NovaNine/claude-langtons-ant"
     ]
    ]
   }

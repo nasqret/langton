@@ -1,0 +1,172 @@
+{
+ "about": "Open questions about Langton's ant from finite starts, and what is known about each. Tell us about more: https://github.com/nasqret/langton/issues/1",
+ "open": [
+  {
+   "id": "smallest",
+   "question": "How few black squares can avoid the highway?",
+   "known": "The smallest known start has {best}. Every number from 12 up works. With up to three black squares the ant always reaches the highway. So the answer is between 4 and {best}.",
+   "settle": "A start with {below} or fewer, or a proof that there is none.",
+   "links": [
+    [
+     "The free places",
+     "#first"
+    ],
+    [
+     "The smallest starts",
+     "#compare"
+    ]
+   ]
+  },
+  {
+   "id": "four",
+   "question": "Do four black squares always lead to the highway?",
+   "known": "Three do. If the ant never reads one of the four, that square can be dropped, so only starts that use all four are left.",
+   "settle": "A proof for every position, or one start with four squares that avoids the highway.",
+   "links": [
+    [
+     "What remains, in Chinese",
+     "https://github.com/Mutsu-Saki-841/Langton-Highway/blob/main/guide/open-problems.md"
+    ]
+   ],
+   "asked": "qunxing"
+  },
+  {
+   "id": "second",
+   "question": "Is there a second highway?",
+   "known": "It would repeat after an even number of steps, at least 138, and gain a multiple of four black squares each time.",
+   "settle": "A finite start that ends in another repeating pattern, or a proof that the known highway is the only one.",
+   "links": [
+    [
+     "Periods below 138",
+     "https://github.com/Aether-254/langtonsant"
+    ],
+    [
+     "The shortest highway",
+     "https://imfinn.github.io/langton-ant/shortest-highway/"
+    ]
+   ],
+   "asked": "aether"
+  },
+  {
+   "id": "third",
+   "question": "Highway, growing spiral, or something else?",
+   "known": "Every finite start whose fate is known ends in one of these two ways.",
+   "settle": "A finite start that provably ends in neither, or a proof that there is none.",
+   "links": [
+    [
+     "The open thread",
+     "https://github.com/nasqret/langton/issues/1"
+    ]
+   ],
+   "asked": "aether"
+  },
+  {
+   "id": "rare",
+   "question": "How rare are starts that avoid the highway?",
+   "known": "At least 100 million random 11 × 11 patterns were run, and all of them built the highway. After flipping three or more random squares near the first spiral, it came back in all 1,200 trials.",
+   "settle": "Paint every square of a large box black or white at random. Does the chance of avoiding the highway go to zero as the box grows?",
+   "links": [
+    [
+     "The trials, section 8.3",
+     "https://hexagonmath.org/abs/2612.05791v1"
+    ],
+    [
+     "The random patterns",
+     "https://arxiv.org/abs/2409.10124"
+    ],
+    [
+     "Sparse random starts",
+     "https://github.com/Mutsu-Saki-841/Langton-Highway/blob/main/README.en.md"
+    ]
+   ]
+  },
+  {
+   "id": "delay",
+   "question": "How long can the highway be held off?",
+   "known": "In a 4 × 4 square exactly 152,597 steps. For every N ≥ 26 some start in an N × N square needs at least (N − 25)³/10. A search in a 200 × 200 square found one that needs 4,500,813.",
+   "settle": "An upper bound for the starts in an N × N square that do reach the highway. We know of none.",
+   "links": [
+    [
+     "4 × 4",
+     "https://github.com/oliverboersma/langtons-ant-4x4"
+    ],
+    [
+     "Cubic delays",
+     "https://imfinn.github.io/langton-ant/square-cubic/"
+    ],
+    [
+     "The search",
+     "https://github.com/NovaNine/claude-langtons-ant"
+    ]
+   ]
+  },
+  {
+   "id": "stay",
+   "question": "How long can the ant stay inside an N × N square?",
+   "known": "Some starts hold it for at least 5(N − 8)³/16 steps. The best upper bound grows like 1.781 to the power N.",
+   "settle": "An upper bound that grows like N³, or starts that hold the ant longer.",
+   "links": [
+    [
+     "Both bounds",
+     "https://imfinn.github.io/langton-ant/square-cubic/"
+    ]
+   ],
+   "asked": "imfinn"
+  },
+  {
+   "id": "shapes",
+   "question": "Which shapes can a spiral take?",
+   "known": "Squares, rectangles, an L, a T, a plus, a staircase. As they grow, all of these look more and more like a square. In 2022 T. Kato and Y. Horihata saw a slanted spiral for an ant with an extra rule, and wanted to know if the ordinary ant can do it too.",
+   "settle": "A spiral that keeps another shape, or a proof that every one tends to a square.",
+   "links": [
+    [
+     "Outlines by Muller",
+     "https://syntaxdavi.github.io/langtons-ant-spirals/"
+    ],
+    [
+     "Rectangles by Cai",
+     "https://github.com/Peiyuan-Cai/langton-ant-spiral/blob/main/rectangles/README.md"
+    ],
+    [
+     "Kato and Horihata, in Japanese",
+     "https://kosen-sympo.org/entry/files/upload/2022/221309.pdf"
+    ]
+   ]
+  },
+  {
+   "id": "lean3",
+   "question": "Can the theorem on three squares be checked in Lean?",
+   "known": "One and two squares are done. The proof for three combines a written argument with large computations.",
+   "settle": "A complete proof in Lean, or an independent program that confirms the computations.",
+   "links": [
+    [
+     "The proof",
+     "https://github.com/Mutsu-Saki-841/Langton-Highway/blob/main/README.en.md"
+    ]
+   ],
+   "asked": "qunxing"
+  }
+ ],
+ "settled": [
+  {
+   "question": "Does the ant reach the highway from every finite start?",
+   "answer": "No.",
+   "text": "This was the highway conjecture. Benjamin Gundersen found the first start that avoids the highway.",
+   "when": "2026-12-16",
+   "link": [
+    "Paper",
+    "https://hexagonmath.org/abs/2612.04270v1"
+   ]
+  },
+  {
+   "question": "Is there a start without a highway for every number of black squares above the smallest known?",
+   "answer": "Yes.",
+   "text": "Every number from 12 up works.",
+   "when": "2026-12-24",
+   "link": [
+    "Proof",
+    "sizes/proof/"
+   ]
+  }
+ ]
+}

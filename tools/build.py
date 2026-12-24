@@ -18,6 +18,8 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
+from ant import STEP, walk
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA, SITE = ROOT / "data", ROOT / "site"
 REPO = "https://github.com/nasqret/langton"
@@ -89,6 +91,45 @@ def seed_svg(b, attrs='aria-hidden="true"', fill="currentColor"):
            f'transform="translate({ax:g} {ay:g}) rotate({90 * b["heading"]})"/>') if side < 30 else ""
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {side:g} {side:g}" {attrs}>'
             f'<path fill="{fill}" d="{path}"/>{ant}</svg>')
+
+
+# --- a start for every number -----------------------------------------------------
+
+BASE = "12"                                 # the start whose walk backwards passes through every number
+BACK, HIGHEST = 1500, 210                   # what the picture shows: steps back, black squares
+PLOT = (46, 14, 578, 372)                   # left, top, width, height
+
+
+def backwards(board, steps):
+    """The number of black squares 0, 1, 2, ... steps before a start.
+
+    An ant that starts one square behind and faces the other way undoes the walk step by step,
+    so its boards are the earlier boards.
+    """
+    (x, y), h = board["ant"], board["heading"]
+    turns = walk(board["black"], (x - STEP[h][0], y - STEP[h][1]), (h + 2) % 4, steps)[0]
+    counts = [len(board["black"])]
+    for left in turns:
+        counts.append(counts[-1] + (-1 if left else 1))
+    return counts
+
+
+def climb(boards):
+    """The number of black squares on the way back, as a line. A script adds the slider and the board."""
+    counts = backwards(next(b for b in boards if b["id"] == BASE), BACK)
+    left, top, wide, high = PLOT
+
+    def spot(t, n):
+        return f"{left + wide * t / BACK:.1f} {top + high * (1 - n / HIGHEST):.1f}"
+
+    lines = "".join(f'<path class="grid" d="M{spot(0, n)}L{spot(BACK, n)}"/><text x="{left - 8}" y="{spot(0, n).split()[1]}" dy="5" text-anchor="end">{n}</text>'
+                    for n in (0, 50, 100, 150, 200))
+    ticks = "".join(f'<text x="{spot(t, 0).split()[0]}" y="{top + high + 24}" text-anchor="{"end" if t == BACK else "middle"}"{' class="mid"' if t == 1000 else ""}>{num(t)}{" steps back" if t == BACK else ""}</text>' for t in (0, 500, 1000, 1500))
+    x, y = spot(1425, 77).split()
+    return (f'<svg id="climb" viewBox="0 0 640 432" role="img" data-plot="{left} {top} {wide} {high} {BACK} {HIGHEST}" '
+            f'aria-label="The number of black squares starts at {counts[0]}, changes by one in every step and climbs without end. After {num(BACK)} steps back it is {counts[-1]}.">'
+            f'{lines}{ticks}<path class="line" d="M{"L".join(spot(t, n) for t, n in enumerate(counts))}"/>'
+            f'<text class="said" x="{x}" y="{y}" text-anchor="end">12 more every 104 steps</text><g id="climbed" hidden><path d="M0 0V999"/><circle r="6"/></g></svg>')
 
 
 # --- pieces of the page ----------------------------------------------------------
@@ -313,12 +354,24 @@ def groups(rows, people):
     return "\n  ".join(out)
 
 
+def sizes_folder():
+    return next((d for d in (ROOT / "sizes", ROOT / "public/sizes") if d.exists()), None)
+
+
+def theorem_link():
+    """The page with the proof, as soon as it is there."""
+    sizes = sizes_folder()
+    there = sizes and (sizes / "proof/index.html").exists()
+    return ('<a class="go" href="sizes/proof/">Read the proof</a>' if there else "") + '<a class="go" href="sizes/">See the boards from 12 to 741</a>'
+
+
 def firsts_text(rows):
     ours = sum(r["kind"] == "ours" for r in rows)
     low, high = rows[0]["count"], rows[-1]["count"]
     return (f"Each place belongs to the first start published with exactly that many black squares. From {low} to {high} every place is taken: "
             f"{len(rows) - ours} by published starts, and {ours} by starts we built for this page because we found none. "
-            f"Click a number to watch it and to see its squares, its source and its proof.")
+            f"Click a number to watch it and to see its squares, its source and its proof. "
+            f"Past {high} the theorem above gives a start for every number.")
 
 
 def compare(boards):
@@ -376,12 +429,85 @@ def race(people):
 def people_list(people):
     def entry(p):
         about = f"<small>{e(p['about'])}</small>" if p["about"] else ""
-        return (f"<div{' class=first' if p['role'] == 'first' else ''}><h4>{e(p['name'])}{about}</h4><p>{e(p['did'])}</p>"
+        return (f"<div id=who-{p['id']}{' class=first' if p['role'] == 'first' else ''}><h4>{e(p['name'])}{about}</h4><p>{e(p['did'])}</p>"
                 f'<p class="refs">{"".join(link(u, t) for t, u in p["links"])}</p></div>')
     main = "".join(entry(p) for p in people.values() if p["role"] != "lower")
     low = "".join(entry(p) for p in people.values() if p["role"] == "lower")
-    return (f'<div class="roll">{main}</div><h3>Proofs that small starts always reach the highway</h3>'
+    return (f'<div class="roll">{main}</div><h3>Proofs about small starts, highways and the ant itself</h3>'
             f'<div class="roll">{low}</div>')
+
+
+CHECKED = {"lean": "Lean", "native": "Lean", "program": "Program", "paper": "On paper"}
+
+
+def since(text):
+    """1992, 2026-12 or 2026-12-16 as people write it."""
+    parts = text.split("-")
+    if len(parts) == 1:
+        return text
+    d = datetime(int(parts[0]), int(parts[1]), int(parts[2]) if len(parts) == 3 else 1)
+    return (f"{d.day} " if len(parts) == 3 else "") + f"{d:%b} {d:%Y}"
+
+
+def also(items):
+    return " and ".join(items)
+
+
+def proved(boards):
+    """The list of results. A new record joins it by itself."""
+    data = json.loads((DATA / "results.json").read_text())
+    best = min((b for b in boards if b["published"]), key=lambda b: (b["count"], b["published"]))
+    rows = data["topics"][0]["results"]
+    if best["count"] < 12:
+        kinds = {p["kind"] for p in best["proofs"]}
+        rows.insert(1, {"id": str(best["count"]), "says": f"{words(best['count'])} black squares are enough.", "by": [], "also": best["credit"],
+                        "when": best["published"][:10], "how": "lean" if "lean" in kinds else "program", "links": [["Source", best["source"]]]})
+    return data
+
+
+def asked(boards):
+    """The list of open questions, with the number of squares of the record filled in."""
+    best = min(b["count"] for b in boards if b["published"])
+    text = (DATA / "open.json").read_text()
+    return json.loads(text.replace("{best}", str(best)).replace("{below}", str(best - 1)))
+
+
+def results(boards, people):
+    """What is proved: a table with a mark for how each proof was checked, and buttons to choose by it."""
+    topics = proved(boards)["topics"]
+    rows = [r for t in topics for r in t["results"]]
+    total = {k: sum(CHECKED[r["how"]] == k for r in rows) for k in ("Lean", "Program", "On paper")}
+    said = {"Lean": "Checked in Lean", "Program": "Checked by a program", "On paper": "On paper"}
+    buttons = f'<button type="button" data-how="" aria-pressed="true">All {len(rows)}</button>' + "".join(
+        f'<button type="button" data-how="{k}" aria-pressed="false">{said[k]} {n}</button>' for k, n in total.items())
+    body = []
+    for t in topics:
+        body.append(f'<tbody><tr><th colspan="4" scope="rowgroup">{e(t["title"])}</th></tr>')
+        for r in t["results"]:
+            how = CHECKED[r["how"]]
+            by = " ".join([also([f'<a href="#who-{w}">{e(people[w]["short"])}</a>' for w in r["by"]]), e(r.get("also", ""))]).strip()
+            note = f'<small>{e(r["note"])}</small>' if "note" in r else ""
+            extra = "<small>with compiled code</small>" if r["how"] == "native" else ""
+            body.append(f'<tr id="proved-{e(r["id"])}" data-how="{how}"><td>{e(r["says"])}{note}</td><td>{by}<small>{since(r["when"])}</small></td>'
+                        f'<td class="how {r["how"]}"><b>{how}</b>{extra}</td><td class="refs">{"".join(link(u, x) for x, u in r["links"])}</td></tr>')
+        body.append("</tbody>")
+    return (f'<div class="choose" role="group" aria-label="How the proof was checked">{buttons}</div>\n'
+            f'  <table class="results"><thead><tr><th scope="col">Result</th><th scope="col">Proved by</th><th scope="col">Check</th><th scope="col">Source</th></tr></thead>'
+            f'{"".join(body)}</table>')
+
+
+def questions(boards, people):
+    """What is open, and what has been settled."""
+    data = asked(boards)
+    asks = "".join(
+        f'<article id="open-{e(q["id"])}"><h3>{e(q["question"])}</h3><dl><dt>Known</dt><dd>{e(q["known"])}</dd><dt>Would settle it</dt><dd>{e(q["settle"])}</dd></dl>'
+        f'<p class="refs">{"".join(link(u, t) for t, u in q["links"])}'
+        + (f'<span>Asked by <a href="#who-{q["asked"]}">{e(people[q["asked"]]["short"])}</a></span>' if "asked" in q else "") + "</p></article>"
+        for q in data["open"])
+    done = "".join(f'<li><b>{e(q["question"])}</b> {e(q["answer"])} {e(q["text"])} {since(q["when"])}. {link(q["link"][1], q["link"][0])}</li>' for q in data["settled"])
+    asks += (f'<article class="invite"><h3>Your question</h3><p>What puzzles you about the ant? Do you know the answer to one of these questions, '
+             f'or are you working on one? Tell the others.</p><p class="row"><a class="go" href="{THREAD}">Open thread on GitHub</a></p></article>')
+    return f'<div class="asks">{asks}</div>\n  <h3>Settled</h3><ul class="plain settled">{done}</ul>'
 
 
 def links():
@@ -418,12 +544,14 @@ def page(boards, people, private):
         "firsts_text": firsts_text(rows_n), "road": road(rows_n, boards, people), "groups": groups(rows_n, people),
         "low": rows_n[0]["count"], "high": rows_n[-1]["count"],
         "compare": compare(boards), "twelve_title": twelve_title, "twelve": thumbs, "race_title": title, "race": rows,
-        "people": people_list(people), "links": links(), "repo": REPO, "thread": THREAD,
+        "people": people_list(people), "links": links(), "climb": climb(boards), "results": results(boards, people), "open": questions(boards, people),
+        "theorem_link": theorem_link(), "repo": REPO, "thread": THREAD,
         "fold_board": small["id"], "fold_count": small["count"],
         "footer_links": " ".join([link(REPO, "Source and data"), link("data/boards.json", "All starts as JSON"),
                                   link(f"{REPO}/blob/main/tools/fold.py", "The checking program")]),
     }
-    raw = {"sign", "details", "road", "groups", "compare", "twelve", "race", "people", "links", "private_notice", "footer_links"}
+    raw = {"sign", "details", "road", "groups", "compare", "twelve", "race", "people", "links", "private_notice", "footer_links",
+           "climb", "results", "open", "theorem_link"}
     text = (SITE / "page.html").read_text()
     for key, value in fields.items():
         text = text.replace("{{" + key + "}}", str(value) if key in raw else e(value))
@@ -442,10 +570,12 @@ def write(out, private):
     out.mkdir(parents=True, exist_ok=True)
     (out / "index.html").write_text(page(boards, people, private))
     (out / ".nojekyll").write_text("")
-    sizes = next((d for d in (ROOT / "sizes", ROOT / "public/sizes") if d.exists()), None)
+    sizes = sizes_folder()
     if sizes:
         (out / "sizes").mkdir(exist_ok=True)
         shutil.copy(sizes / "index.html", out / "sizes/index.html")
+        if (sizes / "proof").exists():
+            shutil.copytree(sizes / "proof", out / "sizes/proof", dirs_exist_ok=True)
     for name in ("site.css", "mark.svg"):
         shutil.copy(SITE / name, out / name)
     (out / "js").mkdir(exist_ok=True)
@@ -472,6 +602,8 @@ def write(out, private):
          "boards": listing}, ensure_ascii=False, indent=1) + "\n")
     for name in ("race.json", "people.json", "links.json", "twelve.json", "firsts.json"):
         shutil.copy(DATA / name, out / "data" / name)
+    for name, data in (("results.json", proved(boards)), ("open.json", asked(boards))):
+        (out / "data" / name).write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
     (out / "data/firsts").mkdir(exist_ok=True)
     for r in firsts(boards):
         if "board" not in r:
