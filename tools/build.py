@@ -265,6 +265,7 @@ def page(boards, people, private):
         "description": (f"The smallest known start from which Langton's ant never builds a highway has {best['count']} black squares. "
                         "Watch every published start under 100, see who found it and check the proof in your browser."),
         "private_notice": '<p class="private">Private build. It contains unpublished starts.</p>' if private else "",
+        "best": best["id"],
         "sign": sign(boards).replace("\n    ", "\n    "),
         "details": "\n".join(detail(b, i == 0) for i, b in enumerate(boards)),
         "lane": lane(boards), "lane_text": lane_text(boards, people),

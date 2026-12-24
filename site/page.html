@@ -53,6 +53,7 @@
   <div class="viewer" id="viewer" tabindex="-1">
     <div class="stage">
       <canvas id="board" role="img" aria-label="The ant running from the chosen start. Its position and the number of black squares are given below."></canvas>
+      <noscript><img class="still" src="img/{{best}}-3.png" alt="The board of the smallest start after the pattern has set in"><p>The ant runs only with JavaScript switched on. Every start below links to a film.</p></noscript>
       <div class="lens" role="group" aria-label="Board">
         <button type="button" id="edit" aria-pressed="false">Edit squares</button>
         <button type="button" id="in" aria-label="Zoom in">+</button>
@@ -176,7 +177,7 @@
 
 <section id="updates">
   <h2>Updates</h2>
-  <p>A program looks for new starts every two hours. Last sweep: <b class="swept" >loading</b>. Anything new shows up here first and joins the list above after someone has read the source and the start has passed our check.</p>
+  <p>A program looks for new starts every two hours. <span class="live">Last sweep: <b class="swept">loading</b>.</span> Anything new shows up here first and joins the list above after someone has read the source and the start has passed our check.</p>
   <div class="updates">
     <div>
       <h3>New leads</h3>

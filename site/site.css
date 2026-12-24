@@ -315,6 +315,10 @@ footer p + p { margin-top: 8px; }
   .sign .num { font-size: 2.125rem; }
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+/* Without scripts the text and pictures stay, and what cannot work goes. */
+html:not(.js) :is(.stage canvas, .lens, .deck, .gauges, #chapters, .legend, .live, button, #check, #folding, #proof input, #proof label) { display: none; }
+html:not(.js) .board + .board { margin-top: 56px; }
+.still { display: block; width: 100%; height: auto; image-rendering: pixelated; }
 @media print { .top, .viewer, #check, #updates { display: none; } .board[hidden] { display: block !important; } }
 .stack { display: flex; flex: none; --u: 4px; }
 .dots { display: block; width: calc(var(--c) * var(--u)); height: calc(var(--r, 5) * var(--u));
