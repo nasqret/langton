@@ -308,6 +308,10 @@ def write(out, private):
     out.mkdir(parents=True, exist_ok=True)
     (out / "index.html").write_text(page(boards, people, private))
     (out / ".nojekyll").write_text("")
+    sizes = ROOT / "sizes" / "index.html"
+    if sizes.is_file():
+        (out / "sizes").mkdir(exist_ok=True)
+        shutil.copy(sizes, out / "sizes" / "index.html")
     for name in ("site.css", "mark.svg"):
         shutil.copy(SITE / name, out / name)
     (out / "js").mkdir(exist_ok=True)

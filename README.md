@@ -2,6 +2,10 @@
 
 **Dashboard: https://nasqret.github.io/langton/**
 
+[Explore every size from 12 to 741](https://nasqret.github.io/langton/sizes/) · [Construction and independent checks](sizes/README.md)
+
+For each of these 730 sizes a start derived from Cai’s 12-square board spirals forever. Erasing any one of its black squares produces a highway. The historical examples below keep their original credits.
+
 Langton's ant turns right on a white square and left on a black one, flips the
 square and steps forward. From almost every start people have tried it ends up
 building a "highway", a pattern that repeats every 104 steps. On 16 December 2026
