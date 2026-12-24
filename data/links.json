@@ -139,6 +139,11 @@
      "How ants with other rules grow"
     ],
     [
+     "lcww1/turmite-lean",
+     "https://github.com/lcww1/turmite-lean",
+     "Ants with other rules that always come back, or build highways, in Lean"
+    ],
+    [
      "lcww1/turmite-highway-atlas",
      "https://github.com/lcww1/turmite-highway-atlas",
      "Highways of ants with other rules"

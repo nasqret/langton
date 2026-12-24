@@ -437,7 +437,7 @@
    "results": [
     {
      "id": "pairs",
-     "says": "If the rule is made of equal pairs, such as LLRR, the ant on the empty grid comes back to its first square and direction infinitely often.",
+     "says": "If the rule is made of equal pairs, such as LLRR, the ant on the empty grid comes back to its first square and direction infinitely often. Each time the pattern is mirror symmetric.",
      "by": [],
      "also": "Gale, Propp, Sutherland and Troubetzkoy",
      "when": "1995",
@@ -448,11 +448,15 @@
        "https://arxiv.org/abs/math/9501233"
       ],
       [
+       "Lean, Liam Welsh",
+       "https://github.com/lcww1/turmite-lean/blob/748bb014b8eb3cdbd3dcae10b881fa91584897d8/TurmiteLean/Highways/PairedReturns.lean"
+      ],
+      [
        "Lean, Josh Miller",
        "https://github.com/josh150/matched-ants"
       ]
      ],
-     "note": "In Lean since December 2026."
+     "note": "First in Lean by Liam Welsh, 20 November 2026. For LLRR alone on 21 October."
     },
     {
      "id": "rrrll",

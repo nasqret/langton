@@ -351,6 +351,24 @@
    ]
   },
   {
+   "id": "welsh",
+   "name": "Liam Welsh",
+   "short": "Liam Welsh",
+   "about": "lcww1 on GitHub",
+   "role": "lower",
+   "did": "Wrote a Lean library about ants with other rules and an atlas of their highways. First to prove in Lean that an ant whose rule is made of equal pairs always comes back.",
+   "links": [
+    [
+     "Lean library",
+     "https://github.com/lcww1/turmite-lean"
+    ],
+    [
+     "Atlas of highways",
+     "https://lcww1.github.io/turmite-highway-atlas/"
+    ]
+   ]
+  },
+  {
    "id": "josh",
    "name": "Josh Miller",
    "short": "Josh Miller",
