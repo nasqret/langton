@@ -24,7 +24,8 @@
   {"title": "Discussion", "links": [
    ["Wolfram Community thread", "https://community.wolfram.com/t/langtons-ant-the-expanding-spiral-seed-is-down-to-236-black-squares/28919", "Running updates by Kawaguchi and Cai"],
    ["The 18-square announcement on X", "https://x.com/nasqret/status/2135825011575304242", "With the reply that gave 15"],
-   ["aiXiv problem page", "https://aixiv.online/problems/langtons-ant-highway-conjecture", "Statement and submitted solutions"]
+   ["aiXiv problem page", "https://aixiv.online/problems/langtons-ant-highway-conjecture", "Statement and submitted solutions"],
+   ["The highway conjecture on VibeMathed", "https://vibemathed.com/problem/langton-s-ant-highway-conjecture", "An independent look at the first counterexample, 20 December"]
   ]},
   {"title": "Background", "links": [
    ["Langton, Studying artificial life with cellular automata", "https://doi.org/10.1016/0167-2789(86)90237-X", "1986, where the ant comes from"],

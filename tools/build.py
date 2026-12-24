@@ -93,14 +93,17 @@ def seed_svg(b, attrs='aria-hidden="true"', fill="currentColor"):
 # --- pieces of the page ----------------------------------------------------------
 
 def sign(boards):
-    rows = []
-    for i, b in enumerate(boards):
+    """The start that settled the question, then the smallest starts."""
+    def row(b, plate, chosen):
         date = day(b["published"], year=False) if b["published"] else "Not published"
-        plate = '<span class="plate">Record</span>' if b["count"] == boards[0]["count"] and b["published"] else ""
-        rows.append(f'<a href="#{e(b["id"])}" data-board="{e(b["id"])}"{' aria-current="true"' if i == 0 else ""}>'
-                    f'{seed_svg(b)}<span class="who">{e(b["credit"])}{plate}<small>{date}</small></span>'
-                    f'<span class="num">{b["count"]}</span></a>')
-    return "\n    ".join(rows)
+        plate = f'<span class="plate">{plate}</span>' if plate else ""
+        return (f'<a href="#{e(b["id"])}" data-board="{e(b["id"])}"{' aria-current="true"' if chosen else ""}>'
+                f'{seed_svg(b)}<span class="who">{e(b["credit"])}{plate}<small>{date}</small></span>'
+                f'<span class="num">{b["count"]}</span></a>')
+    first = [row(b, "The first", False) for b in boards if b.get("first")]
+    rest = [row(b, "Record" if b["count"] == boards[0]["count"] and b["published"] else "", i == 0)
+            for i, b in enumerate(boards) if not b.get("first")]
+    return "\n    ".join(["<h2>First start without a highway</h2>"] + first + ["<h2>Smallest starts since</h2>"] + rest)
 
 
 def coordinates(b):
@@ -229,7 +232,7 @@ def race(people):
 def people_list(people):
     def entry(p):
         about = f"<small>{e(p['about'])}</small>" if p["about"] else ""
-        return (f"<div><h4>{e(p['name'])}{about}</h4><p>{e(p['did'])}</p>"
+        return (f"<div{' class=first' if p['role'] == 'first' else ''}><h4>{e(p['name'])}{about}</h4><p>{e(p['did'])}</p>"
                 f'<p class="refs">{"".join(link(u, t) for t, u in p["links"])}</p></div>')
     main = "".join(entry(p) for p in people.values() if p["role"] != "lower")
     low = "".join(entry(p) for p in people.values() if p["role"] == "lower")
@@ -256,14 +259,12 @@ def version():
 def page(boards, people, private):
     best = boards[0]
     title, rows = race(people)
-    word = words(best["count"])
     small = min((b for b in boards if b["published"]), key=lambda b: b["facts"]["read"])
     data = [{"id": b["id"], "credit": b["credit"], "ant": b["ant"], "heading": b["heading"], "black": b["black"],
              "end": b["end"], "chapters": b["chapters"]} for b in boards]
     fields = {
-        "headline": f"{word} black squares keep Langton's ant off the highway",
-        "description": (f"The smallest known start from which Langton's ant never builds a highway has {best['count']} black squares. "
-                        "Watch every published start under 100, see who found it and check the proof in your browser."),
+        "description": ("In December 2026 Benjamin Gundersen found the first start from which Langton's ant never builds a highway. "
+                        "Watch it and the smallest starts found since, see who found them and check every proof in your browser."),
         "private_notice": '<p class="private">Private build. It contains unpublished starts.</p>' if private else "",
         "best": best["id"],
         "sign": sign(boards).replace("\n    ", "\n    "),

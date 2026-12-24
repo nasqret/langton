@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>No highway: the smallest starts for Langton's ant</title>
+<title>Langton's ant without a highway</title>
 <meta name="description" content="{{description}}">
 <meta name="theme-color" content="#005b8c">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="canonical" href="https://nasqret.github.io/langton/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nasqret.github.io/langton/">
-<meta property="og:title" content="{{headline}}">
+<meta property="og:title" content="Langton's ant without a highway">
 <meta property="og:description" content="{{description}}">
 <meta property="og:image" content="https://nasqret.github.io/langton/img/card.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -41,12 +41,12 @@
 
 <section class="cockpit" aria-label="Boards">
   <div class="intro">
-    <h1>{{headline}}</h1>
-    <p>The ant turns right on a white square and left on a black one, flips the square and steps forward. From an empty grid it ends up on the highway, the same 104 turns repeated forever. Since 16 December 2026 we know starts that never get there. This page follows the race for the smallest.</p>
+    <h1>Langton's ant without a highway</h1>
+    <p>The ant turns right on a white square and left on a black one, flips the square and steps forward. From an empty grid it ends up on the highway, the same 104 turns repeated forever. For over thirty years nobody knew a finite start that avoids it.</p>
+    <p class="founder">On 16 December 2026 <b>Benjamin Gundersen</b> found the first one, with 741 black squares, and proved that it never builds a highway. <a href="https://hexagonmath.org/abs/2612.04270v1">Read the paper</a></p>
   </div>
 
-  <nav class="sign" aria-labelledby="signhead">
-    <h2 id="signhead">Black squares at the start</h2>
+  <nav class="sign" aria-label="Starts, by number of black squares">
     {{sign}}
   </nav>
 
@@ -118,7 +118,7 @@
   <h2>{{race_title}}</h2>
   <p>Every small square below is one black square of a published start. Each row links to its source. Grey rows were not records when they appeared.</p>
   {{race}}
-  <p class="note">Times are those of the post or commit, in UTC. Counts above 100 are given as their authors report them. We checked every start under 100 ourselves.</p>
+  <p class="note">Times are those of the post or commit, in UTC. Counts above 100 are given as their authors report them. We checked the first start and every one under 100 ourselves.</p>
 </section>
 
 <section id="check">

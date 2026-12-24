@@ -189,21 +189,24 @@ def card(boards):
     """Preview picture for links, 1200 by 630."""
     shown = [b for b in boards if b["visibility"] == "public"]
     best = shown[0]
+    # the first start on top, then the four smallest
+    rows = [b for b in shown if b.get("first")] + [b for b in shown if not b.get("first")][:4]
     img = Image.new("RGB", (1200 * SS, 630 * SS), SIGN)
     d = ImageDraw.Draw(img)
     d.rounded_rectangle([12 * SS, 12 * SS, 618 * SS, 618 * SS], radius=24 * SS, outline=WHITE, width=5 * SS)
     d.text((52 * SS, 78 * SS), "Langton's ant", font=font(50 * SS), fill=WHITE, anchor="lm")
     d.text((52 * SS, 134 * SS), "without a highway", font=font(50 * SS), fill=WHITE, anchor="lm")
-    top = 196
-    for i, b in enumerate(shown[:5]):
-        y = (top + 80 * i) * SS
+    for i, b in enumerate(rows):
+        first = b.get("first")
+        y = (190 + 82 * i + (0 if first else 10)) * SS
         colour = WHITE
-        if i == 0:
-            d.rounded_rectangle([34 * SS, y - 6 * SS, 596 * SS, y + 70 * SS], radius=10 * SS, fill=WHITE)
+        if first:
+            d.rounded_rectangle([34 * SS, y - 4 * SS, 596 * SS, y + 76 * SS], radius=10 * SS, fill=WHITE)
             colour = SIGN
+            d.text((54 * SS, y + 62 * SS), "found the first, 16 December 2026", font=font(20 * SS), fill=colour, anchor="ls")
         name = b["credit"] if len(b["credit"]) < 22 else "Not a chance, a friend"
-        d.text((54 * SS, y + 33 * SS), name, font=font(35 * SS), fill=colour, anchor="lm")
-        d.text((576 * SS, y + 35 * SS), str(b["count"]), font=font(62 * SS), fill=colour, anchor="rm")
+        d.text((54 * SS, y + (24 if first else 33) * SS), name, font=font(35 * SS), fill=colour, anchor="lm")
+        d.text((576 * SS, y + 37 * SS), str(b["count"]), font=font(62 * SS), fill=colour, anchor="rm")
     img = img.resize((1200, 630), Image.LANCZOS)
     final = Board(best).to(best["end"])
     img.paste(final.draw(570, 630, final.target(570, 630, pad=6)), (630, 0))

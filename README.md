@@ -4,11 +4,13 @@
 
 Langton's ant turns right on a white square and left on a black one, flips the
 square and steps forward. From almost every start people have tried it ends up
-building a "highway", a pattern that repeats every 104 steps. In December 2026
-the first finite starts were found from which it never does.
+building a "highway", a pattern that repeats every 104 steps. On 16 December 2026
+**Benjamin Gundersen** found the first finite start from which it never does, with
+741 black squares ([paper](https://hexagonmath.org/abs/2612.04270v1),
+[code and Lean proof](https://github.com/404RubberDuck/langton-ant)).
 
-This repository collects every published start with fewer than 100 black
-squares, with credits, pictures, animations and links, and checks each one.
+This repository collects his start and every published one with fewer than 100
+black squares, with credits, pictures, animations and links, and checks each one.
 
 | Black squares | Found by | Published (UTC) |
 |---:|---|---|
@@ -18,6 +20,7 @@ squares, with credits, pictures, animations and links, and checks each one.
 | 18 | [Bartosz Naskręcki](https://hexagonmath.org/abs/2612.06705v1) | 2026-12-23 19:38 |
 | 19 | [blueprint202609](https://github.com/blueprint202609/langton-ant-19) | 2026-12-24 07:48 |
 | 97 | [offroad-ant](https://github.com/gtjmpaamgdgtpdj/langton-ant-97) | 2026-12-23 11:48 |
+| 741 | [Benjamin Gundersen](https://github.com/404RubberDuck/langton-ant) | 2026-12-16 23:47 |
 
 ## What is here
 
