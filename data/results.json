@@ -104,6 +104,22 @@
      ]
     },
     {
+     "id": "corners",
+     "says": "A spiral like an L has a corner that points inwards. Two infinite families of such corners repeat lap after lap, two squares further each time. The shortest takes 27 steps.",
+     "by": [
+      "aether"
+     ],
+     "when": "2026-12-24",
+     "how": "lean",
+     "links": [
+      [
+       "Lean proof and programs",
+       "https://github.com/Aether-254/langtonsant/tree/main/research/spiral-joints/corners"
+      ]
+     ],
+     "note": "The Lean proof is about walls without end. An L with 703 black squares has the shortest corner. We checked with our program that it never builds a highway."
+    },
+    {
      "id": "squares",
      "says": "There are infinitely many square spirals. Each corner of the first one can be stretched, 30 steps at a time.",
      "by": [
@@ -264,6 +280,22 @@
      ]
     },
     {
+     "id": "near12",
+     "says": "Cai's 12 squares without any two of them, plus one black square anywhere. Also any three of the 12, plus one anywhere.",
+     "by": [
+      "barislabs"
+     ],
+     "when": "2026-12-24",
+     "how": "program",
+     "links": [
+      [
+       "Proof and programs",
+       "https://github.com/barislabs/langtons-ant-highway-certificates"
+      ]
+     ],
+     "note": "So a start with 11 squares needs at least two that are not among Cai's, if the ant starts in the same place. We repeated the finite part, 577,170 boards, with a program of our own."
+    },
+    {
      "id": "random",
      "says": "Most sparse random starts. Put R black squares at random into the square of radius R around the ant. As R grows, the chance of the highway stays above 93 percent.",
      "by": [
@@ -385,7 +417,7 @@
        "https://github.com/Un-Abel-Ian-One/langtons-ant-lean/blob/main/Lpl/Unbounded.lean"
       ],
       [
-       "Lean, barislabs",
+       "Lean, Baris Ari",
        "https://github.com/barislabs/langtons-ant-unbounded"
       ]
      ],

@@ -4,7 +4,7 @@
   {
    "id": "smallest",
    "question": "How few black squares can avoid the highway?",
-   "known": "The smallest known start has {best}. Every number from 12 up works. With up to three black squares the ant always reaches the highway. So the answer is between 4 and {best}.",
+   "known": "The smallest known start has {best}. Every number from 12 up works. With up to three black squares the ant always reaches the highway. So the answer is between 4 and {best}. Cai's 12 cannot be shortened by taking two squares away and adding one.",
    "settle": "A start with {below} or fewer, or a proof that there is none.",
    "links": [
     [
@@ -14,6 +14,10 @@
     [
      "The smallest starts",
      "#compare"
+    ],
+    [
+     "One square anywhere, by Baris Ari",
+     "#proved-near12"
     ]
    ]
   },
@@ -122,6 +126,10 @@
     [
      "Outlines by Muller",
      "https://syntaxdavi.github.io/langtons-ant-spirals/"
+    ],
+    [
+     "Inner corners by Aether-254",
+     "#proved-corners"
     ],
     [
      "Rectangles by Cai",

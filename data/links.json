@@ -114,6 +114,11 @@
      "The ant never stays in a bounded area, in Lean"
     ],
     [
+     "barislabs/langtons-ant-highway-certificates",
+     "https://github.com/barislabs/langtons-ant-highway-certificates",
+     "Cai's 12 squares without two, plus one anywhere"
+    ],
+    [
      "Aether-254/langtonsant",
      "https://github.com/Aether-254/langtonsant",
      "One black square, and the periods that a highway can have, in Lean"

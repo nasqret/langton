@@ -226,7 +226,7 @@
    "short": "Aether-254",
    "about": "GitHub name",
    "role": "lower",
-   "did": "Gave a separate Lean proof for one black square. Also showed that no finite start ends on a highway with a period below 138 other than the known one of 104 steps.",
+   "did": "Gave a separate Lean proof for one black square. Showed that no finite start ends on a highway with a period below 138 other than the known one of 104 steps. Proved in Lean that two infinite families of inner corners repeat lap after lap.",
    "links": [
     [
      "Lean project",
@@ -338,12 +338,16 @@
   },
   {
    "id": "barislabs",
-   "name": "barislabs",
-   "short": "barislabs",
+   "name": "Baris Ari",
+   "short": "Baris Ari",
    "role": "lower",
-   "about": "GitHub name",
-   "did": "Wrote a short Lean proof that the ant never stays in a bounded area.",
+   "about": "BarisLabs on GitHub",
+   "did": "Showed that Cai's 12 squares without any two, plus one square anywhere, always lead to the highway. Also wrote a short Lean proof that the ant never stays in a bounded area.",
    "links": [
+    [
+     "Highway certificates",
+     "https://github.com/barislabs/langtons-ant-highway-certificates"
+    ],
     [
      "Lean project",
      "https://github.com/barislabs/langtons-ant-unbounded"
