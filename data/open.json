@@ -81,7 +81,7 @@
   {
    "id": "third",
    "question": "Highway, growing spiral, or something else?",
-   "known": "Every finite start whose fate is known ends in one of these two ways. The wall of a spiral can carry marks that every lap copies, and even a mark that moves along the wall for ever. Aether-254 has proved both in Lean, and these spirals are still regular. When a moving mark ran into another mark, or a mark ran into an inner corner, the ant ended on the highway in every trial, as long as no other squares had been changed. With a few extra squares, laid out in advance, an inner corner can use up as many marks as you like, as Aether-254 has proved too. But a finite start holds only finitely many, and after the last one the spiral is regular. To go on like this for ever, the ant would have to make new marks and new squares by itself, and nobody knows how. Another ant, RRRLL, always ends in neither, as Josh Miller has proved.",
+   "known": "Every finite start whose fate is known ends in one of these two ways. The wall of a spiral can carry marks that every lap copies, and even a mark that moves along the wall for ever. Aether-254 has proved both in Lean, and Maren Ellwood the first one for marks made during a run in another spiral. All these spirals are still regular. When a moving mark ran into another mark, or a mark ran into an inner corner, the ant ended on the highway in every trial, as long as no other squares had been changed. With a few extra squares, laid out in advance, an inner corner can use up as many marks as you like, as Aether-254 has proved too. But a finite start holds only finitely many, and after the last one the spiral is regular. To go on like this for ever, the ant would have to make new marks and new squares by itself, and nobody knows how. Another ant, RRRLL, always ends in neither, as Josh Miller has proved.",
    "settle": "A finite start that provably ends in neither, or a proof that there is none.",
    "links": [
     [
@@ -91,6 +91,10 @@
     [
      "Marks that every lap copies",
      "#proved-copied"
+    ],
+    [
+     "Marks made during a run, by Maren Ellwood",
+     "#proved-written"
     ],
     [
      "A mark that moves",
@@ -119,7 +123,8 @@
    ],
    "asked": "aether",
    "working": [
-    "aether"
+    "aether",
+    "ellwood"
    ]
   },
   {

@@ -279,11 +279,11 @@
        "https://github.com/Aether-254/langtonsant/tree/main/research/spiral-joints"
       ]
      ],
-     "note": "The step depends only on the number of bits, for one bit it is step 85,793. Three other flips clear a bit, and four flips bring back the clean wall. All flips come from outside. In our own simulation all rows of one, two and three bits were still there 20 laps later, and clearing worked too. The first proof, of 24 December, was about finite starts that already contain the bits. Maren Ellwood then proved it for marks made during a run in another spiral, first for single ones and now also for three at once. We have read the Lean statements, but not built the proofs."
+     "note": "The step depends only on the number of bits, for one bit it is step 85,793. Three other flips clear a bit, and four flips bring back the clean wall. All flips come from outside. In our own simulation all rows of one, two and three bits were still there 20 laps later, and clearing worked too. The first proof, of 24 December, was about finite starts that already contain the bits. Maren Ellwood then proved it for marks made during a run in another spiral, first for single ones and now also for three and four at once. We have read the Lean statements, but not built the proofs."
     },
     {
      "id": "written",
-     "says": "A mark that every later lap copies into the new wall can be made during a run. Flip three squares in a wall of the 19-square spiral after 1,200,000 steps. After every two laps the mark is back, four squares farther out, for ever.",
+     "says": "A mark that every later lap copies into the new wall can be made during a run. Flip three squares in a wall of the 19-square spiral after 1,200,000 steps. After every two laps the mark is back, four squares farther out, for ever. This is proved for 76 marks, each alone, and for a row of four at once.",
      "by": [
       "ellwood"
      ],
@@ -299,8 +299,12 @@
        "https://github.com/hggy6frdch-hue/langton-wall-memory/blob/45404c7b56dc1b4c7f6449483cb4ac819b8fb3e2/lean/V213CopyClosure.lean"
       ],
       [
-       "All examples, sections 7 to 13",
-       "https://github.com/hggy6frdch-hue/langton-wall-memory/blob/b5339b3f27adf63b089396ef7b91b6d137b95035/README.md#7-copy-type-joint-permanence-for-one-instance-class-b-external-dependency-annotated"
+       "All examples, sections 7 to 14",
+       "https://github.com/hggy6frdch-hue/langton-wall-memory/blob/80898987b997bf00f47a03a4f845755848ea793a/README.md#7-copy-type-joint-permanence-for-one-instance-class-b-external-dependency-annotated"
+      ],
+      [
+       "What is proved, and what is not",
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8072177636"
       ],
       [
        "The first example, by Aether-254",
@@ -315,7 +319,7 @@
        "https://github.com/nasqret/langton/issues/1#issuecomment-8055673868"
       ]
      ],
-     "note": "Aether-254 found this kind of mark and gave the first example, Maren Ellwood proved it. There are proofs for 24 single marks now: 18 in the west wall, five in the north wall and one in the east wall. Another proof is about three marks at once in the west wall, 12 squares apart. Kenichi Osaki built three of the 25 proofs again and confirms them. In our own simulation all 25 examples hold for 56 million steps."
+     "note": "Aether-254 found this kind of mark and gave the first example, Maren Ellwood proved it. Of the 76 marks 18 are in the west wall, 56 in the north wall and two in the east wall. The 56 are all that Maren Ellwood found there. The rows of three and of four marks are in the west wall, 12 squares apart. Not proved yet: any number of marks at once, the other places in the east wall, and how marks act on each other. Kenichi Osaki built three of the 78 proofs again and confirms them. In our own simulation all 78 examples hold for 56 million steps."
     },
     {
      "id": "moving",

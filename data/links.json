@@ -181,7 +181,7 @@
     [
      "hggy6frdch-hue/langton-wall-memory",
      "https://github.com/hggy6frdch-hue/langton-wall-memory",
-     "Patterns in a spiral's wall that stay for ever, in Lean"
+     "Patterns in a spiral's wall that stay for ever, and marks that every lap copies, in Lean"
     ],
     [
      "josh150/ant-conservation-laws",
