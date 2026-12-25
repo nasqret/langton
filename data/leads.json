@@ -1,6 +1,15 @@
 {
  "leads": [
   {
+   "url": "https://github.com/hggy6frdch-hue/langton-wall-memory",
+   "title": "hggy6frdch-hue/langton-wall-memory",
+   "source": "GitHub repositories",
+   "seen": "2026-12-25T17:47:06Z",
+   "status": "new",
+   "best": 19,
+   "changed": "2026-12-25T17:21:59Z"
+  },
+  {
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8072177636",
    "title": "Answer by hggy6frdch-hue in our repository",
    "source": "GitHub issues and answers to us",
@@ -345,15 +354,6 @@
    "seen": "2026-12-24T17:54:26Z",
    "status": "reviewed",
    "best": null
-  },
-  {
-   "url": "https://github.com/hggy6frdch-hue/langton-wall-memory",
-   "title": "hggy6frdch-hue/langton-wall-memory",
-   "source": "GitHub repositories",
-   "seen": "2026-12-24T17:27:39Z",
-   "status": "reviewed",
-   "best": 19,
-   "changed": "2026-12-24T17:18:26Z"
   },
   {
    "url": "https://github.com/josh150/rrrll-finite-starts",
