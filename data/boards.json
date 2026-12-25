@@ -4111,6 +4111,248 @@
     }
    ],
    "licence": "BSD Zero Clause License"
+  },
+  {
+   "id": "10",
+   "count": 10,
+   "visibility": "public",
+   "ant": [
+    0,
+    0
+   ],
+   "heading": 0,
+   "black": [
+    [
+     -2,
+     1
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     9
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     9,
+     -2
+    ],
+    [
+     11,
+     -3
+    ]
+   ],
+   "people": [
+    "offroad"
+   ],
+   "credit": "offroad-ant",
+   "published": "2026-12-25T10:31:26Z",
+   "where": "GitHub",
+   "source": "https://github.com/gtjmpaamgdgtpdj/langton-ant-97#ten-black-squares",
+   "tools": "Claude Opus 5.6",
+   "story": "One of two starts with 10 squares that differ in a single one. Two changes to the search led there: it looks much further back for the next square, and it also tries two new squares at once, because a square often helps only together with another one. Here neither (9, −2) nor (11, −3) does anything special alone. We proved both starts.",
+   "proofs": [
+    {
+     "kind": "lean",
+     "label": "Lean 4 proof by the author",
+     "url": "https://github.com/gtjmpaamgdgtpdj/langton-ant-97/blob/5bd8609806adae34366b9140258bb1c825d2e5fa/ten/Langton10_1.lean"
+    }
+   ],
+   "links": [
+    {
+     "label": "How it was found, and what was tried for 9",
+     "url": "https://github.com/gtjmpaamgdgtpdj/langton-ant-97/blob/5bd8609806adae34366b9140258bb1c825d2e5fa/README.md#notes-that-may-help"
+    },
+    {
+     "label": "Repository",
+     "url": "https://github.com/gtjmpaamgdgtpdj/langton-ant-97"
+    }
+   ],
+   "licence": "MIT"
+  },
+  {
+   "id": "10b",
+   "count": 10,
+   "visibility": "public",
+   "ant": [
+    0,
+    0
+   ],
+   "heading": 0,
+   "black": [
+    [
+     -2,
+     1
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     9
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     11,
+     -3
+    ],
+    [
+     11,
+     -2
+    ]
+   ],
+   "people": [
+    "offroad"
+   ],
+   "credit": "offroad-ant",
+   "published": "2026-12-25T10:31:26Z",
+   "where": "GitHub",
+   "source": "https://github.com/gtjmpaamgdgtpdj/langton-ant-97#ten-black-squares",
+   "tools": "Claude Opus 5.6",
+   "story": "The second start with 10 squares. It has (11, −2) where the first one has (9, −2). Offroad-ant tried all pairs of squares that the ant reaches in its first 20,000 steps after these eight, and only these two worked. We proved both starts.",
+   "proofs": [
+    {
+     "kind": "lean",
+     "label": "Lean 4 proof by the author",
+     "url": "https://github.com/gtjmpaamgdgtpdj/langton-ant-97/blob/5bd8609806adae34366b9140258bb1c825d2e5fa/ten/Langton10_2.lean"
+    }
+   ],
+   "links": [
+    {
+     "label": "How it was found, and what was tried for 9",
+     "url": "https://github.com/gtjmpaamgdgtpdj/langton-ant-97/blob/5bd8609806adae34366b9140258bb1c825d2e5fa/README.md#notes-that-may-help"
+    },
+    {
+     "label": "Repository",
+     "url": "https://github.com/gtjmpaamgdgtpdj/langton-ant-97"
+    }
+   ],
+   "licence": "MIT"
+  },
+  {
+   "id": "11",
+   "count": 11,
+   "visibility": "public",
+   "ant": [
+    0,
+    0
+   ],
+   "heading": 0,
+   "black": [
+    [
+     -2,
+     1
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     9
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     17,
+     -2
+    ],
+    [
+     17,
+     4
+    ],
+    [
+     22,
+     -5
+    ]
+   ],
+   "people": [
+    "offroad"
+   ],
+   "credit": "offroad-ant",
+   "published": "2026-12-25T10:31:26Z",
+   "where": "GitHub",
+   "source": "https://github.com/gtjmpaamgdgtpdj/langton-ant-97#ten-black-squares",
+   "tools": "Claude Opus 5.6",
+   "more": "11 starts",
+   "story": "One of eleven starts with 11 squares, published together with the two with 10. All of them share eight squares with those and choose three others. Offroad-ant proved three of them in Lean and ran the other eight for 30 million steps. We proved all eleven.",
+   "proofs": [
+    {
+     "kind": "lean",
+     "label": "Lean 4 proof by the author",
+     "url": "https://github.com/gtjmpaamgdgtpdj/langton-ant-97/blob/5bd8609806adae34366b9140258bb1c825d2e5fa/ten/Langton11_1.lean"
+    }
+   ],
+   "links": [
+    {
+     "label": "How it was found, and what was tried for 9",
+     "url": "https://github.com/gtjmpaamgdgtpdj/langton-ant-97/blob/5bd8609806adae34366b9140258bb1c825d2e5fa/README.md#notes-that-may-help"
+    },
+    {
+     "label": "Repository",
+     "url": "https://github.com/gtjmpaamgdgtpdj/langton-ant-97"
+    }
+   ],
+   "licence": "MIT"
   }
  ]
 }

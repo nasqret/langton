@@ -52,12 +52,13 @@ class Lists(unittest.TestCase):
 
     def test_a_new_record_joins_by_itself(self):
         base = next(b for b in BOARDS if b["id"] == "12")
-        new = base | {"id": "11", "count": 11, "credit": "Somebody", "published": "2027-01-01T00:00:00Z", "source": "https://example.org/", "proofs": []}
+        low = min(b["count"] for b in BOARDS) - 1
+        new = base | {"id": str(low), "count": low, "credit": "Somebody", "published": "2027-01-01T00:00:00Z", "source": "https://example.org/", "proofs": []}
         row = build.proved([*BOARDS, new])["topics"][0]["results"][1]
-        self.assertEqual((row["says"], row["also"], row["how"]), ("Eleven black squares are enough.", "Somebody", "program"))
+        self.assertEqual((row["says"], row["also"], row["how"]), (f"{build.words(low)} black squares are enough.", "Somebody", "program"))
         first = build.asked([*BOARDS, new])["open"][0]
-        self.assertIn("between 4 and 11", first["known"])
-        self.assertIn("10 or fewer", first["settle"])
+        self.assertIn(f"between 4 and {low}", first["known"])
+        self.assertIn(f"{low - 1} or fewer", first["settle"])
 
 
 class EveryNumber(unittest.TestCase):

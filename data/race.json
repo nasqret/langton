@@ -314,6 +314,24 @@
    "where": "This page",
    "note": "First start with 16 squares",
    "record": false
+  },
+  {
+   "count": 11,
+   "who": "offroad",
+   "time": "2026-12-25T10:31:26Z",
+   "url": "https://github.com/gtjmpaamgdgtpdj/langton-ant-97#ten-black-squares",
+   "where": "GitHub",
+   "note": "Eleven starts, published together with 10",
+   "record": false
+  },
+  {
+   "count": 10,
+   "who": "offroad",
+   "time": "2026-12-25T10:31:26Z",
+   "url": "https://github.com/gtjmpaamgdgtpdj/langton-ant-97#ten-black-squares",
+   "where": "GitHub",
+   "note": "Two starts that differ in one square",
+   "record": true
   }
  ]
 }

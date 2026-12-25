@@ -144,8 +144,9 @@ def sign(boards):
                 f'{seed_svg(b)}<span class="who">{e(b["credit"])}{plate}<small>{date}</small></span>'
                 f'<span class="num">{b["count"]}</span></a>')
     first = [row(b, "The first", False) for b in boards if b.get("first")]
-    rest = [row(b, "Record" if i == 0 else "", i == 0)
-            for i, b in enumerate(boards) if not b.get("first")]
+    best = boards[0]
+    rest = [row(b, "Record" if (b["count"], b["published"]) == (best["count"], best["published"]) else "", b is best)
+            for b in boards if not b.get("first")]
     return "\n    ".join(["<h2>First start without a highway</h2>"] + first + ["<h2>Smallest starts since</h2>"] + rest)
 
 
@@ -208,7 +209,7 @@ def detail(b, shown):
 
 # --- one place for each number of squares --------------------------------------------
 
-ROAD = 12              # numbers drawn as a road, twelve in a row
+ROAD = 12              # at most so many numbers are drawn as a road, and at most so many pictures stand in a row
 NEAR = 24              # up to here each start has a picture of its own
 PLACES = {"github.com": "GitHub", "x.com": "X", "hexagonmath.org": "Hexagon",
           "community.wolfram.com": "Wolfram Community", "nasqret.github.io": "this page"}
@@ -319,10 +320,12 @@ def road(rows, boards, people):
             cells.append(f'<li class="open"><i></i><b>{n}</b><span>Free</span></li>')
     by_id = {b["id"]: b for b in boards}
     near = "".join(slot(r, people, seed_svg(by_id[r["board"]] if "board" in r else r)) for r in rows if r["count"] < NEAR)
+    here = sum(r["count"] < NEAR for r in rows)
+    wide = here if here <= ROAD else (here + 1) // 2                # one row, or two of the same length
     free = words(best - 4).lower()
     smaller = "place is" if best == 5 else "places are"
-    return (f'<ol class="road">{"".join(cells)}</ol>\n'
-            f'  <div class="under"><p><b>Always a highway.</b> Proved for one black square by Hao Ke, for two by imfinn and for three by Qunxing.</p>\n'
+    return (f'<ol class="road" style="--n:{len(cells)}">{"".join(cells)}</ol>\n'
+            f'  <div class="under" style="--free:{len(cells) - 4}fr"><p><b>Always a highway.</b> Proved for one black square by Hao Ke, for two by imfinn and for three by Qunxing.</p>\n'
             f'  <div class="invite"><h3>These {free} {smaller} free</h3>'
             f"<p>Nobody has published a start with 4 to {best - 1} black squares that avoids the highway, or a proof that there is none. "
             f"Find one and the place carries your name.</p>"
@@ -330,7 +333,7 @@ def road(rows, boards, people):
             f"With six squares or fewer, it does not fit into the 11 × 11 box around the ant ({link(people['tomarigi']['links'][0][1], 'proof')}).</p>"
             f'<p class="row"><a class="go" href="#check">Check your start</a><a class="go" href="{REPO}/issues/new">Send it to us on GitHub</a>'
             f'<a class="go" href="{THREAD}">Talk to the others</a></p></div></div>\n'
-            f'  <ol class="slots near">{near}</ol>')
+            f'  <ol class="slots near" style="--n:{wide}">{near}</ol>')
 
 
 def groups(rows, people):
@@ -458,7 +461,7 @@ def proved(boards):
     data = json.loads((DATA / "results.json").read_text())
     best = min((b for b in boards if b["published"]), key=lambda b: (b["count"], b["published"]))
     rows = data["topics"][0]["results"]
-    if best["count"] < 12:
+    if best["count"] < min(int(r["id"]) for r in rows if r["id"].isdigit()):
         kinds = {p["kind"] for p in best["proofs"]}
         rows.insert(1, {"id": str(best["count"]), "says": f"{words(best['count'])} black squares are enough.", "by": [], "also": best["credit"],
                         "when": best["published"][:10], "how": "lean" if "lean" in kinds else "program", "links": [["Source", best["source"]]]})

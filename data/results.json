@@ -25,6 +25,26 @@
      "note": "The first one has 741 black squares."
     },
     {
+     "id": "10",
+     "says": "Ten black squares are enough.",
+     "by": [
+      "offroad"
+     ],
+     "when": "2026-12-25",
+     "how": "lean",
+     "links": [
+      [
+       "Lean proof",
+       "https://github.com/gtjmpaamgdgtpdj/langton-ant-97/blob/5bd8609806adae34366b9140258bb1c825d2e5fa/ten/Langton10_1.lean"
+      ],
+      [
+       "Of the second start",
+       "https://github.com/gtjmpaamgdgtpdj/langton-ant-97/blob/5bd8609806adae34366b9140258bb1c825d2e5fa/ten/Langton10_2.lean"
+      ]
+     ],
+     "note": "Two starts that differ in one square. Our own program confirms both."
+    },
+    {
      "id": "12",
      "says": "Twelve black squares are enough.",
      "by": [
@@ -67,7 +87,7 @@
       ]
      ],
      "also": "with OpenAI’s Codex",
-     "note": "It starts from the 12 squares of Peiyuan Cai."
+     "note": "It starts from the 12 squares of Peiyuan Cai. Offroad-ant’s starts add the numbers 10 and 11."
     },
     {
      "id": "spare",

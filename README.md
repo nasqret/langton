@@ -14,6 +14,9 @@ black squares, with credits, pictures, animations and links, and checks each one
 
 | Black squares | Found by | Published (UTC) |
 |---:|---|---|
+| 10 | [offroad-ant](https://github.com/gtjmpaamgdgtpdj/langton-ant-97#ten-black-squares) | 2026-12-25 10:31 |
+| 10 | [offroad-ant](https://github.com/gtjmpaamgdgtpdj/langton-ant-97#ten-black-squares) | 2026-12-25 10:31 |
+| 11 | [offroad-ant](https://github.com/gtjmpaamgdgtpdj/langton-ant-97#ten-black-squares) | 2026-12-25 10:31 |
 | 12 | [Peiyuan Cai](https://github.com/Peiyuan-Cai/langton-ant-spiral-12) | 2026-12-24 03:06 |
 | 12 | [offroad-ant](https://github.com/gtjmpaamgdgtpdj/langton-ant-97) | 2026-12-24 09:35 |
 | 14 | [Peiyuan Cai](https://github.com/Peiyuan-Cai/langton-ant-spiral-12#how-we-got-from-fourteen-to-twelve) | 2026-12-24 03:06 |
@@ -54,10 +57,10 @@ or your question is missing, please write in the
 
 [The first start for each number of squares](https://nasqret.github.io/langton/#first)
 has one place for every number from 0 to 741. Zero to three black squares always
-lead to the highway. From 12 on every place is taken, by the first start published
+lead to the highway. From 10 on every place is taken, by the first start published
 with exactly that number or, where we found none, by one we built. Each of those
 is the smallest board on its whole walk, and each of its squares is needed.
-**The places from 4 to 11 are free.** Find a start for one of them, or an earlier
+**The places from 4 to 9 are free.** Find a start for one of them, or an earlier
 one for any other place, and it goes to you: please
 [open an issue](https://github.com/nasqret/langton/issues/new).
 

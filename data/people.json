@@ -152,8 +152,12 @@
    "short": "offroad-ant",
    "about": "Pseudonym",
    "role": "race",
-   "did": "Published the first start under 100, with 97 squares, and a compact Lean proof that others have since adapted. Then found 42 more starts with 12 squares.",
+   "did": "Published the first start under 100, with 97 squares, and a compact Lean proof that others have since adapted. Then found 42 more starts with 12 squares, and on 25 December the first ones with 11 and 10.",
    "links": [
+    [
+     "10 squares",
+     "https://github.com/gtjmpaamgdgtpdj/langton-ant-97#ten-black-squares"
+    ],
     [
      "Code and Lean proof",
      "https://github.com/gtjmpaamgdgtpdj/langton-ant-97"

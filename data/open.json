@@ -4,7 +4,7 @@
   {
    "id": "smallest",
    "question": "How few black squares can avoid the highway?",
-   "known": "The smallest known start has {best}. Every number from 12 up works. With up to three black squares the ant always reaches the highway. So the answer is between 4 and {best}. Cai's 12 cannot be shortened by taking two squares away and adding one. Taking three away and adding two is open in general. Baris Ari proved for two large groups of such starts that they all reach the highway.",
+   "known": "The smallest known start has {best}. Every number from 10 up works. With up to three black squares the ant always reaches the highway. So the answer is between 4 and {best}. Cai's 12 cannot be shortened by taking two squares away and adding one. Taking three away and adding two is open in general. Baris Ari proved for two large groups of such starts that they all reach the highway.",
    "settle": "A start with {below} or fewer, or a proof that there is none.",
    "links": [
     [
@@ -349,7 +349,7 @@
   {
    "question": "Is there a start without a highway for every number of black squares above the smallest known?",
    "answer": "Yes.",
-   "text": "Every number from 12 up works.",
+   "text": "Every number from 12 up works, and offroad-ant’s starts add 10 and 11.",
    "when": "2026-12-24",
    "link": [
     "Proof",
