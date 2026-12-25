@@ -1,6 +1,31 @@
 {
  "leads": [
   {
+   "url": "https://github.com/Aether-254/langtonsant",
+   "title": "Aether-254/langtonsant",
+   "source": "GitHub repositories",
+   "seen": "2026-12-25T01:21:05Z",
+   "status": "new",
+   "best": 12,
+   "changed": "2026-12-25T00:19:16Z"
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8049591016",
+   "title": "Answer by timClicks in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-25T01:21:05Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8049264070",
+   "title": "Answer by timClicks in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-25T01:21:05Z",
+   "status": "new",
+   "best": null
+  },
+  {
    "url": "https://github.com/oliverboersma/langtons-ant-4x4",
    "title": "oliverboersma/langtons-ant-4x4",
    "source": "GitHub repositories",
@@ -82,15 +107,6 @@
    "seen": "2026-12-24T17:27:39Z",
    "status": "reviewed",
    "best": null
-  },
-  {
-   "url": "https://github.com/Aether-254/langtonsant",
-   "title": "Aether-254/langtonsant",
-   "source": "GitHub repositories",
-   "seen": "2026-12-24T17:27:39Z",
-   "status": "reviewed",
-   "best": 12,
-   "changed": "2026-12-24T16:59:33Z"
   },
   {
    "url": "https://github.com/hggy6frdch-hue/langton-wall-memory",
