@@ -197,6 +197,9 @@
    "question": "Do all starts in a 6 × 6 square lead to the highway?",
    "known": "Yes for every 5 × 5 square, and for two places of the ant in the 6 × 6 square. For all places together it is enough to begin when the ant leaves the square for the first time. There are six places where it can leave, and each of them means 2³⁶ runs, about 412 billion in all. Kenichi Osaki has finished one of the six, and every run reached the highway.",
    "settle": "Runs for the other five places, or a start that avoids the highway.",
+   "working": [
+    "tomarigi"
+   ],
    "links": [
     [
      "The 5 × 5 square",
@@ -209,6 +212,10 @@
     [
      "One of the six places, by Kenichi Osaki",
      "#proved-exits"
+    ],
+    [
+     "Kenichi Osaki's plan for the other five places",
+     "https://github.com/nasqret/langton/issues/1#issuecomment-8079212339"
     ],
     [
      "The program, for NVIDIA graphics cards",
