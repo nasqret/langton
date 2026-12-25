@@ -1,4 +1,4 @@
-"""Highways along walls: six walls that the ant can rebuild lap after lap.
+"""Highways along walls: twelve walls that the ant can rebuild lap after lap.
 
     python3 tools/walls.py
 
@@ -7,7 +7,8 @@ long straight piece of such a wall, lets the ant run along it and puts it back t
 checks that the turns repeat, and that every lap leaves the same wall, moved outwards.
 
 The ant never changes the parity of x + y + heading. So a lap counts only if it begins with the same parity as the first.
-A spiral also needs corners that are rebuilt. They are known only for the first wall.
+A spiral also needs corners that are rebuilt. Corners that point outwards are known only for the first wall. The last six walls were found by
+Aether-254, who also proved in Lean that there are infinitely many.
 """
 STEP = [(0, 1), (1, 0), (0, -1), (-1, 0)]    # north, east, south, west
 LENGTH, LAPS = 900, 8
@@ -19,6 +20,15 @@ WALLS = [
     ("one line", 20, "west", ["XX"]),
     ("three lines", 20, "west", ["XX", "XX", "XX"]),
     ("one line, wall on the right", 4, "east", ["XX"]),
+    # found by Aether-254, https://github.com/Aether-254/langtonsant/tree/main/research/spiral-walls/forward
+    ("16 steps", 16, "west", [".XX.", "..XX", ".XX.", "..XX"]),
+    ("48 steps, 8 squares", 48, "west", [".XXXX...", "........", "X....XXX"]),
+    ("48 steps, wall on the right", 48, "east", [".XX.", "..XX", "....", "....", ".XX.", "..XX"]),
+    ("40 steps, wall on the right", 40, "east", ".XX... ..XX.. ....XX ...XX. XXX..X XXXX.. .XXXX. ..XXXX X..XXX XX..XX XXX..X XXXX..".split()),
+    ("44 steps, wall on the right", 44, "east",
+     ".XX..... ..XX.... ....XXXX ...XX... XXX..X.. .XXX..X. ..XXX..X X..XXX.. .X..XXX. ..X..XXX X..X..XX XX..X..X".split()),
+    ("48 steps, 10 squares, wall on the right", 48, "east", (".XX....... ..XX...... ....XXXXXX ...XX..... XXX..X.... .XXX..X... ..XXX..X.. ...XXX..X. "
+                                                             "....XXX..X X....XXX.. .X....XXX. ..X....XXX").split()),
 ]
 
 
@@ -57,7 +67,8 @@ def piece(black, a, b):
 
 
 def inner(pattern, shift=0):
-    return {(u + shift, v) for u, v in pattern if 8 <= u + shift < 72 and v > -12}
+    """The part that is compared: 40 columns, 12 rows. Right for walls that repeat after at most 32 squares."""
+    return {(u + shift, v) for u, v in pattern if 32 <= u + shift < 72 and v > -12}
 
 
 def check(steps, way, wall):

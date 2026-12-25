@@ -17,7 +17,7 @@ let ticket = 0;
 worker.onmessage = ({ data }) => { waiting.get(data.id)?.(data.answer); waiting.delete(data.id); };
 const ask = (task, board, cert) => new Promise((done) => {
   waiting.set(++ticket, done);
-  worker.postMessage({ id: ticket, task, cert, board: { black: board.black, ant: board.ant, heading: board.heading } });
+  worker.postMessage({ id: ticket, task, cert, board: { black: board.black, ant: board.ant, heading: board.heading, T: board.T } });
 });
 const certs = new Map();
 const certificate = async (id) => {
@@ -364,7 +364,7 @@ function readBoard(text) {
     const black = Array.isArray(d) ? d : d.black ?? d.cells ?? d.seed;
     if (Array.isArray(black) && black.every((c) => Array.isArray(c) && c.length === 2)) {
       const h = d.heading ?? d.dir;
-      return { black, ant: d.pos ?? d.ant ?? d.start, heading: Number.isInteger(h) ? h & 3 : undefined };
+      return { black, ant: d.pos ?? d.ant ?? d.start, heading: Number.isInteger(h) ? h & 3 : undefined, T: d.T };
     }
   } catch { /* not JSON */ }
   const rows = text.split('\n').map((r) => r.trimEnd()).filter(Boolean);
@@ -396,13 +396,13 @@ form.onsubmit = async (e) => {
   if (!got) { tell('Give each black square as two whole numbers, x and y. An odd number of values was found.'); return; }
   const unique = new Map(got.black.map((c) => [String(c), c.map(Number)]));
   const black = [...unique.values()];
-  if (black.length > 5000 || black.some(([x, y]) => Math.abs(x) > 2000 || Math.abs(y) > 2000)) {
-    tell('This page checks up to 5,000 squares, each within 2,000 of the origin.');
+  if (black.length > 40000 || black.some(([x, y]) => Math.abs(x) > 2000 || Math.abs(y) > 2000)) {
+    tell('This page checks up to 40,000 squares, each within 2,000 of the origin.');
     return;
   }
   if (got.ant) { [form.x.value, form.y.value] = got.ant; }
   if (got.heading !== undefined) form.heading.value = got.heading;
-  const board = { black, ant: [Number(form.x.value) || 0, Number(form.y.value) || 0], heading: Number(form.heading.value) };
+  const board = { black, ant: [Number(form.x.value) || 0, Number(form.y.value) || 0], heading: Number(form.heading.value), T: got.T };
   tell('Checking.');
   const answer = await ask('judge', board);
   const line = document.createElement('p');
@@ -413,7 +413,7 @@ form.onsubmit = async (e) => {
   watch.type = 'button';
   watch.textContent = 'Watch it run';
   watch.onclick = () => {
-    viewer.load({ ...board, edited: true }, answer.verdict === 'highway' ? Math.max(12000, Math.round(answer.from * 1.25)) : 80000);
+    viewer.load({ ...board, edited: true }, answer.verdict === 'highway' ? Math.max(12000, Math.min(Math.round(answer.from * 1.25), answer.from + 90000)) : 80000);
     panel.scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' });
     viewer.play();
   };

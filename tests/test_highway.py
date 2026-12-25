@@ -28,6 +28,23 @@ class Highway(unittest.TestCase):
             with self.assertRaises(ValueError):
                 check(EMPTY | {"T": T, "shift": shift})
 
+    def test_what_repeats(self):
+        """On the empty grid the square alone repeats one move earlier than the direction and the colour."""
+        ant, poses, colours = Ant(EMPTY), [], []
+        for _ in range(9977 + 20 * PERIOD):
+            poses.append(ant.pose())
+            colours.append(ant.move())
+
+        def first(same):
+            t = len(poses) - PERIOD
+            while t and same(t - 1, t - 1 + PERIOD):
+                t -= 1
+            return t
+
+        self.assertEqual(first(lambda i, j: (poses[j][0] - poses[i][0], poses[j][1] - poses[i][1]) == (-2, -2)), 9976)
+        self.assertEqual(first(lambda i, j: poses[i][2] == poses[j][2]), 9977)
+        self.assertEqual(first(lambda i, j: colours[i] == colours[j]), 9977)
+
     def test_random_starts(self):
         dice = random.Random(7)
         for _ in range(12):

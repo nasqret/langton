@@ -1,11 +1,27 @@
 {
  "leads": [
   {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8067856279",
+   "title": "Answer by To-marigi in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-25T14:05:00Z",
+   "status": "reviewed",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8067782045",
+   "title": "Answer by Aussiemini in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-25T14:05:00Z",
+   "status": "reviewed",
+   "best": null
+  },
+  {
    "url": "https://github.com/blueprint202609/langton-ant-19",
    "title": "blueprint202609/langton-ant-19",
    "source": "GitHub repositories",
    "seen": "2026-12-25T12:59:42Z",
-   "status": "new",
+   "status": "reviewed",
    "best": 19,
    "changed": "2026-12-25T11:47:12Z"
   },
@@ -14,7 +30,7 @@
    "title": "Aether-254/langtonsant",
    "source": "GitHub repositories",
    "seen": "2026-12-25T12:59:42Z",
-   "status": "new",
+   "status": "reviewed",
    "best": 12,
    "changed": "2026-12-25T11:41:40Z"
   },
@@ -23,7 +39,7 @@
    "title": "gtjmpaamgdgtpdj/langton-ant-97",
    "source": "GitHub repositories",
    "seen": "2026-12-25T10:56:35Z",
-   "status": "new",
+   "status": "reviewed",
    "best": 10,
    "changed": "2026-12-25T10:50:08Z",
    "board": {
@@ -81,7 +97,7 @@
    "title": "Answer by hggy6frdch-hue in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-25T10:56:35Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -89,7 +105,7 @@
    "title": "Answer by Aether-254 in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-25T10:56:35Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -97,7 +113,7 @@
    "title": "Answer by hggy6frdch-hue in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-25T09:09:05Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -105,7 +121,7 @@
    "title": "Answer by hggy6frdch-hue in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-25T09:09:05Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -113,7 +129,7 @@
    "title": "Answer by hggy6frdch-hue in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-25T09:09:05Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -121,7 +137,7 @@
    "title": "Answer by Aether-254 in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-25T06:57:54Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null,
    "mentions": 4
   },
@@ -130,7 +146,7 @@
    "title": "Answer by hggy6frdch-hue in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-25T05:48:29Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -138,7 +154,7 @@
    "title": "Answer by To-marigi in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-25T05:48:29Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -146,7 +162,7 @@
    "title": "Answer by To-marigi in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-25T05:48:29Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -154,7 +170,7 @@
    "title": "Answer by hggy6frdch-hue in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-25T05:48:29Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -162,7 +178,7 @@
    "title": "Answer by hggy6frdch-hue in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-25T05:48:29Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -170,7 +186,7 @@
    "title": "Answer by To-marigi in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-25T05:48:29Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null,
    "mentions": 5
   },
@@ -179,7 +195,7 @@
    "title": "Answer by To-marigi in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-25T03:38:22Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -187,7 +203,7 @@
    "title": "Answer by NovaNine in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-25T03:38:22Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -195,7 +211,7 @@
    "title": "Answer by hggy6frdch-hue in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-25T03:38:22Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -203,7 +219,7 @@
    "title": "Answer by hggy6frdch-hue in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-25T03:38:22Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {

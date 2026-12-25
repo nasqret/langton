@@ -110,6 +110,26 @@
      "also": "with OpenAI’s Codex"
     },
     {
+     "id": "unvisited",
+     "says": "From the first start with 10 black squares the ant never visits infinitely many squares, and all of them are known: (1, −7) and two diagonal rows, (−7 − 2j, 1 − 2j) and (2j − 1, −6 − 2j) for every j ≥ 0. No square is visited more than 15 times.",
+     "by": [
+      "aussiemini"
+     ],
+     "when": "2026-12-25",
+     "how": "program",
+     "links": [
+      [
+       "The argument and a program",
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8067782045"
+      ],
+      [
+       "The start",
+       "#proved-10"
+      ]
+     ],
+     "note": "It is the start with a black square on (9, −2). The ant begins on (0, 0) and faces north. Each of the squares that it never visits can also be black at the start, and not a single turn changes. The argument builds on the double laps in offroad-ant's Lean proof. We have checked it, above all the step from a finite box to the whole plane, and our own program gets the same list and the same numbers of visits from two different ways to cut the walk into double laps. Aussiemini writes that ChatGPT (Codex) derived the result. It is not in Lean and has not been refereed."
+    },
+    {
      "id": "outlines",
      "says": "The spiral need not be a plain square. It can look like an L, a T, a plus or a staircase.",
      "by": [
@@ -134,6 +154,34 @@
      "note": "All 26 boards in Muller's repository also pass our two programs."
     },
     {
+     "id": "notch",
+     "says": "A spiral can keep the outline of an L, a T or a plus for ever. Three finite starts with 703, 855 and 1,025 black squares do this, and never build a highway.",
+     "by": [
+      "aether"
+     ],
+     "when": "2026-12-25",
+     "how": "lean",
+     "links": [
+      [
+       "Lean proof for the L",
+       "https://github.com/Aether-254/langtonsant/blob/16fa61424ab47da054113529a3523a26758ece2d/LShapedSpiral.lean"
+      ],
+      [
+       "for the T",
+       "https://github.com/Aether-254/langtonsant/blob/16fa61424ab47da054113529a3523a26758ece2d/LShapedSpiralT.lean"
+      ],
+      [
+       "for the plus",
+       "https://github.com/Aether-254/langtonsant/blob/16fa61424ab47da054113529a3523a26758ece2d/LShapedSpiralPlus.lean"
+      ],
+      [
+       "What is proved",
+       "https://github.com/Aether-254/langtonsant/tree/16fa61424ab47da054113529a3523a26758ece2d/research/spiral-joints/corners/l-shape-lean"
+      ]
+     ],
+     "note": "The idea of these outlines is by Davi Arthur Muller. The boards for the T and the plus are new. The notches keep their size while the spiral grows. We built the three boards again from the turns of the laps, and our own checker confirms that none of them ever builds a highway. We have read the Lean statements, but not built the proofs."
+    },
+    {
      "id": "corners",
      "says": "A spiral like an L has a corner that points inwards. Two infinite families of such corners repeat lap after lap, two squares further each time. The shortest takes 27 steps.",
      "by": [
@@ -147,7 +195,35 @@
        "https://github.com/Aether-254/langtonsant/tree/main/research/spiral-joints/corners"
       ]
      ],
-     "note": "The Lean proof is about walls without end. An L with 703 black squares has the shortest corner. We checked with our program that it never builds a highway."
+     "note": "The Lean proof is about walls without end. An L with 703 black squares has the shortest corner. Our program shows that it never builds a highway, and Aether-254 has proved it in Lean."
+    },
+    {
+     "id": "walls",
+     "says": "The ant can rebuild infinitely many different walls, lap after lap. In two families of walls, two short pieces follow each other in any order, and every lap copies the order.",
+     "by": [
+      "aether"
+     ],
+     "when": "2026-12-25",
+     "how": "lean",
+     "links": [
+      [
+       "Lean proof",
+       "https://github.com/Aether-254/langtonsant/blob/16fa61424ab47da054113529a3523a26758ece2d/DataWalls.lean"
+      ],
+      [
+       "What is proved",
+       "https://github.com/Aether-254/langtonsant/tree/16fa61424ab47da054113529a3523a26758ece2d/research/spiral-walls/data-walls-lean"
+      ],
+      [
+       "The search",
+       "https://github.com/Aether-254/langtonsant/tree/16fa61424ab47da054113529a3523a26758ece2d/research/spiral-walls/forward"
+      ],
+      [
+       "The open question",
+       "#open-walls"
+      ]
+     ],
+     "note": "The proof is about walls without end. No finite start is known whose spiral has one of these new walls. In one of the two families the pieces change places on every lap, so the order is back after two laps. Twelve walls look the same after every lap and have at most 48 steps in a period. Six of them are new. That there are no others is the result of a program, and a search of our own finds the same twelve. All twelve pass our check, and so does every order of up to twelve pieces. We have read the Lean statements, but not built the proof."
     },
     {
      "id": "memory",
@@ -167,15 +243,103 @@
        "https://github.com/nasqret/langton/issues/1#issuecomment-8040228317"
       ],
       [
-       "The proof it builds on",
-       "https://github.com/blueprint202609/langton-ant-19"
+       "Rebuilt by Kenichi Osaki",
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8054881424"
       ],
       [
-       "The other kind, by Aether-254",
+       "The proof it builds on",
+       "https://github.com/blueprint202609/langton-ant-19"
+      ]
+     ],
+     "note": "Aether-254 and Kenichi Osaki each built the Lean proof again and confirm it. It builds on the Lean proof for the 19-square spiral by blueprint202609, which is based on offroad-ant's. In our own simulation all 16 patterns last for 40 million steps."
+    },
+    {
+     "id": "copied",
+     "says": "A spiral can carry any row of bits in its wall for ever, as marks that every later lap copies. The bits can be written during a run, all at once. Let the ant run from Peiyuan Cai's 12 squares, and at one step flip three squares for every bit that is 1. The ant never builds a highway.",
+     "by": [
+      "aether"
+     ],
+     "when": "2026-12-25",
+     "how": "lean",
+     "links": [
+      [
+       "Lean proof",
+       "https://github.com/Aether-254/langtonsant/blob/16fa61424ab47da054113529a3523a26758ece2d/WallWrite.lean"
+      ],
+      [
+       "What is proved",
+       "https://github.com/Aether-254/langtonsant/tree/16fa61424ab47da054113529a3523a26758ece2d/research/spiral-joints/wall-write-lean"
+      ],
+      [
+       "Finite starts with the bits inside",
+       "https://github.com/Aether-254/langtonsant/blob/16fa61424ab47da054113529a3523a26758ece2d/WallMemoryFinite.lean"
+      ],
+      [
+       "How the marks were found",
        "https://github.com/Aether-254/langtonsant/tree/main/research/spiral-joints"
       ]
      ],
-     "note": "Aether-254 built the Lean proof again and confirms it. It builds on the Lean proof for the 19-square spiral by blueprint202609, which is based on offroad-ant's. In our own simulation all 16 patterns last for 40 million steps. Aether-254 found another kind of mark in simulations. Every later lap copies it into the new wall."
+     "note": "The step depends only on the number of bits, for one bit it is step 85,793. Three other flips clear a bit, and four flips bring back the clean wall. All flips come from outside. In our own simulation all rows of one, two and three bits were still there 20 laps later, and clearing worked too. The first proof, of 24 December, was about finite starts that already contain the bits. Maren Ellwood then proved it for marks made during a run in another spiral, first for single ones and now also for three at once. We have read the Lean statements, but not built the proofs."
+    },
+    {
+     "id": "written",
+     "says": "A mark that every later lap copies into the new wall can be made during a run. Flip three squares in a wall of the 19-square spiral after 1,200,000 steps. After every two laps the mark is back, four squares farther out, for ever.",
+     "by": [
+      "ellwood"
+     ],
+     "when": "2026-12-25",
+     "how": "lean",
+     "links": [
+      [
+       "Lean proof",
+       "https://github.com/hggy6frdch-hue/langton-wall-memory/blob/45404c7b56dc1b4c7f6449483cb4ac819b8fb3e2/lean/V211CopyClosure.lean"
+      ],
+      [
+       "Second example",
+       "https://github.com/hggy6frdch-hue/langton-wall-memory/blob/45404c7b56dc1b4c7f6449483cb4ac819b8fb3e2/lean/V213CopyClosure.lean"
+      ],
+      [
+       "All examples, sections 7 to 13",
+       "https://github.com/hggy6frdch-hue/langton-wall-memory/blob/b5339b3f27adf63b089396ef7b91b6d137b95035/README.md#7-copy-type-joint-permanence-for-one-instance-class-b-external-dependency-annotated"
+      ],
+      [
+       "The first example, by Aether-254",
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8039292467"
+      ],
+      [
+       "Rebuilt by Kenichi Osaki",
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8054881424"
+      ],
+      [
+       "The third proof rebuilt",
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8055673868"
+      ]
+     ],
+     "note": "Aether-254 found this kind of mark and gave the first example, Maren Ellwood proved it. There are proofs for 24 single marks now: 18 in the west wall, five in the north wall and one in the east wall. Another proof is about three marks at once in the west wall, 12 squares apart. Kenichi Osaki built three of the 25 proofs again and confirms them. In our own simulation all 25 examples hold for 56 million steps."
+    },
+    {
+     "id": "moving",
+     "says": "A mark can also move along the wall of a spiral for ever. After every two laps it is four squares farther along, in the direction in which the ant runs. A start with 564 black squares carries such a mark.",
+     "by": [
+      "aether"
+     ],
+     "when": "2026-12-25",
+     "how": "lean",
+     "links": [
+      [
+       "Lean proof",
+       "https://github.com/Aether-254/langtonsant/blob/16fa61424ab47da054113529a3523a26758ece2d/MovingJointFinite.lean"
+      ],
+      [
+       "What is proved",
+       "https://github.com/Aether-254/langtonsant/tree/16fa61424ab47da054113529a3523a26758ece2d/research/spiral-joints/moving-joint-lean"
+      ],
+      [
+       "How it was found",
+       "https://github.com/Aether-254/langtonsant/tree/16fa61424ab47da054113529a3523a26758ece2d/research/spiral-joints/corners/multi_lap"
+      ]
+     ],
+     "note": "The mark takes 62 and 134 steps in turn, and behind it the wall is one row lower. Its distance to the next corner stays the same, so this spiral is still regular and never builds a highway. We built the start again from the turns of the laps, and a program of our own ran it for 80 laps as described. We have read the Lean statement, but not built the proof."
     },
     {
      "id": "squares",
@@ -317,7 +481,7 @@
     },
     {
      "id": "six",
-     "says": "Up to six black squares in the 11 × 11 square around the ant, which is 4,050,906,850 patterns.",
+     "says": "Up to six black squares in the 11 × 11 square around the ant, after at most 312,896 steps. These are 4,050,906,850 patterns.",
      "by": [
       "tomarigi"
      ],
@@ -325,10 +489,59 @@
      "how": "program",
      "links": [
       [
-       "Note and programs",
+       "Note",
+       "https://doi.org/10.5281/zenodo.25009120"
+      ],
+      [
+       "Programs and tables",
        "https://github.com/To-marigi/langtons-ant-highway"
+      ],
+      [
+       "What was run",
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8054887165"
       ]
-     ]
+     ],
+     "note": "The slowest start has six squares. The note gives 312,897 for it, because it numbers the step at which the pattern begins, and we count the moves before. Our own program confirms this start and has run all 295,362 starts with up to three squares again. The note has not been refereed."
+    },
+    {
+     "id": "seven",
+     "says": "Up to seven black squares in the 9 × 9 square around the ant, after at most 374,658 steps. These are 3,829,130,794 patterns.",
+     "by": [
+      "tomarigi"
+     ],
+     "when": "2026-12-25",
+     "how": "program",
+     "links": [
+      [
+       "What was run",
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8067856279"
+      ],
+      [
+       "Result and programs",
+       "https://github.com/To-marigi/langtons-ant-highway/tree/d567f655535842dac2e787e9cc6df40e816a69d9/box9_k7"
+      ],
+      [
+       "The plan, in Japanese",
+       "https://github.com/To-marigi/langtons-ant-highway/blob/d567f655535842dac2e787e9cc6df40e816a69d9/PREREG_box9_k7.md"
+      ]
+     ],
+     "note": "New are the 3,477,216,600 patterns with exactly seven squares. The slowest start is one of them. Our own program confirms it, and also ran three million of the others, chosen at random. Nobody has repeated the whole count yet, and it has not been refereed."
+    },
+    {
+     "id": "around",
+     "says": "Up to four black squares in the 21 × 21 square around the ant, after at most 353,829 steps. These are 1,568,894,692 patterns.",
+     "by": [
+      "boersma"
+     ],
+     "when": "2026-12-24",
+     "how": "program",
+     "links": [
+      [
+       "Report and program",
+       "https://github.com/oliverboersma/langtons-ant-4x4/tree/main/near"
+      ]
+     ],
+     "note": "Our own program finds the same numbers for the nine slow starts that the report lists. Neither this result nor the one for six squares contains the other."
     },
     {
      "id": "4x4",
@@ -518,7 +731,7 @@
     },
     {
      "id": "138",
-     "says": "A finite start cannot end on any other highway that repeats in fewer than 138 steps.",
+     "says": "A finite start cannot end on any other highway that repeats in fewer than 140 steps.",
      "by": [
       "aether"
      ],
@@ -526,10 +739,19 @@
      "how": "lean",
      "links": [
       [
-       "Lean proof",
+       "Lean proof, below 138 steps",
        "https://github.com/Aether-254/langtonsant/tree/main/artifact/dot-2026-12-12-period-137"
+      ],
+      [
+       "Lean proof, 138 and 139 steps",
+       "https://github.com/Aether-254/langtonsant/tree/main/artifact/dot-2026-12-12-halo-150-roster"
+      ],
+      [
+       "Where the number comes from",
+       "https://github.com/Aether-254/langtonsant/tree/16fa61424ab47da054113529a3523a26758ece2d/research/period-138"
       ]
-     ]
+     ],
+     "note": "The bound comes from two Lean theorems together. The first leaves only the known highway below 138 steps. The second leaves only 104, 136, 140, 144 and 148 steps below 150. We have read both statements, but not built the proofs."
     },
     {
      "id": "even",

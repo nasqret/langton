@@ -11,6 +11,10 @@ x grows to the east, y to the north, heading 0 is north, 1 east, 2 south, 3 west
 already made. It may be later than the first step of the highway. The shift is the way that the ant goes
 in 104 moves.
 
+The first step is the least T from which three things repeat: the square (one shift further), the direction in
+which the ant arrives, and the colour that it finds. The square alone repeats one move earlier. So some programs
+say 9976 for the empty grid where this one says 9977.
+
 Why a finite check is enough. Call the 104 moves after step T + 104 m lap m, and R the squares that lap 0
 visits, so lap m visits R + m * shift if all laps have the same turns. The check runs laps until two
 things are true:

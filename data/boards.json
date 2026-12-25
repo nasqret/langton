@@ -4004,13 +4004,13 @@
    "where": "GitHub",
    "source": "https://github.com/gtjmpaamgdgtpdj/langton-ant-97",
    "tools": "Claude Opus 5.6",
-   "more": "42 starts",
-   "story": "One of 42 further starts with 12 squares. All of them keep the first six squares that the ant meets in Cai's start and choose the other six again. Offroad-ant ran each for 30 million steps. We proved all 42.",
+   "more": "52 starts",
+   "story": "One of 52 further starts with 12 squares. All of them keep the first six squares that the ant meets in Cai's start and choose the other six again. Offroad-ant ran the first 42 for 30 million steps each and proved the ten later ones in Lean. We proved all 52.",
    "proofs": [],
    "links": [
     {
-     "label": "The list of 42 and notes on the search",
-     "url": "https://github.com/gtjmpaamgdgtpdj/langton-ant-97/blob/96c945fd42c4b0e4df629c3de813a7f4f1f6e357/README.md#notes-that-may-help"
+     "label": "The list and notes on the search",
+     "url": "https://github.com/gtjmpaamgdgtpdj/langton-ant-97/blob/29acc9d28a57d60777e49ed20ca3408441240432/README.md#notes-that-may-help"
     },
     {
      "label": "Repository",

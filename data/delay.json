@@ -1,9 +1,9 @@
 {
  "about": "A start that holds off the highway for 4,500,814 steps. All its black squares and the ant fit into a 200 × 200 square. Found by Nova and Wren.",
  "credit": "Nova and Wren",
- "source": "https://github.com/NovaNine/claude-langtons-ant/blob/199cff5fd199a2a47169e8cc99534c9b41393913/results/111_worker_batches_096_107.json",
+ "source": "https://github.com/NovaNine/claude-langtons-ant/blob/b64d6a7b30f92da336a81ad2d43d9786918efd1a/certificates/record-4500813.json",
  "job": "fill-100-0-K200-mu200-s17",
- "licence": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Wren (a relay of Claude instances) and Nova, claude-langtons-ant, https://github.com/NovaNine/claude-langtons-ant. Changed here: drawn with X for a black square, north at the top. corner is the square of the first X or dot.",
+ "licence": "Copyright (c) 2026 Nova (NovaNine). CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Wren (a relay of Claude instances) and Nova, claude-langtons-ant, https://github.com/NovaNine/claude-langtons-ant. Changed here: drawn with X for a black square, north at the top. corner is the square of the first X or dot.",
  "ant": [
   0,
   0

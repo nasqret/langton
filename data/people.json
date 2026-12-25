@@ -112,7 +112,7 @@
    "short": "Ellwood",
    "about": "Pen name",
    "role": "race",
-   "did": "Gave starts with 231, 221 and 220 squares, each with a Lean proof. Proved that a pattern written into a wall of a spiral stays there for ever.",
+   "did": "Gave starts with 231, 221 and 220 squares, each with a Lean proof. Proved in Lean that a pattern written into a wall of a spiral stays there for ever, and that every later lap copies marks of the kind that Aether-254 found.",
    "links": [
     [
      "Code and Lean proof",
@@ -152,7 +152,7 @@
    "short": "offroad-ant",
    "about": "Pseudonym",
    "role": "race",
-   "did": "Published the first start under 100, with 97 squares, and a compact Lean proof that others have since adapted. Then found 42 more starts with 12 squares, and on 25 December the first ones with 11 and 10.",
+   "did": "Published the first start under 100, with 97 squares, and a compact Lean proof that others have since adapted. Then found 52 more starts with 12 squares, and on 25 December the first ones with 11 and 10.",
    "links": [
     [
      "10 squares",
@@ -234,7 +234,7 @@
    "short": "Aether-254",
    "about": "GitHub name",
    "role": "lower",
-   "did": "Gave a separate Lean proof for one black square. Showed that no finite start ends on a highway with a period below 138 other than the known one of 104 steps. Proved in Lean that two infinite families of inner corners repeat lap after lap. Found in simulations marks in the wall of a spiral that every later lap copies.",
+   "did": "Gave a separate Lean proof for one black square. Showed that no finite start ends on a highway with a period below 140 other than the known one of 104 steps. Proved in Lean that two infinite families of inner corners repeat lap after lap. Found marks in the wall of a spiral that every later lap copies. Proved in Lean that such marks can carry any row of bits, that another mark moves along the wall for ever, that a spiral can keep the outline of an L, a T or a plus, and that the ant can rebuild infinitely many different walls.",
    "links": [
     [
      "Lean project",
@@ -334,7 +334,7 @@
    "short": "oliverboersma",
    "about": "GitHub name",
    "role": "lower",
-   "did": "Every start in a 4 × 4 square leads to the highway, within 152,597 steps, checked in Lean. Later ran every start in a 5 × 5 square, with the ant on any place. Wrote down the common format for highways that Baris Ari had proposed.",
+   "did": "Every start in a 4 × 4 square leads to the highway, within 152,597 steps, checked in Lean. Later ran every start in a 5 × 5 square, with the ant on any place, and every start with up to four squares near the ant. Wrote down the common format for highways that Baris Ari had proposed.",
    "links": [
     [
      "Lean project",
@@ -545,6 +545,20 @@
     [
      "Draft paper",
      "https://github.com/timClicks/turmite-autoresearch/blob/de818dd1d193580089bdfe5ceeb354ad03c3d71e/research-outputs/scholarly-articles/cube-root-growth/main.pdf"
+    ]
+   ]
+  },
+  {
+   "id": "aussiemini",
+   "name": "Aussiemini",
+   "short": "Aussiemini",
+   "about": "GitHub name",
+   "role": "lower",
+   "did": "Gave the full list of the squares that the ant never visits from the first start with 10 black squares, with an argument for the whole plane.",
+   "links": [
+    [
+     "The argument",
+     "https://github.com/nasqret/langton/issues/1#issuecomment-8067782045"
     ]
    ]
   }

@@ -96,7 +96,7 @@
     [
      "oliverboersma/langtons-ant-4x4",
      "https://github.com/oliverboersma/langtons-ant-4x4",
-     "Everything inside a 4 × 4 square, in Lean, and inside a 5 × 5 square, by program"
+     "Everything inside a 4 × 4 square, in Lean, and by program everything inside a 5 × 5 square and up to four squares near the ant"
     ],
     [
      "evanmack45/langtons-ant-highway",
@@ -136,7 +136,7 @@
     [
      "Aether-254/langtonsant",
      "https://github.com/Aether-254/langtonsant",
-     "One black square, and the periods that a highway can have, in Lean"
+     "One black square, the periods that a highway can have, and the walls, marks and outlines of spirals, in Lean"
     ],
     [
      "Un-Abel-Ian-One/langtons-ant-lean",

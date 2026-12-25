@@ -4,7 +4,7 @@
   {
    "id": "smallest",
    "question": "How few black squares can avoid the highway?",
-   "known": "The smallest known start has {best}. Every number from 10 up works. With up to three black squares the ant always reaches the highway. So the answer is between 4 and {best}. Cai's 12 cannot be shortened by taking two squares away and adding one. Taking three away and adding two is open in general. Baris Ari proved for two large groups of such starts that they all reach the highway.",
+   "known": "The smallest known start has {best}. Every number from 10 up works. With up to three black squares the ant always reaches the highway. So the answer is between 4 and {best}. Cai's 12 cannot be shortened by taking two squares away and adding one. Taking three away and adding two is open in general. Baris Ari proved for two large groups of such starts that they all reach the highway. For 51 starts with 12 squares, Aether-254 took two squares away and added one on the way of the ant, and always came to the highway. Our own program confirms it. The starts with 11 and 10 squares are not near these, they share at most three squares with any of them.",
    "settle": "A start with {below} or fewer, or a proof that there is none.",
    "links": [
     [
@@ -22,15 +22,27 @@
     [
      "Three away, two added, by Baris Ari",
      "#proved-near12two"
+    ],
+    [
+     "Near the known starts, by Aether-254",
+     "https://github.com/Aether-254/langtonsant/tree/main/research/small-starts"
     ]
+   ],
+   "working": [
+    "ellwood",
+    "barislabs"
    ]
   },
   {
    "id": "four",
    "question": "Do four black squares always lead to the highway?",
-   "known": "Three do. If the ant never reads one of the four, that square can be dropped, so only starts that use all four are left.",
+   "known": "Three do. If the ant never reads one of the four, that square can be dropped, so only starts that use all four are left. In the 21 × 21 square around the ant there is no exception.",
    "settle": "A proof for every position, or one start with four squares that avoids the highway.",
    "links": [
+    [
+     "Four squares near the ant",
+     "#proved-around"
+    ],
     [
      "What remains, in Chinese",
      "https://github.com/Mutsu-Saki-841/Langton-Highway/blob/main/guide/open-problems.md"
@@ -41,29 +53,44 @@
   {
    "id": "second",
    "question": "Is there a second highway?",
-   "known": "It would repeat after an even number of steps, at least 138, and gain a multiple of four black squares each time.",
+   "known": "It would repeat after an even number of steps, at least 140, and gain a multiple of four black squares each time. Aether-254 finds none below 162 steps. From 140 on this rests on programs that are not verified, and some of the cases from 156 on were run with only one of them.",
    "settle": "A finite start that ends in another repeating pattern, or a proof that the known highway is the only one.",
    "links": [
     [
-     "Periods below 138",
-     "https://github.com/Aether-254/langtonsant"
+     "Periods below 140",
+     "#proved-138"
+    ],
+    [
+     "The search below 162 steps, by Aether-254",
+     "https://github.com/Aether-254/langtonsant/tree/main/research/period-138"
     ],
     [
      "The shortest highway",
      "https://imfinn.github.io/langton-ant/shortest-highway/"
     ]
    ],
-   "asked": "aether"
+   "asked": "aether",
+   "working": [
+    "aether"
+   ]
   },
   {
    "id": "third",
    "question": "Highway, growing spiral, or something else?",
-   "known": "Every finite start whose fate is known ends in one of these two ways. In simulations, Aether-254 found marks in the wall of a spiral that every lap copies. Aether-254 now looks for marks that also move along the wall, and has found none so far. When a mark was carried into an inner corner, the ant ended on the highway in every trial. Another ant, RRRLL, always ends in neither, as Josh Miller has proved.",
+   "known": "Every finite start whose fate is known ends in one of these two ways. The wall of a spiral can carry marks that every lap copies, and even a mark that moves along the wall for ever. Aether-254 has proved both in Lean, and these spirals are still regular. When a moving mark ran into another mark, or a mark ran into an inner corner, the ant ended on the highway in every trial, as long as no other squares had been changed. Another ant, RRRLL, always ends in neither, as Josh Miller has proved.",
    "settle": "A finite start that provably ends in neither, or a proof that there is none.",
    "links": [
     [
      "Marks in the wall",
      "#proved-memory"
+    ],
+    [
+     "Marks that every lap copies",
+     "#proved-copied"
+    ],
+    [
+     "A mark that moves",
+     "#proved-moving"
     ],
     [
      "Marks and inner corners, by Aether-254",
@@ -82,7 +109,10 @@
      "#proved-sweeper"
     ]
    ],
-   "asked": "aether"
+   "asked": "aether",
+   "working": [
+    "aether"
+   ]
   },
   {
    "id": "rare",
@@ -147,12 +177,19 @@
      "https://github.com/NovaNine/claude-langtons-ant"
     ],
     [
-     "The start, in their repository",
-     "https://github.com/NovaNine/claude-langtons-ant/blob/199cff5fd199a2a47169e8cc99534c9b41393913/results/111_worker_batches_096_107.json"
+     "The start as a file, by Wren",
+     "https://github.com/NovaNine/claude-langtons-ant/blob/b64d6a7b30f92da336a81ad2d43d9786918efd1a/certificates/record-4500813.json"
+    ],
+    [
+     "Licence of the start, CC BY 4.0",
+     "https://creativecommons.org/licenses/by/4.0/"
     ]
    ],
    "asked": "nova",
-   "watch": "data/delay.json"
+   "watch": "data/delay.json",
+   "working": [
+    "nova"
+   ]
   },
   {
    "id": "stay",
@@ -178,6 +215,10 @@
      "https://syntaxdavi.github.io/langtons-ant-spirals/"
     ],
     [
+     "An L, a T and a plus, in Lean",
+     "#proved-notch"
+    ],
+    [
      "Inner corners by Aether-254",
      "#proved-corners"
     ],
@@ -194,11 +235,19 @@
   {
    "id": "walls",
    "question": "Is there a spiral with another kind of wall?",
-   "known": "In every known spiral the ant runs along the wall on a highway of its own: 4 squares in 32 steps, 4.6 times as fast as the highway of 104 steps. Among small walls, our programs found five more that the ant can rebuild lap after lap. The simplest is a single black line. A spiral also needs corners that are rebuilt, and for these five walls no such corner is known.",
+   "known": "In every known spiral the ant runs along the wall on a highway of its own: 4 squares in 32 steps, 4.6 times as fast as the highway of 104 steps. But the ant can rebuild infinitely many other walls lap after lap. The simplest is a single black line. Our programs had found five, and Aether-254 has now found six more and two whole families. A spiral also needs corners that are rebuilt, and for none of these other walls is a corner known that points outwards.",
    "settle": "A finite start whose spiral has another wall.",
    "links": [
     [
-     "The six walls, with a check",
+     "Infinitely many walls, by Aether-254",
+     "#proved-walls"
+    ],
+    [
+     "The search for corners, by Aether-254",
+     "https://github.com/Aether-254/langtonsant/tree/main/research/spiral-walls"
+    ],
+    [
+     "Twelve walls, with a check",
      "https://github.com/nasqret/langton/blob/main/tools/walls.py"
     ],
     [
