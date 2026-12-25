@@ -234,7 +234,7 @@
    "short": "Aether-254",
    "about": "GitHub name",
    "role": "lower",
-   "did": "Gave a separate Lean proof for one black square. Showed that no finite start ends on a highway with a period below 140 other than the known one of 104 steps. Proved in Lean that two infinite families of inner corners repeat lap after lap. Found marks in the wall of a spiral that every later lap copies. Proved in Lean that such marks can carry any row of bits, that another mark moves along the wall for ever, that a spiral can keep the outline of an L, a T or a plus, and that the ant can rebuild infinitely many different walls.",
+   "did": "Gave a separate Lean proof for one black square. Showed that no finite start ends on a highway with a period below 140 other than the known one of 104 steps. Proved in Lean that two infinite families of inner corners repeat lap after lap. Found marks in the wall of a spiral that every later lap copies. Proved in Lean that such marks can carry any row of bits, that another mark moves along the wall for ever, that a spiral can keep the outline of an L, a T or a plus, that an inner corner can use up as many marks as you like, and that the ant can rebuild infinitely many different walls.",
    "links": [
     [
      "Lean project",
@@ -280,11 +280,15 @@
    "short": "Osaki",
    "about": "To-marigi on GitHub",
    "role": "lower",
-   "did": "Checked more than four billion small patterns by computer. All lead to the highway. Proved the same for every vertical line of black squares and for many starts with squares far apart.",
+   "did": "Checked more than 100 billion small patterns by computer, with a fast program for graphics cards that everybody can use. All lead to the highway. Proved the same for every vertical line of black squares and for many starts with squares far apart.",
    "links": [
     [
      "Census and programs",
      "https://github.com/To-marigi/langtons-ant-highway"
+    ],
+    [
+     "Program for first exits",
+     "https://github.com/To-marigi/langton-exit-checker"
     ],
     [
      "Paper on lines",

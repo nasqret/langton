@@ -330,7 +330,7 @@ def road(rows, boards, people):
             f"<p>Nobody has published a start with 4 to {best - 1} black squares that avoids the highway, or a proof that there is none. "
             f"Find one and the place carries your name.</p>"
             f"<p>Two hints: it does not fit into a 4 × 4 square together with the ant ({link(people['boersma']['links'][0][1], 'proof')}). "
-            f"With six squares or fewer, it does not fit into the 11 × 11 box around the ant ({link(people['tomarigi']['links'][0][1], 'proof')}).</p>"
+            f"With six squares or fewer, it does not fit into the 13 × 13 box around the ant ({link(people['tomarigi']['links'][0][1], 'computer count')}).</p>"
             f'<p class="row"><a class="go" href="#check">Check your start</a><a class="go" href="{REPO}/issues/new">Send it to us on GitHub</a>'
             f'<a class="go" href="{THREAD}">Talk to the others</a></p></div></div>\n'
             f'  <ol class="slots near" style="--n:{wide}">{near}</ol>')

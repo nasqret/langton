@@ -342,6 +342,34 @@
      "note": "The mark takes 62 and 134 steps in turn, and behind it the wall is one row lower. Its distance to the next corner stays the same, so this spiral is still regular and never builds a highway. We built the start again from the turns of the laps, and a program of our own ran it for 80 laps as described. We have read the Lean statement, but not built the proof."
     },
     {
+     "id": "used",
+     "says": "An inner corner can use up marks in the wall of a spiral, if four extra black squares for each pair of marks lie outside in advance. For every number of pairs from three upwards there is a finite start that uses up all of them, one pair every 32 laps. After the last pair its spiral is regular for ever, so the ant never builds a highway.",
+     "by": [
+      "aether"
+     ],
+     "when": "2026-12-25",
+     "how": "lean",
+     "links": [
+      [
+       "Lean proof",
+       "https://github.com/Aether-254/langtonsant/blob/main/JointChain.lean"
+      ],
+      [
+       "Notes",
+       "https://github.com/Aether-254/langtonsant/blob/main/research/spiral-joints/corners/buried/README.md"
+      ],
+      [
+       "Finished examples",
+       "https://github.com/Aether-254/langtonsant/tree/main/research/spiral-joints/corners/buried/closed_spirals"
+      ],
+      [
+       "The open question",
+       "#open-third"
+      ]
+     ],
+     "note": "The first mark of a pair changes the corner, and the second one changes it back. An example with two pairs ends on the highway if the extra squares are left out, and also if the marks are left out. We built the starts with three, four, five and eight pairs again from their definition. They have 2,678 to 4,973 black squares. A plain ant makes all the turns of the theorem, for up to 12.7 million steps, and our own checker confirms that none of these starts ever builds a highway. We have read the Lean statement, but not built the proof."
+    },
+    {
      "id": "squares",
      "says": "There are infinitely many square spirals. Each corner of the first one can be stretched, 30 steps at a time.",
      "by": [
@@ -481,27 +509,35 @@
     },
     {
      "id": "six",
-     "says": "Up to six black squares in the 11 × 11 square around the ant, after at most 312,896 steps. These are 4,050,906,850 patterns.",
+     "says": "Up to six black squares in the 13 × 13 square around the ant, after at most 422,491 steps. These are 30,697,042,546 patterns.",
      "by": [
       "tomarigi"
      ],
-     "when": "2026-12-09",
+     "when": "2026-12-25",
      "how": "program",
      "links": [
       [
-       "Note",
+       "What was run",
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8070265941"
+      ],
+      [
+       "Results",
+       "https://github.com/To-marigi/langtons-ant-highway/tree/main/box13_k6"
+      ],
+      [
+       "The plan, in Japanese",
+       "https://github.com/To-marigi/langtons-ant-highway/blob/c3c69dba240376c7e58ee01eaa79622bd23aa1bc/PREREG_box13_k6.md"
+      ],
+      [
+       "The first count, 11 × 11",
        "https://doi.org/10.5281/zenodo.25009120"
       ],
       [
-       "Programs and tables",
-       "https://github.com/To-marigi/langtons-ant-highway"
-      ],
-      [
-       "What was run",
+       "What was run then",
        "https://github.com/nasqret/langton/issues/1#issuecomment-8054887165"
       ]
      ],
-     "note": "The slowest start has six squares. The note gives 312,897 for it, because it numbers the step at which the pattern begins, and we count the moves before. Our own program confirms this start and has run all 295,362 starts with up to three squares again. The note has not been refereed."
+     "note": "The slowest start has six squares. Our own program confirms it, and gets the same numbers for all 33,599,736 starts with up to four squares. It also ran three million of the others, chosen at random. Nobody has repeated the whole count yet, and it has not been refereed. The first count, of 9 December, was about the 11 × 11 square: 4,050,906,850 patterns, after at most 312,896 steps. Its note gives 312,897, because it numbers the step at which the pattern begins, and we count the moves before."
     },
     {
      "id": "seven",
@@ -598,6 +634,34 @@
       ]
      ],
      "note": "whosedreams published the first on 21 October, Mira the second on 26 November 2026. The longest delay is 385,888 steps."
+    },
+    {
+     "id": "exits",
+     "says": "The ant has just left a 6 × 6 square upwards, through the left end of the top row. Whatever pattern the square then holds, the highway begins after at most 432,430 more steps. These are 68,719,476,736 patterns.",
+     "by": [
+      "tomarigi"
+     ],
+     "when": "2026-12-25",
+     "how": "program",
+     "links": [
+      [
+       "What was run",
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8069326316"
+      ],
+      [
+       "The program",
+       "https://github.com/To-marigi/langton-exit-checker"
+      ],
+      [
+       "Results",
+       "https://github.com/To-marigi/langton-exit-checker/tree/main/evidence"
+      ],
+      [
+       "The open question",
+       "#open-box6"
+      ]
+     ],
+     "note": "The top row has six places where the ant can leave, and this is the first. The other three sides are the same, only turned. So the other five places would settle the whole 6 × 6 square, with the ant anywhere inside. It was oliverboersma's idea, for the 5 × 5 square, that first exits are enough. Our own program confirms the slowest pattern, and ran a million others, chosen at random. Nobody has repeated the whole count yet, and it has not been refereed."
     },
     {
      "id": "bars",

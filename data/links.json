@@ -91,7 +91,12 @@
     [
      "To-marigi/langtons-ant-highway",
      "https://github.com/To-marigi/langtons-ant-highway",
-     "Up to six black squares in the 11 × 11 box around the ant"
+     "Up to six black squares in the 13 × 13 box around the ant, and up to seven in the 9 × 9 box"
+    ],
+    [
+     "To-marigi/langton-exit-checker",
+     "https://github.com/To-marigi/langton-exit-checker",
+     "A program for NVIDIA graphics cards that runs all patterns of a square from the ant's first exit. Code MIT, data CC BY 4.0"
     ],
     [
      "oliverboersma/langtons-ant-4x4",

@@ -4,7 +4,7 @@
   {
    "id": "smallest",
    "question": "How few black squares can avoid the highway?",
-   "known": "The smallest known start has {best}. Every number from 10 up works. With up to three black squares the ant always reaches the highway. So the answer is between 4 and {best}. Cai's 12 cannot be shortened by taking two squares away and adding one. Taking three away and adding two is open in general. Baris Ari proved for two large groups of such starts that they all reach the highway. For 51 starts with 12 squares, Aether-254 took two squares away and added one on the way of the ant, and always came to the highway. Our own program confirms it. The starts with 11 and 10 squares are not near these, they share at most three squares with any of them.",
+   "known": "The smallest known start has {best}. Every number from 10 up works. With up to three black squares the ant always reaches the highway. So the answer is between 4 and {best}. If four, five or six squares are enough, one of them lies more than six squares away from the ant, along a row or a column. Kenichi Osaki ran all the other starts. Cai's 12 cannot be shortened by taking two squares away and adding one. Taking three away and adding two is open in general. Baris Ari proved for two large groups of such starts that they all reach the highway. For 51 starts with 12 squares, Aether-254 took two squares away and added one on the way of the ant, and always came to the highway. Our own program confirms it. The starts with 11 and 10 squares are not near these, they share at most three squares with any of them.",
    "settle": "A start with {below} or fewer, or a proof that there is none.",
    "links": [
     [
@@ -14,6 +14,10 @@
     [
      "The smallest starts",
      "#compare"
+    ],
+    [
+     "Up to six squares near the ant, by Kenichi Osaki",
+     "#proved-six"
     ],
     [
      "One square anywhere, by Baris Ari",
@@ -77,7 +81,7 @@
   {
    "id": "third",
    "question": "Highway, growing spiral, or something else?",
-   "known": "Every finite start whose fate is known ends in one of these two ways. The wall of a spiral can carry marks that every lap copies, and even a mark that moves along the wall for ever. Aether-254 has proved both in Lean, and these spirals are still regular. When a moving mark ran into another mark, or a mark ran into an inner corner, the ant ended on the highway in every trial, as long as no other squares had been changed. Another ant, RRRLL, always ends in neither, as Josh Miller has proved.",
+   "known": "Every finite start whose fate is known ends in one of these two ways. The wall of a spiral can carry marks that every lap copies, and even a mark that moves along the wall for ever. Aether-254 has proved both in Lean, and these spirals are still regular. When a moving mark ran into another mark, or a mark ran into an inner corner, the ant ended on the highway in every trial, as long as no other squares had been changed. With a few extra squares, laid out in advance, an inner corner can use up as many marks as you like, as Aether-254 has proved too. But a finite start holds only finitely many, and after the last one the spiral is regular. To go on like this for ever, the ant would have to make new marks and new squares by itself, and nobody knows how. Another ant, RRRLL, always ends in neither, as Josh Miller has proved.",
    "settle": "A finite start that provably ends in neither, or a proof that there is none.",
    "links": [
     [
@@ -91,6 +95,10 @@
     [
      "A mark that moves",
      "#proved-moving"
+    ],
+    [
+     "A corner that uses up marks",
+     "#proved-used"
     ],
     [
      "Marks and inner corners, by Aether-254",
@@ -137,8 +145,8 @@
   {
    "id": "box6",
    "question": "Do all starts in a 6 × 6 square lead to the highway?",
-   "known": "Yes for every 5 × 5 square, and for two places of the ant in the 6 × 6 square. For all places together it is enough to begin when the ant leaves the square for the first time. That makes 6 × 2³⁶ runs, about 412 billion.",
-   "settle": "A run of all these starts, or one that avoids the highway.",
+   "known": "Yes for every 5 × 5 square, and for two places of the ant in the 6 × 6 square. For all places together it is enough to begin when the ant leaves the square for the first time. There are six places where it can leave, and each of them means 2³⁶ runs, about 412 billion in all. Kenichi Osaki has finished one of the six, and every run reached the highway.",
+   "settle": "Runs for the other five places, or a start that avoids the highway.",
    "links": [
     [
      "The 5 × 5 square",
@@ -149,6 +157,14 @@
      "#proved-box6"
     ],
     [
+     "One of the six places, by Kenichi Osaki",
+     "#proved-exits"
+    ],
+    [
+     "The program, for NVIDIA graphics cards",
+     "https://github.com/To-marigi/langton-exit-checker"
+    ],
+    [
      "Why first exits are enough",
      "https://github.com/oliverboersma/langtons-ant-4x4/blob/main/box5/README.md"
     ]
@@ -157,7 +173,7 @@
   {
    "id": "delay",
    "question": "How long can the highway be held off?",
-   "known": "In a 4 × 4 square exactly 152,597 steps, in a 5 × 5 square exactly 351,374. For every N ≥ 26 some start in an N × N square needs at least (N − 25)³/10. A search by Nova and Wren in a 200 × 200 square found one with 19,802 black squares that needs 4,500,814. They write 4,500,813, because the squares alone repeat one step earlier. Our own programs confirm it.",
+   "known": "In a 4 × 4 square exactly 152,597 steps, in a 5 × 5 square exactly 351,374. With up to six black squares in the 13 × 13 square around the ant it is exactly 422,491. For every N ≥ 26 some start in an N × N square needs at least (N − 25)³/10. A search by Nova and Wren in a 200 × 200 square found one with 19,802 black squares that needs 4,500,814. They write 4,500,813, because the squares alone repeat one step earlier. Our own programs confirm it.",
    "settle": "An upper bound for the starts in an N × N square that do reach the highway. We know of none.",
    "links": [
     [
@@ -167,6 +183,10 @@
     [
      "5 × 5",
      "#proved-five"
+    ],
+    [
+     "Up to six squares",
+     "#proved-six"
     ],
     [
      "Cubic delays",

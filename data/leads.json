@@ -1,11 +1,19 @@
 {
  "leads": [
   {
+   "url": "https://github.com/To-marigi/langton-exit-checker",
+   "title": "To-marigi/langton-exit-checker",
+   "source": "GitHub repositories",
+   "seen": "2026-12-25T16:01:17Z",
+   "status": "reviewed",
+   "best": null
+  },
+  {
    "url": "https://github.com/blueprint202609/langton-ant-19",
    "title": "blueprint202609/langton-ant-19",
    "source": "GitHub repositories",
    "seen": "2026-12-25T15:58:41Z",
-   "status": "new",
+   "status": "reviewed",
    "best": 19,
    "changed": "2026-12-25T15:34:49Z"
   },
@@ -14,7 +22,7 @@
    "title": "Aether-254/langtonsant",
    "source": "GitHub repositories",
    "seen": "2026-12-25T15:58:41Z",
-   "status": "new",
+   "status": "reviewed",
    "best": 12,
    "changed": "2026-12-25T15:42:05Z"
   },
@@ -23,7 +31,7 @@
    "title": "Answer by To-marigi in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-25T15:58:41Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null,
    "mentions": 4
   },
@@ -32,7 +40,7 @@
    "title": "Answer by Aether-254 in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-25T15:58:41Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -40,7 +48,7 @@
    "title": "Answer by To-marigi in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-25T15:58:41Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null,
    "mentions": 5
   },
