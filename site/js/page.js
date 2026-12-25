@@ -191,7 +191,7 @@ $('#speed').onchange = (e) => { viewer.rate = Number(e.target.value); };
 $('#fit').onclick = () => viewer.fit();
 $('#in').onclick = () => viewer.zoom(1.4);
 $('#out').onclick = () => viewer.zoom(1 / 1.4);
-scrub.oninput = () => { viewer.pause(); viewer.seek(scrub.value / 1000); };
+scrub.oninput = () => { const to = scrub.value / 1000; viewer.pause(); viewer.seek(to); };   // pause() moves the slider back
 $('#goto').onsubmit = (e) => {
   e.preventDefault();
   const n = Number($('#gotostep').value);
@@ -337,6 +337,23 @@ $('.thumbs').addEventListener('click', async (e) => {
   panel.scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' });
   if (!calm()) viewer.play();
 });
+
+// --- a start that takes long ---------------------------------------------------------
+
+for (const button of $$('[data-watch]')) {
+  button.onclick = async () => {
+    const d = await fetch(button.dataset.watch).then((r) => r.json());
+    const black = [], [left, top] = d.corner;
+    d.rows.forEach((r, j) => [...r].forEach((c, i) => { if (c === 'X') black.push([left + i, top - j]); }));
+    edit(false);
+    viewer.load({ black, ant: d.ant, heading: d.heading, edited: true }, d.T + 20000);
+    $('#shown').replaceChildren(Object.assign(document.createElement('b'), { textContent: `${num(black.length)} squares` }), ` ${d.credit}`);
+    verdict.hidden = false;
+    verdict.textContent = `The highway begins at step ${num(d.T)}.`;
+    toBoard();
+    if (!calm()) viewer.play();
+  };
+}
 
 // --- check a board of your own --------------------------------------------------------
 

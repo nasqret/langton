@@ -436,6 +436,26 @@
      "note": "So a start with 11 squares needs at least two that are not among Cai's, if the ant starts in the same place. We repeated the finite part, 577,170 boards, with a program of our own."
     },
     {
+     "id": "near12two",
+     "says": "Cai's 12 squares without any three of them, plus two new ones, if the ant meets the first new square at least 6,240 steps after the highway of the other nine has begun, and the second one within the next 104 steps.",
+     "by": [
+      "barislabs"
+     ],
+     "when": "2026-12-24",
+     "how": "program",
+     "links": [
+      [
+       "Proof and programs",
+       "https://github.com/barislabs/langtons-ant-highway-certificates/tree/main/window"
+      ],
+      [
+       "Another 43,560 families",
+       "https://github.com/barislabs/langtons-ant-highway-certificates/blob/main/pairs/README.md"
+      ]
+     ],
+     "note": "These are 130,460 infinite families. In each of them the two new squares move out along the highway together. Our own program finds the same number and ran every family at its four shortest distances, 521,840 boards in all."
+    },
+    {
      "id": "random",
      "says": "Most sparse random starts. Put R black squares at random into the square of radius R around the ant. As R grows, the chance of the highway stays above 93 percent.",
      "by": [
@@ -696,6 +716,47 @@
      "note": "In our own runs from 60 random starts it got about three squares farther each time the number of steps grew tenfold."
     },
     {
+     "id": "farther",
+     "says": "An ant whose rule has both right and left turns never stays in a bounded area, from any start, finite or not. Its greatest distance from the start grows at least as fast as the logarithm of the number of steps.",
+     "by": [
+      "josh"
+     ],
+     "when": "2026-12-24",
+     "how": "lean",
+     "links": [
+      [
+       "Lean proof",
+       "https://github.com/josh150/rrrll-finite-starts#the-lower-bound-for-every-rule"
+      ],
+      [
+       "For Langton's ant, by imfinn",
+       "#proved-stay"
+      ]
+     ],
+     "note": "RRRLL really is this slow, so one cannot say more for all rules. For Langton's ant itself, Hao Ke and imfinn had proved such bounds before."
+    },
+    {
+     "id": "count",
+     "says": "Take RRRLL on a grid with even sides that wraps around. Count all boards and ants that share the parity and the directions of travel of the empty start as equally likely. Then the chance that the ant circles a given corner point is proportional to a correlation in the Ising model of physics.",
+     "by": [
+      "rayhan",
+      "josh"
+     ],
+     "when": "2026-11-15",
+     "how": "lean",
+     "links": [
+      [
+       "Written proof, in slow-ants",
+       "https://github.com/rayhandestian/slow-ants/blob/main/docs/derivation.md#one-parity"
+      ],
+      [
+       "Lean proof, by Josh Miller",
+       "https://github.com/josh150/ant-ising-count"
+      ]
+     ],
+     "note": "slow-ants published this with a written proof, Josh Miller proved it in Lean on 24 December 2026. Both cover many more rules. Josh Miller also gives an exact test for whether a single ant agrees with the count. From the empty 4 × 4 grid RRRLL fails it: it circles its first corner point 31.9% of the time, and the count gives 28.1%. Our own program confirms these numbers."
+    },
+    {
      "id": "matched",
      "says": "Two ants can have the same statistics in their first four moves from a random start, and yet on the empty grid one builds a highway and the other always comes back.",
      "by": [
@@ -733,6 +794,50 @@
       ]
      ],
      "note": "Daniel Duncan had done the same for Langton's ant itself in November 2026."
+    },
+    {
+     "id": "sweeper",
+     "says": "From a suitable finite start the ant RLRLLL sweeps up and down columns that get longer for ever. After 108j² + 2,926j steps it is 9j squares west and 3j squares north of where it began, for every j.",
+     "by": [
+      "mcnamara"
+     ],
+     "when": "2026-10-23",
+     "how": "lean",
+     "links": [
+      [
+       "Lean proof",
+       "https://github.com/timClicks/turmite-autoresearch/blob/de818dd1d193580089bdfe5ceeb354ad03c3d71e/experiments/archive/2026-10-rlrlll-macro-transition/lean/PlaneForever.lean"
+      ],
+      [
+       "Its places, in Lean",
+       "https://github.com/timClicks/turmite-autoresearch/blob/de818dd1d193580089bdfe5ceeb354ad03c3d71e/experiments/active/2026-12-record-speed/scripts/RecordJoins.lean"
+      ],
+      [
+       "The story",
+       "https://timclicks.github.io/turmite-autoresearch/2026/10/23/proving-an-ant-never-stops/"
+      ]
+     ],
+     "note": "So it never builds a highway, and its distance grows like the square root of the number of steps. On the empty grid it comes to this sweep by itself, after 12.7 billion steps that look like chaos. Our own program confirms this."
+    },
+    {
+     "id": "late",
+     "says": "On the empty grid the ant LLRLRL builds a highway that repeats every 220 steps, but only after more than a billion steps.",
+     "by": [
+      "mcnamara"
+     ],
+     "when": "2026-12-05",
+     "how": "program",
+     "links": [
+      [
+       "The certificate",
+       "https://github.com/timClicks/turmite-autoresearch/blob/de818dd1d193580089bdfe5ceeb354ad03c3d71e/research-outputs/working-papers/llrlrl-blank-start/paper.md"
+      ],
+      [
+       "Second check, by Liam Welsh",
+       "https://github.com/lcww1/turmite-highway-atlas/blob/147e1e777d38cc9388c87bdc48cb22e107da1326/data/period-220/README.md"
+      ]
+     ],
+     "note": "The squares repeat from step 1,076,356,698, the directions one step later, and the colours from step 1,076,356,750. Our own program finds the same three steps and proves that the highway lasts."
     }
    ]
   }

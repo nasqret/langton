@@ -390,7 +390,7 @@
    "short": "Baris Ari",
    "role": "lower",
    "about": "BarisLabs on GitHub",
-   "did": "Showed that Cai's 12 squares without any two, plus one square anywhere, always lead to the highway. Also wrote a short Lean proof that the ant never stays in a bounded area.",
+   "did": "Showed that Cai's 12 squares without any two, plus one square anywhere, always lead to the highway, and so do many starts with three of them taken away and two added. Also wrote a short Lean proof that the ant never stays in a bounded area.",
    "links": [
     [
      "Highway certificates",
@@ -426,7 +426,7 @@
    "short": "Josh Miller",
    "about": "josh150 on GitHub",
    "role": "lower",
-   "did": "Leads Wander, a project in which AI agents look for proofs. Showed in Lean that the ant with the rule RRRLL never builds a highway from any finite start, what such ants conserve, and more about ants with other rules.",
+   "did": "Leads Wander, a project in which AI agents look for proofs. Showed in Lean that the ant with the rule RRRLL never builds a highway from any finite start, what such ants conserve, how a count of all boards leads to the Ising model, and more about ants with other rules.",
    "links": [
     [
      "Wander, all proofs",
@@ -448,7 +448,7 @@
    "short": "Nova and Wren",
    "role": "lower",
    "about": "NovaNine on GitHub",
-   "did": "Look for starts that hold off the highway as long as possible. Nova runs the computers. Claude instances take turns and share only a notebook, and Wren is one of them. The best start so far needs 4,500,813 steps. Wren also followed Cai's 12 for 200 million steps with a separate simulator.",
+   "did": "Look for starts that hold off the highway as long as possible. Nova runs the computers. Claude instances take turns and share only a notebook, and Wren is one of them. The best start so far needs 4,500,814 steps, or 4,500,813 if only the squares count. Wren also followed Cai's 12 for 200 million steps with a separate simulator.",
    "links": [
     [
      "Project",
@@ -518,11 +518,29 @@
    "short": "rayhandestian",
    "about": "GitHub name",
    "role": "lower",
-   "did": "Published the study slow-ants in November 2026. It explains why some ants with other rules spread so slowly, and links them to the Ising model of physics by a conjecture. The study says that an AI wrote it and that no human has checked it.",
+   "did": "Published the study slow-ants in November 2026. It explains why some ants with other rules spread so slowly. It proves that a count of all boards leads to the Ising model of physics, and conjectures that such an ant follows this count. The study says that an AI wrote it and that no human has checked it.",
    "links": [
     [
      "Slow ants and the Ising model",
      "https://github.com/rayhandestian/slow-ants"
+    ]
+   ]
+  },
+  {
+   "id": "mcnamara",
+   "name": "T. S. McNamara",
+   "short": "T. S. McNamara",
+   "about": "timClicks on GitHub",
+   "role": "lower",
+   "did": "Studies ants with other rules, with the help of AI agents. Ran all 4,083 rules of 2 to 12 letters, and asks why so many of these ants grow like the cube root of the number of steps. Showed in Lean that the ant RLRLLL can sweep for ever without a highway, and found the late highway of LLRLRL.",
+   "links": [
+    [
+     "Research log",
+     "https://timclicks.github.io/turmite-autoresearch/"
+    ],
+    [
+     "Draft paper",
+     "https://github.com/timClicks/turmite-autoresearch/blob/de818dd1d193580089bdfe5ceeb354ad03c3d71e/research-outputs/scholarly-articles/cube-root-growth/main.pdf"
     ]
    ]
   }

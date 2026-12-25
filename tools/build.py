@@ -508,7 +508,8 @@ def questions(boards, people):
         f'<article id="open-{e(q["id"])}"><h3>{e(q["question"])}</h3><dl><dt>Known</dt><dd>{e(q["known"])}</dd><dt>Would settle it</dt><dd>{e(q["settle"])}</dd></dl>'
         f'<p class="refs">{"".join(link(u, t) for t, u in q["links"])}'
         + (f'<span>Asked by {names([q["asked"]], people)}</span>' if "asked" in q else "")
-        + (f'<span>Working on it: {names(q["working"], people)}</span>' if "working" in q else "") + "</p></article>"
+        + (f'<span>Working on it: {names(q["working"], people)}</span>' if "working" in q else "")
+        + (f'<button type="button" data-watch="{e(q["watch"])}">Watch this start</button>' if "watch" in q else "") + "</p></article>"
         for q in data["open"])
     done = "".join(f'<li><b>{e(q["question"])}</b> {e(q["answer"])} {e(q["text"])} {since(q["when"])}. {link(q["link"][1], q["link"][0])}</li>' for q in data["settled"])
     asks += (f'<article class="invite"><h3>Your question</h3><p>What puzzles you about the ant? Do you know the answer to one of these questions, '
@@ -606,7 +607,7 @@ def write(out, private):
         {"about": "Starts from which Langton's ant never builds a highway: the first one and those with fewer than 100 black squares. "
                   "White: turn right. Black: turn left. x grows to the east, y to the north. Headings 0 to 3 are north, east, south, west.",
          "boards": listing}, ensure_ascii=False, indent=1) + "\n")
-    for name in ("race.json", "people.json", "links.json", "twelve.json", "firsts.json"):
+    for name in ("race.json", "people.json", "links.json", "twelve.json", "firsts.json", "delay.json"):
         shutil.copy(DATA / name, out / "data" / name)
     for name, data in (("results.json", proved(boards)), ("open.json", asked(boards))):
         (out / "data" / name).write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")

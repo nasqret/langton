@@ -4,7 +4,7 @@
   {
    "id": "smallest",
    "question": "How few black squares can avoid the highway?",
-   "known": "The smallest known start has {best}. Every number from 12 up works. With up to three black squares the ant always reaches the highway. So the answer is between 4 and {best}. Cai's 12 cannot be shortened by taking two squares away and adding one. Taking three away and adding two is open. Baris Ari proved that 43,560 families of such starts all reach the highway.",
+   "known": "The smallest known start has {best}. Every number from 12 up works. With up to three black squares the ant always reaches the highway. So the answer is between 4 and {best}. Cai's 12 cannot be shortened by taking two squares away and adding one. Taking three away and adding two is open in general. Baris Ari proved for two large groups of such starts that they all reach the highway.",
    "settle": "A start with {below} or fewer, or a proof that there is none.",
    "links": [
     [
@@ -20,8 +20,8 @@
      "#proved-near12"
     ],
     [
-     "Three away, two added",
-     "https://github.com/barislabs/langtons-ant-highway-certificates/blob/main/pairs/README.md"
+     "Three away, two added, by Baris Ari",
+     "#proved-near12two"
     ]
    ]
   },
@@ -76,6 +76,10 @@
     [
      "The ant RRRLL",
      "#proved-rrrll-finite"
+    ],
+    [
+     "The ant RLRLLL",
+     "#proved-sweeper"
     ]
    ],
    "asked": "aether"
@@ -123,12 +127,16 @@
   {
    "id": "delay",
    "question": "How long can the highway be held off?",
-   "known": "In a 4 × 4 square exactly 152,597 steps. For every N ≥ 26 some start in an N × N square needs at least (N − 25)³/10. A search by Nova and Wren in a 200 × 200 square found one that needs 4,500,813. Our own programs confirm it.",
+   "known": "In a 4 × 4 square exactly 152,597 steps, in a 5 × 5 square exactly 351,374. For every N ≥ 26 some start in an N × N square needs at least (N − 25)³/10. A search by Nova and Wren in a 200 × 200 square found one with 19,802 black squares that needs 4,500,814. They write 4,500,813, because the squares alone repeat one step earlier. Our own programs confirm it.",
    "settle": "An upper bound for the starts in an N × N square that do reach the highway. We know of none.",
    "links": [
     [
      "4 × 4",
      "https://github.com/oliverboersma/langtons-ant-4x4"
+    ],
+    [
+     "5 × 5",
+     "#proved-five"
     ],
     [
      "Cubic delays",
@@ -137,9 +145,14 @@
     [
      "The search",
      "https://github.com/NovaNine/claude-langtons-ant"
+    ],
+    [
+     "The start, in their repository",
+     "https://github.com/NovaNine/claude-langtons-ant/blob/199cff5fd199a2a47169e8cc99534c9b41393913/results/111_worker_batches_096_107.json"
     ]
    ],
-   "asked": "nova"
+   "asked": "nova",
+   "watch": "data/delay.json"
   },
   {
    "id": "stay",
@@ -211,7 +224,7 @@
   {
    "id": "related",
    "question": "Do the ants LLRRL, LLRRR, LRRLL and LRRRL ever build a highway?",
-   "known": "On the empty grid, RRRLL and its mirror image LLLRR never do. These four are the same ant, up to a mirror, but every square starts one to four visits later. Liam Welsh ran each for 100 billion steps and found no highway.",
+   "known": "On the empty grid, RRRLL and its mirror image LLLRR never do. These four are the same ant, up to a mirror, but every square starts one to four visits later. Liam Welsh ran each for 100 billion steps and found no highway. After 100 billion steps their boxes are 65 to 79 squares wide, and that of RRRLL 64, as T. S. McNamara measured. Josh Miller proved that they get at least as far as the logarithm of the number of steps. Whether they also stay that close, as RRRLL does, is open.",
    "settle": "A proof for one of the four, or a highway.",
    "links": [
     [
@@ -219,8 +232,16 @@
      "#proved-rrrll"
     ],
     [
+     "The bound from below",
+     "#proved-farther"
+    ],
+    [
      "The four ants, by Liam Welsh",
      "https://lcww1.github.io/turmite-highway-atlas/open-problems.html#OP-01"
+    ],
+    [
+     "The boxes, by T. S. McNamara",
+     "https://github.com/timClicks/turmite-autoresearch/blob/de818dd1d193580089bdfe5ceeb354ad03c3d71e/experiments/active/2026-11-survivor-slow-growers/results/growth_fit.csv"
     ]
    ],
    "asked": "welsh",
@@ -231,12 +252,16 @@
   {
    "id": "home",
    "question": "Does the ant RRRLL settle to 22.24% of its time at home?",
-   "known": "Home is the unit square that this ant circles first. In 6 billion steps on the empty grid we measure 22.241%. The study slow-ants counts all boards that fit as equally likely. This leads to the Ising model of physics, which gives 22.241% as well. Josh Miller proved that the share stays at 2% or more in the long run. Nobody has proved that it settles at all.",
+   "known": "Home is the first point that this ant circles, a corner where four squares meet. In 6 billion steps on the empty grid we measure 22.241% of the time there. A count gives the same number: on a large grid with even sides that wraps around, take all boards and ants that fit the empty start as equally likely. The study slow-ants proved on paper that this leads exactly to the Ising model of physics, and Josh Miller proved it in Lean. But the count is about all boards together, and on small grids a single ant can differ from it. Josh Miller also proved that the share on the empty grid stays at 2% or more in the long run. Nobody has proved that it settles at all.",
    "settle": "A proof that the share has a limit, or a run that drifts away from this number.",
    "links": [
     [
      "The conjecture, in slow-ants",
      "https://github.com/rayhandestian/slow-ants#the-ising-correspondence"
+    ],
+    [
+     "The count, in Lean",
+     "#proved-count"
     ],
     [
      "At least 2%, by Josh Miller",
@@ -251,6 +276,63 @@
    "working": [
     "josh"
    ]
+  },
+  {
+   "id": "cube",
+   "question": "Why do so many ants grow like the cube root of the number of steps?",
+   "known": "T. S. McNamara ran all 4,083 rules of 2 to 12 letters from the empty grid, mirror images left out. In about two thirds of them the ant builds no highway in 100 million steps, but a patch that gets twice as wide in eight times as many steps. As far as we know, nobody has proved this for any rule. Some leave the patch much later: LLRLRL on a highway, RLRLLL in a sweep. RRRLL is far slower, as Josh Miller proved.",
+   "settle": "A proof that one of these ants keeps this pace for ever, or a reason why the edge of the patch turns the ant back just so often.",
+   "links": [
+    [
+     "Draft paper",
+     "https://github.com/timClicks/turmite-autoresearch/blob/de818dd1d193580089bdfe5ceeb354ad03c3d71e/research-outputs/scholarly-articles/cube-root-growth/main.pdf"
+    ],
+    [
+     "Table of all 4,083 rules",
+     "https://github.com/timClicks/turmite-autoresearch/blob/de818dd1d193580089bdfe5ceeb354ad03c3d71e/research-outputs/data-papers/rule-census/README.md"
+    ],
+    [
+     "Proved for a walker on random arrows",
+     "https://arxiv.org/abs/2608.23545"
+    ],
+    [
+     "The ant RRRLL",
+     "#proved-rrrll"
+    ],
+    [
+     "The ant LLRLRL",
+     "#proved-late"
+    ],
+    [
+     "The ant RLRLLL",
+     "#proved-sweeper"
+    ]
+   ],
+   "asked": "mcnamara",
+   "working": [
+    "mcnamara"
+   ]
+  },
+  {
+   "id": "steady",
+   "question": "Can an ant with another rule get away at a steady speed without a highway?",
+   "known": "Langton's ant cannot, as imfinn proved in Lean. T. S. McNamara has written an argument that no ant with a rule of right and left turns can, if only finitely many squares are changed at the start. It waits for an independent review. Slower ways to get away exist: the distance of a growing spiral, or of the ant RLRLLL, grows like the square root of the number of steps.",
+   "settle": "A review of the written argument, or a proof in Lean.",
+   "links": [
+    [
+     "The argument, for review",
+     "https://github.com/timClicks/turmite-autoresearch/blob/de818dd1d193580089bdfe5ceeb354ad03c3d71e/experiments/active/2026-12-record-speed/PROOF.md"
+    ],
+    [
+     "For Langton's ant, by imfinn",
+     "#proved-speed"
+    ],
+    [
+     "The ant RLRLLL",
+     "#proved-sweeper"
+    ]
+   ],
+   "asked": "mcnamara"
   }
  ],
  "settled": [

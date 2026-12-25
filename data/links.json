@@ -156,7 +156,7 @@
     [
      "timClicks/turmite-autoresearch",
      "https://github.com/timClicks/turmite-autoresearch",
-     "How ants with other rules grow"
+     "How ants with other rules grow: a table of 4,083 rules, a draft paper and Lean proofs"
     ],
     [
      "lcww1/turmite-lean",
@@ -192,6 +192,11 @@
      "josh150/rrrll-finite-starts",
      "https://github.com/josh150/rrrll-finite-starts",
      "The ant RRRLL never builds a highway from any finite start, in Lean"
+    ],
+    [
+     "josh150/ant-ising-count",
+     "https://github.com/josh150/ant-ising-count",
+     "Counting all boards of an ant such as RRRLL gives the Ising model, in Lean"
     ],
     [
      "rayhandestian/slow-ants",

@@ -1,38 +1,38 @@
 {
  "leads": [
   {
-   "url": "https://github.com/gtjmpaamgdgtpdj/langton-ant-97",
-   "title": "gtjmpaamgdgtpdj/langton-ant-97",
+   "url": "https://github.com/oliverboersma/langtons-ant-4x4",
+   "title": "oliverboersma/langtons-ant-4x4",
    "source": "GitHub repositories",
-   "seen": "2026-12-24T23:15:52Z",
-   "status": "new",
+   "seen": "2026-12-25T00:04:00Z",
+   "status": "reviewed",
    "best": 12,
-   "changed": "2026-12-24T22:00:40Z"
+   "changed": "2026-12-24T21:12:55Z"
   },
   {
    "url": "https://github.com/barislabs/langtons-ant-highway-certificates",
    "title": "barislabs/langtons-ant-highway-certificates",
    "source": "GitHub repositories",
-   "seen": "2026-12-24T23:15:52Z",
-   "status": "new",
+   "seen": "2026-12-25T00:04:00Z",
+   "status": "reviewed",
    "best": 12,
    "changed": "2026-12-24T21:29:52Z"
   },
   {
-   "url": "https://github.com/oliverboersma/langtons-ant-4x4",
-   "title": "oliverboersma/langtons-ant-4x4",
+   "url": "https://github.com/gtjmpaamgdgtpdj/langton-ant-97",
+   "title": "gtjmpaamgdgtpdj/langton-ant-97",
    "source": "GitHub repositories",
-   "seen": "2026-12-24T23:15:52Z",
-   "status": "new",
+   "seen": "2026-12-25T00:04:00Z",
+   "status": "reviewed",
    "best": 12,
-   "changed": "2026-12-24T21:12:55Z"
+   "changed": "2026-12-24T22:00:40Z"
   },
   {
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8047852109",
    "title": "Answer by josh150 in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-24T23:15:52Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -40,7 +40,7 @@
    "title": "Answer by barislabs in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-24T23:15:52Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -48,7 +48,7 @@
    "title": "Answer by NovaNine in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-24T21:07:12Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -56,7 +56,7 @@
    "title": "sanh2o/ant-colony-highway-zero-jam-physics",
    "source": "GitHub repositories",
    "seen": "2026-12-24T18:57:09Z",
-   "status": "new",
+   "status": "ignored",
    "best": null
   },
   {
@@ -64,7 +64,7 @@
    "title": "Answer by josh150 in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-24T18:57:09Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -72,7 +72,7 @@
    "title": "Answer by Peiyuan-Cai in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-24T17:54:26Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
