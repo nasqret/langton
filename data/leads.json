@@ -1,13 +1,48 @@
 {
  "leads": [
   {
+   "url": "https://github.com/blueprint202609/langton-ant-19",
+   "title": "blueprint202609/langton-ant-19",
+   "source": "GitHub repositories",
+   "seen": "2026-12-25T15:58:41Z",
+   "status": "new",
+   "best": 19,
+   "changed": "2026-12-25T15:34:49Z"
+  },
+  {
    "url": "https://github.com/Aether-254/langtonsant",
    "title": "Aether-254/langtonsant",
    "source": "GitHub repositories",
-   "seen": "2026-12-25T14:57:59Z",
+   "seen": "2026-12-25T15:58:41Z",
    "status": "new",
    "best": 12,
-   "changed": "2026-12-25T13:28:32Z"
+   "changed": "2026-12-25T15:42:05Z"
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8070265941",
+   "title": "Answer by To-marigi in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-25T15:58:41Z",
+   "status": "new",
+   "best": null,
+   "mentions": 4
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8069577336",
+   "title": "Answer by Aether-254 in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-25T15:58:41Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8069326316",
+   "title": "Answer by To-marigi in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-25T15:58:41Z",
+   "status": "new",
+   "best": null,
+   "mentions": 5
   },
   {
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8067856279",
@@ -24,15 +59,6 @@
    "seen": "2026-12-25T14:05:00Z",
    "status": "reviewed",
    "best": null
-  },
-  {
-   "url": "https://github.com/blueprint202609/langton-ant-19",
-   "title": "blueprint202609/langton-ant-19",
-   "source": "GitHub repositories",
-   "seen": "2026-12-25T12:59:42Z",
-   "status": "reviewed",
-   "best": 19,
-   "changed": "2026-12-25T11:47:12Z"
   },
   {
    "url": "https://github.com/gtjmpaamgdgtpdj/langton-ant-97",
