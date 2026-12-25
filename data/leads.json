@@ -1,6 +1,80 @@
 {
  "leads": [
   {
+   "url": "https://github.com/gtjmpaamgdgtpdj/langton-ant-97",
+   "title": "gtjmpaamgdgtpdj/langton-ant-97",
+   "source": "GitHub repositories",
+   "seen": "2026-12-25T10:56:35Z",
+   "status": "new",
+   "best": 10,
+   "changed": "2026-12-25T10:50:08Z",
+   "board": {
+    "black": [
+     [
+      -2,
+      1
+     ],
+     [
+      0,
+      6
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      3,
+      9
+     ],
+     [
+      6,
+      5
+     ],
+     [
+      7,
+      1
+     ],
+     [
+      9,
+      -2
+     ],
+     [
+      11,
+      -3
+     ]
+    ],
+    "ant": [
+     0,
+     0
+    ],
+    "heading": 0
+   }
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8063898040",
+   "title": "Answer by hggy6frdch-hue in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-25T10:56:35Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8063779185",
+   "title": "Answer by Aether-254 in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-25T10:56:35Z",
+   "status": "new",
+   "best": null
+  },
+  {
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8061441705",
    "title": "Answer by hggy6frdch-hue in our repository",
    "source": "GitHub issues and answers to us",
@@ -156,15 +230,6 @@
    "status": "reviewed",
    "best": 12,
    "changed": "2026-12-24T21:29:52Z"
-  },
-  {
-   "url": "https://github.com/gtjmpaamgdgtpdj/langton-ant-97",
-   "title": "gtjmpaamgdgtpdj/langton-ant-97",
-   "source": "GitHub repositories",
-   "seen": "2026-12-25T00:04:00Z",
-   "status": "reviewed",
-   "best": 12,
-   "changed": "2026-12-24T22:00:40Z"
   },
   {
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8047852109",
