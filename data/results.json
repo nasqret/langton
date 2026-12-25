@@ -955,6 +955,34 @@
        "https://github.com/Peiyuan-Cai/langton-ant-spiral/blob/main/bounds/isolation/README.md"
       ]
      ]
+    },
+    {
+     "id": "regular",
+     "says": "Conditional: if the laps of a finite start are regular from some step on, then the ant ends on a highway, or its greatest distance from the start, divided by the square root of the number of steps, tends to a positive number. Nothing in between is possible.",
+     "by": [
+      "blueprint"
+     ],
+     "when": "2026-12-25",
+     "how": "lean",
+     "links": [
+      [
+       "Lean statement",
+       "https://github.com/blueprint202609/langton-ant-19/blob/86a0d70e4d39507433d5c80e7520f1a9f6d7a588/classification/lean/Thm12/Overview.lean"
+      ],
+      [
+       "The six conditions",
+       "https://github.com/blueprint202609/langton-ant-19/blob/86a0d70e4d39507433d5c80e7520f1a9f6d7a588/classification/lean/Thm12/Statement.lean"
+      ],
+      [
+       "For finite starts",
+       "https://github.com/blueprint202609/langton-ant-19/blob/86a0d70e4d39507433d5c80e7520f1a9f6d7a588/classification/lean/Thm12x/White.lean"
+      ],
+      [
+       "The conjecture",
+       "#open-endings"
+      ]
+     ],
+     "note": "Regular stands for six conditions. For example, only finitely many kinds of corners occur, and no corner moves more than a fixed distance per lap. That every finite start meets them is not proved, it is part of a conjecture. The files also contain a finite start that does. We have read the Lean statements, but not built the proofs."
     }
    ]
   },

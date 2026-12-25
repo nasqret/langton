@@ -1,24 +1,6 @@
 {
  "leads": [
   {
-   "url": "https://github.com/blueprint202609/langton-ant-19",
-   "title": "blueprint202609/langton-ant-19",
-   "source": "GitHub repositories",
-   "seen": "2026-12-25T19:51:32Z",
-   "status": "new",
-   "best": 19,
-   "changed": "2026-12-25T18:56:57Z"
-  },
-  {
-   "url": "https://github.com/oliverboersma/langtons-ant-4x4",
-   "title": "oliverboersma/langtons-ant-4x4",
-   "source": "GitHub repositories",
-   "seen": "2026-12-25T19:51:32Z",
-   "status": "new",
-   "best": 12,
-   "changed": "2026-12-25T19:34:18Z"
-  },
-  {
    "url": "https://github.com/henriquebalieiro/langton-ant-10-squares",
    "title": "henriquebalieiro/langton-ant-10-squares",
    "source": "GitHub repositories",
@@ -80,7 +62,7 @@
    "title": "Answer by blueprint202609 in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-25T19:51:32Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -88,17 +70,8 @@
    "title": "Answer by hggy6frdch-hue in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-25T19:51:32Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
-  },
-  {
-   "url": "https://github.com/hggy6frdch-hue/langton-wall-memory",
-   "title": "hggy6frdch-hue/langton-wall-memory",
-   "source": "GitHub repositories",
-   "seen": "2026-12-25T17:47:06Z",
-   "status": "new",
-   "best": 19,
-   "changed": "2026-12-25T17:21:59Z"
   },
   {
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8072177636",
@@ -115,6 +88,15 @@
    "seen": "2026-12-25T16:01:17Z",
    "status": "reviewed",
    "best": null
+  },
+  {
+   "url": "https://github.com/blueprint202609/langton-ant-19",
+   "title": "blueprint202609/langton-ant-19",
+   "source": "GitHub repositories",
+   "seen": "2026-12-25T15:58:41Z",
+   "status": "reviewed",
+   "best": 19,
+   "changed": "2026-12-25T15:34:49Z"
   },
   {
    "url": "https://github.com/Aether-254/langtonsant",
@@ -372,6 +354,15 @@
    "best": null
   },
   {
+   "url": "https://github.com/oliverboersma/langtons-ant-4x4",
+   "title": "oliverboersma/langtons-ant-4x4",
+   "source": "GitHub repositories",
+   "seen": "2026-12-25T00:04:00Z",
+   "status": "reviewed",
+   "best": 12,
+   "changed": "2026-12-24T21:12:55Z"
+  },
+  {
    "url": "https://github.com/barislabs/langtons-ant-highway-certificates",
    "title": "barislabs/langtons-ant-highway-certificates",
    "source": "GitHub repositories",
@@ -427,6 +418,15 @@
    "seen": "2026-12-24T17:54:26Z",
    "status": "reviewed",
    "best": null
+  },
+  {
+   "url": "https://github.com/hggy6frdch-hue/langton-wall-memory",
+   "title": "hggy6frdch-hue/langton-wall-memory",
+   "source": "GitHub repositories",
+   "seen": "2026-12-24T17:27:39Z",
+   "status": "reviewed",
+   "best": 19,
+   "changed": "2026-12-24T17:18:26Z"
   },
   {
    "url": "https://github.com/josh150/rrrll-finite-starts",

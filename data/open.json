@@ -57,9 +57,13 @@
   {
    "id": "second",
    "question": "Is there a second highway?",
-   "known": "It would repeat after an even number of steps, at least 140, and gain a multiple of four black squares each time. Aether-254 finds none below 162 steps. From 140 on this rests on programs that are not verified, and some of the cases from 156 on were run with only one of them.",
+   "known": "It would repeat after an even number of steps, at least 140, and gain a multiple of four black squares each time. Aether-254 finds none below 162 steps. From 140 on this rests on programs that are not verified, and some of the cases from 156 on were run with only one of them. blueprint202609 conjectures that there is no second highway.",
    "settle": "A finite start that ends in another repeating pattern, or a proof that the known highway is the only one.",
    "links": [
+    [
+     "The conjecture that there is none",
+     "#open-endings"
+    ],
     [
      "Periods below 140",
      "#proved-138"
@@ -81,9 +85,13 @@
   {
    "id": "third",
    "question": "Highway, growing spiral, or something else?",
-   "known": "Every finite start whose fate is known ends in one of these two ways. The wall of a spiral can carry marks that every lap copies, and even a mark that moves along the wall for ever. Aether-254 has proved both in Lean, and Maren Ellwood the first one for marks made during a run in another spiral. All these spirals are still regular. When a moving mark ran into another mark, or a mark ran into an inner corner, the ant ended on the highway in every trial, as long as no other squares had been changed. With a few extra squares, laid out in advance, an inner corner can use up as many marks as you like, as Aether-254 has proved too. But a finite start holds only finitely many, and after the last one the spiral is regular. To go on like this for ever, the ant would have to make new marks and new squares by itself, and nobody knows how. Another ant, RRRLL, always ends in neither, as Josh Miller has proved.",
+   "known": "Every finite start whose fate is known ends in one of these two ways. The wall of a spiral can carry marks that every lap copies, and even a mark that moves along the wall for ever. Aether-254 has proved both in Lean, and Maren Ellwood the first one for marks made during a run in another spiral. All these spirals are still regular. When a moving mark ran into another mark, or a mark ran into an inner corner, the ant ended on the highway in every trial, as long as no other squares had been changed. With a few extra squares, laid out in advance, an inner corner can use up as many marks as you like, as Aether-254 has proved too. But a finite start holds only finitely many, and after the last one the spiral is regular. To go on like this for ever, the ant would have to make new marks and new squares by itself, and nobody knows how. blueprint202609 conjectures that there is no third ending. Another ant, RRRLL, always ends in neither, as Josh Miller has proved.",
    "settle": "A finite start that provably ends in neither, or a proof that there is none.",
    "links": [
+    [
+     "The conjecture that there is none",
+     "#open-endings"
+    ],
     [
      "Marks in the wall",
      "#proved-memory"
@@ -126,6 +134,43 @@
     "aether",
     "ellwood"
    ]
+  },
+  {
+   "id": "endings",
+   "question": "Are the known highway and the known kind of spiral all there is?",
+   "known": "blueprint202609 conjectures that they are. Every finite start would end on the highway of 104 steps, or in a spiral that goes round once per lap, has the known wall and moves out two squares per lap. In the long run, the greatest distance from the start would be 1/52 of the number of steps on the highway, and a quarter of its square root in a spiral. The conjecture is split into four claims, and none of them is proved. F: from some step on, the laps of every start are regular. W: a growing spiral has no other wall. W′: its laps stop crossing each other. Hw: there is no second highway. What follows from F alone is proved in Lean. The other conclusions are arguments on paper, and nobody has reviewed them yet. In 75,143 runs with a changed board, blueprint202609 saw no other ending. All spirals on this page fit too, but our checker can prove no other kind, so that says little.",
+   "settle": "Proofs of all four claims, or one start that breaks the conjecture.",
+   "links": [
+    [
+     "The conjecture, by blueprint202609",
+     "https://github.com/blueprint202609/langton-ant-19/tree/main/classification"
+    ],
+    [
+     "Claim F",
+     "#open-third"
+    ],
+    [
+     "Claim W",
+     "#open-walls"
+    ],
+    [
+     "Claim W′",
+     "#open-crossing"
+    ],
+    [
+     "Claim Hw",
+     "#open-second"
+    ],
+    [
+     "What follows from F",
+     "#proved-regular"
+    ],
+    [
+     "In the open thread",
+     "https://github.com/nasqret/langton/issues/1#issuecomment-8074828047"
+    ]
+   ],
+   "asked": "blueprint"
   },
   {
    "id": "rare",
@@ -232,7 +277,7 @@
   {
    "id": "shapes",
    "question": "Which shapes can a spiral take?",
-   "known": "Squares, rectangles, an L, a T, a plus, a staircase. As they grow, all of these look more and more like a square. In 2022 T. Kato and Y. Horihata saw a slanted spiral for an ant with an extra rule, and wanted to know if the ordinary ant can do it too.",
+   "known": "Squares, rectangles, an L, a T, a plus, a staircase. As they grow, all of these look more and more like a square. blueprint202609 gives a reason, on paper: if the walls are the known ones, a lap goes round once and every corner moves out two squares per lap, then exactly four sides keep growing, one in each direction and all at the same pace. In 2022 T. Kato and Y. Horihata saw a slanted spiral for an ant with an extra rule, and wanted to know if the ordinary ant can do it too.",
    "settle": "A spiral that keeps another shape, or a proof that every one tends to a square.",
    "links": [
     [
@@ -254,15 +299,23 @@
     [
      "Kato and Horihata, in Japanese",
      "https://kosen-sympo.org/entry/files/upload/2022/221309.pdf"
+    ],
+    [
+     "Why they look like a square, section 3.5, in Japanese",
+     "https://github.com/blueprint202609/langton-ant-19/blob/86a0d70e4d39507433d5c80e7520f1a9f6d7a588/classification/CLASSIFICATION.ja.md"
     ]
    ]
   },
   {
    "id": "walls",
    "question": "Is there a spiral with another kind of wall?",
-   "known": "In every known spiral the ant runs along the wall on a highway of its own: 4 squares in 32 steps, 4.6 times as fast as the highway of 104 steps. But the ant can rebuild infinitely many other walls lap after lap. The simplest is a single black line. Our programs had found five, and Aether-254 has now found six more and two whole families. A spiral also needs corners that are rebuilt, and for none of these other walls is a corner known that points outwards.",
+   "known": "In every known spiral the ant runs along the wall on a highway of its own: 4 squares in 32 steps, 4.6 times as fast as the highway of 104 steps. But the ant can rebuild infinitely many other walls lap after lap. The simplest is a single black line. Our programs had found five, and Aether-254 has now found six more and two whole families. A spiral also needs corners that are rebuilt, and for none of these other walls is a corner known that points outwards. blueprint202609 conjectures that no spiral has another wall.",
    "settle": "A finite start whose spiral has another wall.",
    "links": [
+    [
+     "The conjecture that there is none",
+     "#open-endings"
+    ],
     [
      "Infinitely many walls, by Aether-254",
      "#proved-walls"
@@ -281,6 +334,31 @@
     ]
    ],
    "asked": "naskrecki"
+  },
+  {
+   "id": "crossing",
+   "question": "Can the laps of a growing spiral keep crossing each other?",
+   "known": "Two laps cross at a corner if one of its two walls has moved out since the lap before and the other one in. A straight wall alone would allow it: along it the laps can go four squares out and two back, in turn, as blueprint202609 found. No corner is known that does this again and again. blueprint202609 made about 170,000 changes near 60 corners of real spirals and found none.",
+   "settle": "A finite start whose laps cross for ever, or a proof that there is none.",
+   "links": [
+    [
+     "What crossing means, by blueprint202609",
+     "https://github.com/blueprint202609/langton-ant-19/blob/main/classification/README.md#the-four-unproven-claims"
+    ],
+    [
+     "The search",
+     "https://github.com/blueprint202609/langton-ant-19/tree/86a0d70e4d39507433d5c80e7520f1a9f6d7a588/classification/results/assumptions/wprime"
+    ],
+    [
+     "Why it matters",
+     "#open-endings"
+    ],
+    [
+     "In the open thread",
+     "https://github.com/nasqret/langton/issues/1#issuecomment-8074828047"
+    ]
+   ],
+   "asked": "blueprint"
   },
   {
    "id": "lean3",

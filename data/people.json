@@ -170,11 +170,15 @@
    "short": "blueprint202609",
    "about": "GitHub name",
    "role": "race",
-   "did": "Gave a 19-square start in another kind of spiral, with a Lean proof and an animation.",
+   "did": "Gave a 19-square start in another kind of spiral, with a Lean proof and an animation. Conjectured how every finite start ends, split the conjecture into four claims, and proved in Lean what follows if the laps become regular.",
    "links": [
     [
      "19 squares",
      "https://github.com/blueprint202609/langton-ant-19"
+    ],
+    [
+     "How every start may end",
+     "https://github.com/blueprint202609/langton-ant-19/tree/main/classification"
     ]
    ]
   },

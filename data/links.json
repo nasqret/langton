@@ -144,6 +144,11 @@
      "One black square, the periods that a highway can have, and the walls, marks and outlines of spirals, in Lean"
     ],
     [
+     "blueprint202609/langton-ant-19, classification",
+     "https://github.com/blueprint202609/langton-ant-19/tree/main/classification",
+     "A conjecture on how every finite start ends, with proofs of some parts in Lean. Summary in English, full text in Japanese"
+    ],
+    [
      "Un-Abel-Ian-One/langtons-ant-lean",
      "https://github.com/Un-Abel-Ian-One/langtons-ant-lean",
      "Highways, groups and undecidability, in Lean"
