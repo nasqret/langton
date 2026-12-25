@@ -1,13 +1,71 @@
 {
  "leads": [
   {
+   "url": "https://github.com/Aether-254/langtonsant",
+   "title": "Aether-254/langtonsant",
+   "source": "GitHub repositories",
+   "seen": "2026-12-25T05:48:29Z",
+   "status": "new",
+   "best": 12,
+   "changed": "2026-12-25T05:43:19Z"
+  },
+  {
    "url": "https://github.com/hggy6frdch-hue/langton-wall-memory",
    "title": "hggy6frdch-hue/langton-wall-memory",
    "source": "GitHub repositories",
-   "seen": "2026-12-25T03:38:22Z",
+   "seen": "2026-12-25T05:48:29Z",
    "status": "new",
    "best": 19,
-   "changed": "2026-12-25T02:58:30Z"
+   "changed": "2026-12-25T05:13:30Z"
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8056655796",
+   "title": "Answer by hggy6frdch-hue in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-25T05:48:29Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8055673868",
+   "title": "Answer by To-marigi in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-25T05:48:29Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8055207923",
+   "title": "Answer by To-marigi in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-25T05:48:29Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8055030260",
+   "title": "Answer by hggy6frdch-hue in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-25T05:48:29Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8055024295",
+   "title": "Answer by hggy6frdch-hue in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-25T05:48:29Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8054887165",
+   "title": "Answer by To-marigi in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-25T05:48:29Z",
+   "status": "new",
+   "best": null,
+   "mentions": 5
   },
   {
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8054881424",
@@ -40,15 +98,6 @@
    "seen": "2026-12-25T03:38:22Z",
    "status": "new",
    "best": null
-  },
-  {
-   "url": "https://github.com/Aether-254/langtonsant",
-   "title": "Aether-254/langtonsant",
-   "source": "GitHub repositories",
-   "seen": "2026-12-25T01:21:05Z",
-   "status": "reviewed",
-   "best": 12,
-   "changed": "2026-12-25T00:19:16Z"
   },
   {
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8049591016",
