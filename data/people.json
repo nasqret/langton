@@ -165,6 +165,20 @@
    ]
   },
   {
+   "id": "balieiro",
+   "name": "Henrique Balieiro",
+   "short": "Balieiro",
+   "about": "",
+   "role": "race",
+   "did": "Found seventeen more starts with 10 squares, most of them before the first two were published, and a second one with 9. Every start has a proof in Lean.",
+   "links": [
+    [
+     "Starts and Lean proofs",
+     "https://github.com/henriquebalieiro/langton-ant-10-squares"
+    ]
+   ]
+  },
+  {
    "id": "blueprint",
    "name": "blueprint202609",
    "short": "blueprint202609",

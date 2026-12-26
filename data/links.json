@@ -49,6 +49,11 @@
      "97, 11 and 10 squares, Lean 4 without libraries"
     ],
     [
+     "henriquebalieiro/langton-ant-10-squares",
+     "https://github.com/henriquebalieiro/langton-ant-10-squares",
+     "Seventeen starts with 10 squares and one with 9, Lean 4 without libraries"
+    ],
+    [
      "Peiyuan-Cai/langton-ant-spiral-12",
      "https://github.com/Peiyuan-Cai/langton-ant-spiral-12",
      "12 squares, Lean 4 without libraries"

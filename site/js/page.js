@@ -321,14 +321,15 @@ for (const button of $$('.choose button')) {
   };
 }
 
-// --- all starts with 12 squares ----------------------------------------------------
+// --- all starts with 10 and with 12 squares ------------------------------------------
 
-let twelve = null;
-$('.thumbs').addEventListener('click', async (e) => {
+const lists = {};
+for (const box of $$('.thumbs[data-starts]')) box.addEventListener('click', async (e) => {
   const button = e.target.closest('[data-start]');
   if (!button) return;
-  twelve ??= fetch('data/twelve.json').then((r) => r.json());
-  const i = Number(button.dataset.start), start = (await twelve).starts[i];
+  const file = box.dataset.starts;
+  lists[file] ??= fetch(file).then((r) => r.json());
+  const i = Number(button.dataset.start), start = (await lists[file]).starts[i];
   edit(false);
   for (const b of $$('.thumbs button')) b.setAttribute('aria-pressed', b === button);
   viewer.load({ black: start.black, ant: [0, 0], heading: 0, edited: true }, start.settles + 60000);

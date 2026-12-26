@@ -343,6 +343,15 @@
    "record": true
   },
   {
+   "count": 10,
+   "who": "balieiro",
+   "time": "2026-12-25T18:44:07Z",
+   "url": "https://github.com/henriquebalieiro/langton-ant-10-squares",
+   "where": "GitHub",
+   "note": "Sixteen more starts with 10 squares, and one more at 22:16 UTC",
+   "record": false
+  },
+  {
    "count": 9,
    "who": "naskrecki",
    "time": "2026-12-26T02:27:52Z",
@@ -350,6 +359,15 @@
    "where": "This page",
    "note": "Found with Claude Code",
    "record": true
+  },
+  {
+   "count": 9,
+   "who": "balieiro",
+   "time": "2026-12-26T03:22:53Z",
+   "url": "https://github.com/henriquebalieiro/langton-ant-10-squares",
+   "where": "GitHub",
+   "note": "A second start, with a proof in Lean",
+   "record": false
   }
  ]
 }

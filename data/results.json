@@ -25,6 +25,27 @@
      "note": "The first one has 741 black squares."
     },
     {
+     "id": "9",
+     "says": "Nine black squares are enough.",
+     "by": [
+      "naskrecki",
+      "balieiro"
+     ],
+     "when": "2026-12-26",
+     "how": "lean",
+     "links": [
+      [
+       "The first start",
+       "https://nasqret.github.io/langton/#9"
+      ],
+      [
+       "Lean proof of the second start",
+       "https://github.com/henriquebalieiro/langton-ant-10-squares/blob/0d88c48e670b762f78dcb3cf99239f1343da0a64/lean/Nine.lean"
+      ]
+     ],
+     "note": "The first start came with a proof by program. Henrique Balieiro found the second one from its first five squares and proved it in Lean. Our own program confirms both."
+    },
+    {
      "id": "10",
      "says": "Ten black squares are enough.",
      "by": [

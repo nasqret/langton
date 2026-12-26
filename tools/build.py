@@ -396,9 +396,9 @@ def compare(boards):
     return "\n".join(rows)
 
 
-def twelve():
-    """Title and thumbnails of all published starts with 12 squares."""
-    data = json.loads((DATA / "twelve.json").read_text())
+def published(name):
+    """Title and thumbnails of all published starts with one number of squares, 10 or 12."""
+    data = json.loads((DATA / name).read_text())
     cells = []
     for i, s in enumerate(data["starts"], 1):
         b = {"black": s["black"], "ant": [0, 0], "heading": 0}
@@ -540,7 +540,8 @@ def page(boards, people, private):
     best = boards[0]
     title, rows = race(people)
     rows_n = firsts(boards)
-    twelve_title, thumbs = twelve()
+    ten_title, tens = published("ten.json")
+    twelve_title, twelves = published("twelve.json")
     small = min((b for b in boards if b["published"]), key=lambda b: b["facts"]["read"])
     data = [{"id": b["id"], "credit": b["credit"], "ant": b["ant"], "heading": b["heading"], "black": b["black"],
              "end": b["end"], "chapters": b["chapters"]} for b in boards]
@@ -553,14 +554,14 @@ def page(boards, people, private):
         "details": "\n".join(detail(b, i == 0) for i, b in enumerate(boards)),
         "firsts_text": firsts_text(rows_n), "road": road(rows_n, boards, people), "groups": groups(rows_n, people),
         "low": rows_n[0]["count"], "high": rows_n[-1]["count"],
-        "compare": compare(boards), "twelve_title": twelve_title, "twelve": thumbs, "race_title": title, "race": rows,
+        "compare": compare(boards), "ten_title": ten_title, "ten": tens, "twelve_title": twelve_title, "twelve": twelves, "race_title": title, "race": rows,
         "people": people_list(people), "links": links(), "climb": climb(boards), "results": results(boards, people), "open": questions(boards, people),
         "theorem_link": theorem_link(), "repo": REPO, "thread": THREAD,
         "fold_board": small["id"], "fold_count": small["count"],
         "footer_links": " ".join([link(REPO, "Source and data"), link("data/boards.json", "All starts as JSON"),
                                   link(f"{REPO}/blob/main/tools/fold.py", "The checking program")]),
     }
-    raw = {"sign", "details", "road", "groups", "compare", "twelve", "race", "people", "links", "private_notice", "footer_links",
+    raw = {"sign", "details", "road", "groups", "compare", "ten", "twelve", "race", "people", "links", "private_notice", "footer_links",
            "climb", "results", "open", "theorem_link"}
     text = (SITE / "page.html").read_text()
     for key, value in fields.items():
@@ -610,7 +611,7 @@ def write(out, private):
         {"about": "Starts from which Langton's ant never builds a highway: the first one and those with fewer than 100 black squares. "
                   "White: turn right. Black: turn left. x grows to the east, y to the north. Headings 0 to 3 are north, east, south, west.",
          "boards": listing}, ensure_ascii=False, indent=1) + "\n")
-    for name in ("race.json", "people.json", "links.json", "twelve.json", "firsts.json", "delay.json"):
+    for name in ("race.json", "people.json", "links.json", "ten.json", "twelve.json", "firsts.json", "delay.json"):
         shutil.copy(DATA / name, out / "data" / name)
     for name, data in (("results.json", proved(boards)), ("open.json", asked(boards))):
         (out / "data" / name).write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
