@@ -340,7 +340,7 @@
     },
     {
      "id": "written",
-     "says": "A mark that every later lap copies into the new wall can be made during a run. Flip three squares in a wall of the 19-square spiral after 1,200,000 steps. After every two laps the mark is back, four squares farther out, for ever. This is proved for 18 places in the west wall, for all 56 that Maren Ellwood found in the north wall and for all 55 of one kind in the east wall, each alone, and for rows of three to twelve marks at once.",
+     "says": "A mark that every later lap copies into the new wall can be made during a run. Flip three squares in a wall of the 19-square spiral after 1,200,000 steps. After every two laps the mark is back, four squares farther out, for ever. This is proved for 18 places in the west wall, for 79 in the north wall and for all 55 of one kind in the east wall, each alone, and for rows of three to twelve marks at once. One flip next to a mark reads it: the ant then comes 28 steps later than without the mark.",
      "by": [
       "ellwood"
      ],
@@ -356,12 +356,12 @@
        "https://github.com/hggy6frdch-hue/langton-wall-memory/blob/45404c7b56dc1b4c7f6449483cb4ac819b8fb3e2/lean/V213CopyClosure.lean"
       ],
       [
-       "All examples, sections 7 to 15",
-       "https://github.com/hggy6frdch-hue/langton-wall-memory/blob/25be886d21bd287384e5be954d8d8104cadc3bec/README.md#7-copy-type-joint-permanence-for-one-instance-class-b-external-dependency-annotated"
+       "All examples, sections 7 to 16",
+       "https://github.com/hggy6frdch-hue/langton-wall-memory/blob/16a21090bf9b97fafd6b9267e68daaafb22381f8/README.md#7-copy-type-joint-permanence-for-one-instance-class-b-external-dependency-annotated"
       ],
       [
        "What is proved, and what is not",
-       "https://github.com/nasqret/langton/issues/1#issuecomment-8092361580"
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8098230209"
       ],
       [
        "The first example, by Aether-254",
@@ -376,7 +376,7 @@
        "https://github.com/nasqret/langton/issues/1#issuecomment-8055673868"
       ]
      ],
-     "note": "Aether-254 found this kind of mark and gave the first example, Maren Ellwood proved it. The marks of a row are 12 squares apart. Not proved yet: rows of 13 and more, how marks act on each other, and how they could be read. Kenichi Osaki built three of the proofs again and confirms them. In our own simulation the first 78 examples hold for 56 million steps. The Lean files for the 55 places in the east wall and for the longer rows came on 26 December in a zip file. Of these we have read only the author's summary."
+     "note": "Aether-254 found this kind of mark and gave the first example, Maren Ellwood proved it. The marks of a row are 12 squares apart. In the north wall one argument now covers 55 places in a row, 23 of them new. The proof about reading has a condition that the author names: the marked wall must already look as expected. Not proved yet: rows of 13 and more, how marks act on each other, and reading several marks. Kenichi Osaki built three of the proofs again and confirms them. In our own simulation the first 78 examples and the 23 new places hold for 56 million steps, and reading works in each of 400 double laps in a row. We have read the main statements about the north wall and about reading, but not built these files. For the 55 places in the east wall and the longer rows we have read only the author's summary."
     },
     {
      "id": "moving",

@@ -112,7 +112,7 @@
    "short": "Ellwood",
    "about": "Pen name",
    "role": "race",
-   "did": "Gave starts with 231, 221 and 220 squares, each with a Lean proof. Proved in Lean that a pattern written into a wall of a spiral stays there for ever, and that every later lap copies marks of the kind that Aether-254 found. So far this is proved for more than 120 single marks, and for rows of three to twelve at once.",
+   "did": "Gave starts with 231, 221 and 220 squares, each with a Lean proof. Proved in Lean that a pattern written into a wall of a spiral stays there for ever, and that every later lap copies marks of the kind that Aether-254 found. So far this is proved for more than 150 single marks, and for rows of three to twelve at once. Showed how one flip can read such a mark.",
    "links": [
     [
      "Code and Lean proof",
