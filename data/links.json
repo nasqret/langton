@@ -101,7 +101,7 @@
     [
      "oliverboersma/langtons-ant-4x4",
      "https://github.com/oliverboersma/langtons-ant-4x4",
-     "Everything inside a 4 × 4 square, in Lean, and by program everything inside a 5 × 5 square and up to four squares near the ant"
+     "Everything inside a 4 × 4 or a 5 × 5 square, in Lean, and by program up to four squares near the ant"
     ],
     [
      "evanmack45/langtons-ant-highway",

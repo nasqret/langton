@@ -605,8 +605,12 @@
       "boersma"
      ],
      "when": "2026-12-24",
-     "how": "program",
+     "how": "native",
      "links": [
+      [
+       "Lean proof",
+       "https://github.com/oliverboersma/langtons-ant-4x4/blob/main/lean/Box5.lean"
+      ],
       [
        "Report and program",
        "https://github.com/oliverboersma/langtons-ant-4x4/tree/main/box5"
@@ -616,7 +620,7 @@
        "https://github.com/evanmack45/langtons-ant-highway"
       ]
      ],
-     "note": "With the ant in the centre, evanmack45 had shown it on 19 September 2026. Mira and Kenichi Osaki did that part again. Our own program has run the whole square once more and finds the same longest delay for each of the 25 places."
+     "note": "First by program, and since 25 December 2026 in Lean, with the exact number of steps. With the ant in the centre, evanmack45 had shown it on 19 September 2026. Mira and Kenichi Osaki did that part again. Our own program has run the whole square once more and finds the same longest delay for each of the 25 places."
     },
     {
      "id": "box6",
@@ -665,7 +669,7 @@
        "#open-box6"
       ]
      ],
-     "note": "The top row has six places where the ant can leave, and this is the first. The other three sides are the same, only turned. So the other five places would settle the whole 6 × 6 square, with the ant anywhere inside. It was oliverboersma's idea, for the 5 × 5 square, that first exits are enough. Our own program confirms the slowest pattern, and ran a million others, chosen at random. Nobody has repeated the whole count yet, and it has not been refereed."
+     "note": "The top row has six places where the ant can leave, and this is the first. The other three sides are the same, only turned. So the other five places would settle the whole 6 × 6 square, with the ant anywhere inside. It was Oliver Boersma's idea, for the 5 × 5 square, that first exits are enough. Our own program confirms the slowest pattern, and ran a million others, chosen at random. Nobody has repeated the whole count yet, and it has not been refereed."
     },
     {
      "id": "bars",

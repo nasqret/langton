@@ -338,11 +338,11 @@
   },
   {
    "id": "boersma",
-   "name": "oliverboersma",
-   "short": "oliverboersma",
-   "about": "GitHub name",
+   "name": "Oliver Boersma",
+   "short": "Boersma",
+   "about": "oliverboersma on GitHub",
    "role": "lower",
-   "did": "Every start in a 4 × 4 square leads to the highway, within 152,597 steps, checked in Lean. Later ran every start in a 5 × 5 square, with the ant on any place, and every start with up to four squares near the ant. Wrote down the common format for highways that Baris Ari had proposed.",
+   "did": "Every start in a 4 × 4 square leads to the highway, within 152,597 steps, and every start in a 5 × 5 square, within 351,374 steps. Both are checked in Lean. Also ran every start with up to four squares near the ant. Wrote down the common format for highways that Baris Ari had proposed.",
    "links": [
     [
      "Lean project",
