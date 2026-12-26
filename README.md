@@ -62,10 +62,10 @@ or your question is missing, please write in the
 
 [The first start for each number of squares](https://nasqret.github.io/langton/#first)
 has one place for every number from 0 to 741. Zero to three black squares always
-lead to the highway. From 10 on every place is taken, by the first start published
+lead to the highway. From 9 on every place is taken, by the first start published
 with exactly that number or, where we found none, by one we built. Each of those
 is the smallest board on its whole walk, and each of its squares is needed.
-**The places from 4 to 9 are free.** Find a start for one of them, or an earlier
+**The places from 4 to 8 are free.** Find a start for one of them, or an earlier
 one for any other place, and it goes to you: please
 [open an issue](https://github.com/nasqret/langton/issues/new).
 
