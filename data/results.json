@@ -947,7 +947,35 @@
        "https://github.com/barislabs/langtons-ant-highway-certificates/blob/main/extension/Far.md"
       ]
      ],
-     "note": "The largest gain, 17 periods of the highway for each move, uses 562 black squares. We ran every family for all n up to 400 with a simulator of our own and compared all turns, 6,416 starts in total. A second program of ours repeated the finite part of the argument and the test that the last highway never meets a square that has changed. The argument is not in Lean and has not been refereed. If Qunxing's bound for three black squares is right, a family with three squares can gain at most 14 periods for each move. Whether one moving square can gain any number of periods is open."
+     "note": "The largest gain in these families, 17 periods of the highway for each move, uses 562 black squares. We ran every family for all n up to 400 with a simulator of our own and compared all turns, 6,416 starts in total. A second program of ours repeated the finite part of the argument and the test that the last highway never meets a square that has changed. The argument is not in Lean and has not been refereed. If Qunxing's bound for three black squares is right, a family with three squares can gain at most 14 periods for each move. A single move can gain any number of periods, as the next result shows."
+    },
+    {
+     "id": "jumps",
+     "says": "One move of a single black square can delay the highway by any whole number of its periods. The square moves by two columns and two rows, and all others stay. For every number k there is a start with 512 black squares where one such move makes the highway begin exactly 104k steps later. Eight sets of fixed squares are enough for all k, and one set alone already gives jumps without any limit.",
+     "by": [
+      "aussiemini"
+     ],
+     "when": "2026-12-26",
+     "how": "program",
+     "links": [
+      [
+       "The argument",
+       "https://github.com/Aussiemini/langton-spirals/blob/f1be4041d85b6502e65f136cbfb27da7c6ac8501/Astra-6.3.md"
+      ],
+      [
+       "Coordinates, full argument and programs",
+       "https://github.com/Aussiemini/langton-spirals/blob/f1be4041d85b6502e65f136cbfb27da7c6ac8501/Astra-6.3.zip"
+      ],
+      [
+       "First posted here",
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8096836170"
+      ],
+      [
+       "The families before it",
+       "#proved-delays"
+      ]
+     ],
+     "note": "With another set of 1,146 fixed squares, every move delays the highway by 2,000 steps. We checked both with two programs of our own. One finds the places where the walk gets longer and repeats the argument for all positions of the moving square. The other ran 15,410 starts directly, with the highway beginning at step 4,107,987 at the latest. Everything agrees. The argument is not in Lean and has not been refereed. Whether every move can gain the same number of periods, for any number you choose, is open."
     },
     {
      "id": "random",
