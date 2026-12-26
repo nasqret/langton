@@ -4,10 +4,43 @@
    "url": "https://github.com/henriquebalieiro/langton-ant-10-squares",
    "title": "henriquebalieiro/langton-ant-10-squares",
    "source": "GitHub repositories",
-   "seen": "2026-12-26T17:08:57Z",
+   "seen": "2026-12-26T17:43:34Z",
    "status": "new",
    "best": 9,
-   "changed": "2026-12-26T17:08:48Z"
+   "changed": "2026-12-26T17:30:40Z"
+  },
+  {
+   "url": "https://github.com/oliverboersma/langtons-ant-4x4",
+   "title": "oliverboersma/langtons-ant-4x4",
+   "source": "GitHub repositories",
+   "seen": "2026-12-26T17:43:34Z",
+   "status": "new",
+   "best": 12,
+   "changed": "2026-12-26T17:24:34Z"
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8099080055",
+   "title": "Answer by henriquebalieiro in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-26T17:43:34Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8099043192",
+   "title": "Answer by Aussiemini in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-26T17:43:34Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://hexagonmath.org/abs/2612.08547v1",
+   "title": "Two nine-square and seventeen ten-square initial configurations for Langton's ant without a highway",
+   "source": "Hexagon",
+   "seen": "2026-12-26T17:43:34Z",
+   "status": "new",
+   "best": null
   },
   {
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8098543339",
@@ -147,15 +180,6 @@
    "seen": "2026-12-26T13:39:44Z",
    "status": "reviewed",
    "best": null
-  },
-  {
-   "url": "https://github.com/oliverboersma/langtons-ant-4x4",
-   "title": "oliverboersma/langtons-ant-4x4",
-   "source": "GitHub repositories",
-   "seen": "2026-12-26T12:30:32Z",
-   "status": "reviewed",
-   "best": 12,
-   "changed": "2026-12-26T11:37:26Z"
   },
   {
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8092361580",
