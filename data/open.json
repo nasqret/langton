@@ -253,11 +253,40 @@
    ]
   },
   {
+   "id": "busy",
+   "question": "How busy can the ant be with n black squares?",
+   "known": "Far squares can hold off the highway as long as you like, so the distance has to count too. For up to three squares the latest start of the highway is known for every distance, by Qunxing. For four squares it is known up to ten rows and columns away from the ant, for more squares only very close to it. The table of the busy ant shows every value.",
+   "settle": "The final number for one more place of the table, or a law for four squares at every distance.",
+   "links": [
+    [
+     "The table",
+     "#busy"
+    ],
+    [
+     "Three squares, by Qunxing",
+     "#proved-three"
+    ],
+    [
+     "Four squares near the ant, by Oliver Boersma",
+     "#proved-around"
+    ],
+    [
+     "The question",
+     "https://mathstodon.xyz/@MaloTarpin/117853395367565293"
+    ]
+   ],
+   "asked": "tarpin"
+  },
+  {
    "id": "delay",
    "question": "How long can the highway be held off?",
    "known": "In a 4 × 4 square exactly 152,597 steps, in a 5 × 5 square exactly 351,374. With up to six black squares in the 13 × 13 square around the ant it is exactly 422,491, and with up to nine in the 9 × 9 square 455,518. For every N ≥ 26 some start in an N × N square needs at least (N − 25)³/10. A search by Nova and Wren in a 200 × 200 square found one with 19,802 black squares that needs 4,500,814. They write 4,500,813, because the squares alone repeat one step earlier. Our own programs confirm it.",
    "settle": "An upper bound for the starts in an N × N square that do reach the highway. We know of none.",
    "links": [
+    [
+     "With few squares: the busy ant",
+     "#busy"
+    ],
     [
      "4 × 4",
      "https://github.com/oliverboersma/langtons-ant-4x4"

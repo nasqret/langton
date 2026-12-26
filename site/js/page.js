@@ -339,6 +339,23 @@ for (const box of $$('.thumbs[data-starts]')) box.addEventListener('click', asyn
   if (!calm()) viewer.play();
 });
 
+// --- the busy ant ----------------------------------------------------------------------
+
+let slow;
+$('.busy').onclick = async (e) => {
+  const button = e.target.closest('[data-slow]');
+  if (!button) return;
+  slow ??= fetch('data/busy.json').then((r) => r.json());
+  const start = (await slow).starts[Number(button.dataset.slow)], n = start.black.length;
+  edit(false);
+  viewer.load({ black: start.black, ant: [0, 0], heading: 0, edited: true }, start.steps + 20000);
+  $('#shown').replaceChildren(Object.assign(document.createElement('b'), { textContent: `${n} ${n === 1 ? 'square' : 'squares'}` }), ` ${button.nextElementSibling.textContent}`);
+  verdict.hidden = false;
+  verdict.textContent = `The highway begins at step ${num(start.steps)}.`;
+  toBoard();
+  if (!calm()) viewer.play();
+};
+
 // --- a start that takes long ---------------------------------------------------------
 
 for (const button of $$('[data-watch]')) {
@@ -381,11 +398,12 @@ function readBoard(text) {
     rows.forEach((r, j) => [...r].forEach((c, i) => { if (/[xX#█1]/.test(c)) black.push([i, -j]); }));
     return { black };
   }
-  const n = (text.match(/-?\d+/g) ?? []).map(Number);
+  const [, count, list] = text.match(/^\s*(\d+)\s*:(.*)$/s) ?? [text, undefined, text];   // 4: 2,2 -3,1 -3,0 -2,-4
+  const n = (list.match(/-?\d+/g) ?? []).map(Number);
   if (!n.length || n.length % 2) return null;
   const black = [];
   for (let i = 0; i < n.length; i += 2) black.push([n[i], n[i + 1]]);
-  return { black };
+  return { black, count: count && Number(count) };
 }
 
 const form = $('#try');
@@ -397,6 +415,7 @@ form.onsubmit = async (e) => {
   if (!got) { tell('Give each black square as two whole numbers, x and y. An odd number of values was found.'); return; }
   const unique = new Map(got.black.map((c) => [String(c), c.map(Number)]));
   const black = [...unique.values()];
+  if (got.count && got.count !== black.length) { tell(`The number in front is ${num(got.count)}, but the list has ${num(black.length)} different squares.`); return; }
   if (black.length > 40000 || black.some(([x, y]) => Math.abs(x) > 2000 || Math.abs(y) > 2000)) {
     tell('This page checks up to 40,000 squares, each within 2,000 of the origin.');
     return;

@@ -520,6 +520,31 @@ def questions(boards, people):
     return f'<div class="asks">{asks}</div>\n  <h3>Settled</h3><ul class="plain settled">{done}</ul>'
 
 
+def busy(people):
+    """The busy ant: for at most n squares within the distance R the slowest known start, and whether the number is final."""
+    data = json.loads((DATA / "busy.json").read_text())
+    final = {(n, r): x for x in data["exact"] for n in x["n"] for r in x["R"]}
+    far = [max(max(abs(x), abs(y)) for x, y in s["black"]) for s in data["starts"]]
+    head = "".join(f'<th scope="col">{r}</th>' for r in data["columns"])
+    body = []
+    for n in range(1, data["rows"] + 1):
+        row = [f'<th scope="row">{n}</th>']
+        for r in data["columns"]:
+            i, s = max(((i, s) for i, s in enumerate(data["starts"]) if len(s["black"]) <= n and far[i] <= r), key=lambda z: (z[1]["steps"], -len(z[1]["black"])))
+            sure = final.get((n, r))
+            said = (f"{sure['how']}, {people[sure['by']]['name']}, {since(sure['when'])}. " if sure else "Open, the best so far. ") + f"Start by {people[s['by']]['name']}, {since(s['when'])}"
+            row.append(f'<td{"" if sure else " class=open"}><button type="button" data-slow="{i}" title="{e(said)}">{"" if sure else "≥ "}{num(s["steps"])}</button>'
+                       f'<small>{e(people[s["by"]]["short"])}</small></td>')
+        body.append(f'<tr>{"".join(row)}</tr>')
+    places, now = data["rows"] * len(data["columns"]), {}
+    for x in data["counting"]:
+        now.setdefault(x["by"], []).append(f"({x['n']}, {x['R']})")
+    now = ", ".join(f"{' and '.join(v)} by {e(people[k]['name'])}" for k, v in now.items())
+    return (f'<div class="scroll"><table class="busy"><thead><tr><th scope="col" rowspan="2">At most<br>n squares</th><th scope="colgroup" colspan="{len(data["columns"])}">None more than R rows or columns away</th></tr>'
+            f'<tr>{head}</tr></thead><tbody>{"".join(body)}</tbody></table></div>\n'
+            f'  <p class="note">Click a number to watch that start. A plain number is final: every start has been counted, or there is a proof. A number with ≥ is the best so far, and its place is open. {len(final)} of {places} places are final.{" Being counted now: " + now + "." if now else ""}</p>'), data["asked"]
+
+
 def links():
     groups = json.loads((DATA / "links.json").read_text())["groups"]
     return '<div class="groups">' + "".join(
@@ -544,6 +569,7 @@ def page(boards, people, private):
     eleven_title, elevens = published("eleven.json")
     twelve_title, twelves = published("twelve.json")
     small = min((b for b in boards if b["published"]), key=lambda b: b["facts"]["read"])
+    slow, asked_by = busy(people)
     data = [{"id": b["id"], "credit": b["credit"], "ant": b["ant"], "heading": b["heading"], "black": b["black"],
              "end": b["end"], "chapters": b["chapters"]} for b in boards]
     fields = {
@@ -557,13 +583,13 @@ def page(boards, people, private):
         "low": rows_n[0]["count"], "high": rows_n[-1]["count"],
         "compare": compare(boards), "ten_title": ten_title, "ten": tens, "eleven_title": eleven_title, "eleven": elevens, "twelve_title": twelve_title, "twelve": twelves, "race_title": title, "race": rows,
         "people": people_list(people), "links": links(), "climb": climb(boards), "results": results(boards, people), "open": questions(boards, people),
-        "theorem_link": theorem_link(), "repo": REPO, "thread": THREAD,
+        "theorem_link": theorem_link(), "busy": slow, "busy_asked": asked_by, "repo": REPO, "thread": THREAD,
         "fold_board": small["id"], "fold_count": small["count"],
         "footer_links": " ".join([link(REPO, "Source and data"), link("data/boards.json", "All starts as JSON"),
                                   link(f"{REPO}/blob/main/tools/fold.py", "The checking program")]),
     }
     raw = {"sign", "details", "road", "groups", "compare", "ten", "eleven", "twelve", "race", "people", "links", "private_notice", "footer_links",
-           "climb", "results", "open", "theorem_link"}
+           "climb", "results", "open", "theorem_link", "busy"}
     text = (SITE / "page.html").read_text()
     for key, value in fields.items():
         text = text.replace("{{" + key + "}}", str(value) if key in raw else e(value))
@@ -612,7 +638,7 @@ def write(out, private):
         {"about": "Starts from which Langton's ant never builds a highway: the first one and those with fewer than 100 black squares. "
                   "White: turn right. Black: turn left. x grows to the east, y to the north. Headings 0 to 3 are north, east, south, west.",
          "boards": listing}, ensure_ascii=False, indent=1) + "\n")
-    for name in ("race.json", "people.json", "links.json", "ten.json", "eleven.json", "twelve.json", "firsts.json", "delay.json"):
+    for name in ("race.json", "people.json", "links.json", "ten.json", "eleven.json", "twelve.json", "firsts.json", "delay.json", "busy.json"):
         shutil.copy(DATA / name, out / "data" / name)
     for name, data in (("results.json", proved(boards)), ("open.json", asked(boards))):
         (out / "data" / name).write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")

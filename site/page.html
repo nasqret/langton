@@ -29,6 +29,7 @@
     <a href="#every">Every number</a>
     <a href="#proved">What is proved</a>
     <a href="#open">What is open</a>
+    <a href="#busy">The busy ant</a>
     <a href="#check">Check a start</a>
     <a href="#race">The race</a>
     <a href="#compare">Compare</a>
@@ -172,6 +173,18 @@
   <p>For decades the big question was the highway conjecture: from every finite start, the ant ends up on the highway. It is false. These questions are open, as far as we know. Pick one and make it yours.</p>
   {{open}}
   <p class="note"><a href="data/open.json">The questions as JSON</a></p>
+</section>
+
+<section id="busy">
+  <h2>The busy ant</h2>
+  <p>How long can the ant go before it settles, if it begins with only a few black squares? <a href="{{busy_asked}}">Malo Tarpin asked</a> for such a “busy ant number” on 26 December 2026. A square far out on the highway can hold it off as long as you like, so the distance has to count too:</p>
+  <p class="theorem">J(n, R) is the largest number of steps before the highway begins, over all starts that reach the highway and have at most n black squares, none of them more than R rows or columns away from the ant.</p>
+  <p>So the squares lie in a box of 2R + 1 rows and columns with the ant in the middle, and the ant’s own square may be black, too. From the empty grid the highway begins at step 9,977.</p>
+  {{busy}}
+  <p>Qunxing has classified all starts with up to three squares, and far out these numbers grow like clockwork. With one square it is 208 steps for every two rows, from R = 375 on: the ant runs out on the highway, meets the square and has to come back. With two squares it is 520 steps for every two rows, from R = 1,843 on, and with three 33,580 steps for every 46 rows, from R = 1,089 on. For four squares nobody knows the law.</p>
+  <p>Would you like to take a place? Post your squares in the open thread, the ant on 0,0 facing north, for example <code>4: 2,2 -3,1 -3,0 -2,-4</code>. Your browser can <a href="#check">check it first</a>. We then prove the number with <a href="{{repo}}/blob/main/tools/highway.py">this program</a>, and the place goes to its finder. Complete counts are as welcome as slow starts, because only they make a number final. From nine squares on, some starts never reach the highway and spiral for ever. Those do not count here. At which step does such a spiral begin? A good definition is welcome, too.</p>
+  <p class="row"><a class="go" href="{{thread}}">Open thread on GitHub</a></p>
+  <p class="note"><a href="data/busy.json">All starts and counts as JSON</a>, <a href="{{repo}}/blob/main/tools/busy.cpp">a program that counts</a></p>
 </section>
 
 <section id="check">

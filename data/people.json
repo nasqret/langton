@@ -587,6 +587,20 @@
      "https://github.com/nasqret/langton/issues/1#issuecomment-8067782045"
     ]
    ]
+  },
+  {
+   "id": "tarpin",
+   "name": "Malo Tarpin",
+   "short": "Malo Tarpin",
+   "about": "@MaloTarpin on Mastodon",
+   "role": "lower",
+   "did": "Asked for a busy ant number: how long can the ant go before it settles, for a given number of black squares? The table of the busy ant goes back to this question.",
+   "links": [
+    [
+     "The question",
+     "https://mathstodon.xyz/@MaloTarpin/117853395367565293"
+    ]
+   ]
   }
  ]
 }

@@ -925,9 +925,13 @@
       [
        "The method, by Baris Ari",
        "https://github.com/barislabs/langtons-ant-highway-certificates/blob/main/extension/Far.md"
+      ],
+      [
+       "A second check, by Baris Ari",
+       "https://github.com/barislabs/langtons-ant-highway-certificates/tree/main/nines"
       ]
      ],
-     "note": "So a start with eight squares that avoids the highway shares at most six squares with each of the three, if the ant starts in the same place. We repeated the finite part, 2,481,008 boards, with a program of our own and ran every infinite family at its 60 shortest distances, another 1,685,640 boards. One family has five black squares. Each time its last square moves by (−2, −2), the highway begins 416 steps later, at step 174,207 + 416n. We checked it for every n up to 400."
+     "note": "So a start with eight squares that avoids the highway shares at most six squares with each of the three, if the ant starts in the same place. We repeated the finite part, 2,481,008 boards, with a program of our own and ran every infinite family at its 60 shortest distances, another 1,685,640 boards. One family has five black squares. Each time its last square moves by (−2, −2), the highway begins 416 steps later, at step 174,207 + 416n. We checked it for every n up to 400. Baris Ari has checked this family for every n and the starts that keep three or seven of the nine squares, with a separate program."
     },
     {
      "id": "delays",
