@@ -4414,7 +4414,13 @@
    "source": "https://nasqret.github.io/langton/#9",
    "tools": "Claude Code",
    "story": "Found by a computer search run with Claude Code.",
-   "proofs": [],
+   "proofs": [
+    {
+     "kind": "lean",
+     "label": "Lean 4 proof by Henrique Balieiro",
+     "url": "https://github.com/henriquebalieiro/langton-ant-10-squares/blob/ff328873bd711e680970c717c980e42efec82fe5/lean/Naskrecki9.lean"
+    }
+   ],
    "links": [
     {
      "label": "Data file",
@@ -4501,7 +4507,7 @@
      "url": "https://github.com/henriquebalieiro/langton-ant-10-squares"
     }
    ],
-   "licence": "No licence is given. Listed here at the author’s request."
+   "licence": "MIT"
   },
   {
    "id": "10d",
@@ -4580,7 +4586,7 @@
      "url": "https://github.com/henriquebalieiro/langton-ant-10-squares"
     }
    ],
-   "licence": "No licence is given. Listed here at the author’s request."
+   "licence": "MIT"
   },
   {
    "id": "9b",
@@ -4655,7 +4661,7 @@
      "url": "https://github.com/henriquebalieiro/langton-ant-10-squares"
     }
    ],
-   "licence": "No licence is given. Listed here at the author’s request."
+   "licence": "MIT"
   },
   {
    "id": "9c",
@@ -4730,7 +4736,7 @@
      "url": "https://github.com/henriquebalieiro/langton-ant-10-squares"
     }
    ],
-   "licence": "No licence is given. Listed here at the author’s request."
+   "licence": "MIT"
   }
  ]
 }

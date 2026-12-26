@@ -39,15 +39,19 @@
        "https://nasqret.github.io/langton/#9"
       ],
       [
-       "Lean proof of the second start",
-       "https://github.com/henriquebalieiro/langton-ant-10-squares/blob/23ea9b8d54f956ce5a58c7ec4bc1d63211a985a9/lean/Nine.lean"
+       "Its Lean proof, by Henrique Balieiro",
+       "https://github.com/henriquebalieiro/langton-ant-10-squares/blob/ff328873bd711e680970c717c980e42efec82fe5/lean/Naskrecki9.lean"
+      ],
+      [
+       "of the second start",
+       "https://github.com/henriquebalieiro/langton-ant-10-squares/blob/ff328873bd711e680970c717c980e42efec82fe5/lean/Nine.lean"
       ],
       [
        "of the third",
-       "https://github.com/henriquebalieiro/langton-ant-10-squares/blob/23ea9b8d54f956ce5a58c7ec4bc1d63211a985a9/lean/Nine2.lean"
+       "https://github.com/henriquebalieiro/langton-ant-10-squares/blob/ff328873bd711e680970c717c980e42efec82fe5/lean/Nine2.lean"
       ]
      ],
-     "note": "The first start came with a proof by program. Henrique Balieiro found two more from its first five squares, proved both in Lean, and reports that the first one passes the same Lean proof. Our own program confirms all three."
+     "note": "Henrique Balieiro found two more starts from the first five squares of the first one, and proved all three in Lean. Our own program confirms all three. We have read the Lean statements, but not built the proofs."
     },
     {
      "id": "10",
