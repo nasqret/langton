@@ -894,6 +894,38 @@
      "note": "So a start with eight squares that avoids the highway shares at most six squares with each of the three, if the ant starts in the same place. We repeated the finite part, 2,481,008 boards, with a program of our own and ran every infinite family at its 60 shortest distances, another 1,685,640 boards. One family has five black squares. Each time its last square moves by (−2, −2), the highway begins 416 steps later, at step 174,207 + 416n. We checked it for every n up to 400."
     },
     {
+     "id": "delays",
+     "says": "One black square moves away diagonally, two columns and two rows at a time, and all others stay. In 16 families the highway then begins later by the same number of steps each time, with every multiple of 104 from 416 to 1,768. Two of the families need only three black squares: the highway begins at step 162,425 + 520n or at step 166,320 + 624n, for every n from 0 on.",
+     "by": [
+      "aussiemini"
+     ],
+     "when": "2026-12-26",
+     "how": "program",
+     "links": [
+      [
+       "The argument",
+       "https://github.com/Aussiemini/langton-spirals/blob/d08191c6ebf2fab74c0c4c2288b6bbdc78f3c8bb/highway-delays.md"
+      ],
+      [
+       "All starts",
+       "https://github.com/Aussiemini/langton-spirals/blob/d08191c6ebf2fab74c0c4c2288b6bbdc78f3c8bb/highway-cases.json"
+      ],
+      [
+       "Program",
+       "https://github.com/Aussiemini/langton-spirals/blob/d08191c6ebf2fab74c0c4c2288b6bbdc78f3c8bb/HighwayDelays.py"
+      ],
+      [
+       "First posted here",
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8095681227"
+      ],
+      [
+       "The method, by Baris Ari",
+       "https://github.com/barislabs/langtons-ant-highway-certificates/blob/main/extension/Far.md"
+      ]
+     ],
+     "note": "The largest gain, 17 periods of the highway for each move, uses 562 black squares. We ran every family for all n up to 400 with a simulator of our own and compared all turns, 6,416 starts in total. A second program of ours repeated the finite part of the argument and the test that the last highway never meets a square that has changed. The argument is not in Lean and has not been refereed. If Qunxing's bound for three black squares is right, a family with three squares can gain at most 14 periods for each move. Whether one moving square can gain any number of periods is open."
+    },
+    {
      "id": "random",
      "says": "Most sparse random starts. Put R black squares at random into the square of radius R around the ant. As R grows, the chance of the highway stays above 93 percent.",
      "by": [

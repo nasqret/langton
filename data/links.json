@@ -221,7 +221,7 @@
     [
      "Aussiemini/langton-spirals",
      "https://github.com/Aussiemini/langton-spirals",
-     "The three starts with nine squares: which squares the ant never visits, and what one more black square does. Notes, Java and Python"
+     "The three starts with nine squares: which squares the ant never visits, and what one more black square does. Also 16 families in which one moving square delays the highway. Notes, Java and Python"
     ]
    ]
   },
