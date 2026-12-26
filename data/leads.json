@@ -1,6 +1,22 @@
 {
  "leads": [
   {
+   "url": "https://github.com/Aussiemini/langton-spirals",
+   "title": "Aussiemini/langton-spirals",
+   "source": "GitHub repositories",
+   "seen": "2026-12-26T14:01:52Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8094767906",
+   "title": "Answer by Aussiemini in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-26T14:01:52Z",
+   "status": "new",
+   "best": null
+  },
+  {
    "url": "https://github.com/blueprint202609/langton-ant-19",
    "title": "blueprint202609/langton-ant-19",
    "source": "GitHub repositories",
