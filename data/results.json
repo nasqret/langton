@@ -159,6 +159,26 @@
      "note": "It is the start with a black square on (9, −2). The ant begins on (0, 0) and faces north. Each of the squares that it never visits can also be black at the start, and not a single turn changes. The argument builds on the double laps in offroad-ant's Lean proof. We have checked it, above all the step from a finite box to the whole plane, and our own program gets the same list and the same numbers of visits from two different ways to cut the walk into double laps. Aussiemini writes that ChatGPT (Codex) derived the result. It is not in Lean and has not been refereed."
     },
     {
+     "id": "unvisited9",
+     "says": "From each of the three starts with nine squares the ant never visits infinitely many squares, and all of them are known. From radius 15 on there are exactly four in every square ring around its first square.",
+     "by": [
+      "aussiemini"
+     ],
+     "when": "2026-12-26",
+     "how": "program",
+     "links": [
+      [
+       "The lists, the argument and a program",
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8094382708"
+      ],
+      [
+       "The three starts",
+       "#proved-9"
+      ]
+     ],
+     "note": "The square from −N to N contains 4N − 31, 4N − 29 and 4N − 30 of them for the three starts, for every N ≥ 14. The square (5, 3) is visited most often, 23 times. Far out a quarter of all squares is visited twice, half of them four times and a quarter six times. We compared the lists and the numbers with a simulation of our own up to radius 600. For the whole plane the argument uses the regular double laps, which our program proves for all three starts. It is not in Lean and has not been refereed."
+    },
+    {
      "id": "outlines",
      "says": "The spiral need not be a plain square. It can look like an L, a T, a plus or a staircase.",
      "by": [
