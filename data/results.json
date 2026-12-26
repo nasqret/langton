@@ -395,6 +395,30 @@
      "note": "The first mark of a pair changes the corner, and the second one changes it back. An example with two pairs ends on the highway if the extra squares are left out, and also if the marks are left out. We built the starts with three, four, five and eight pairs again from their definition. They have 2,678 to 4,973 black squares. A plain ant makes all the turns of the theorem, for up to 12.7 million steps, and our own checker confirms that none of these starts ever builds a highway. We have read the Lean statement, but not built the proof."
     },
     {
+     "id": "message",
+     "says": "A finite start can carry a message. For every list of whole numbers there is one from which the ant meets the numbers one after the other while its spiral grows. It never builds a highway.",
+     "by": [
+      "aether"
+     ],
+     "when": "2026-12-26",
+     "how": "lean",
+     "links": [
+      [
+       "Lean proof",
+       "https://github.com/Aether-254/langtonsant/blob/62a2aad21133a14f97b8fd9c74bfee2c83e7bbcb/JointMessage.lean"
+      ],
+      [
+       "The start that says “Hi”",
+       "https://github.com/Aether-254/langtonsant/tree/62a2aad21133a14f97b8fd9c74bfee2c83e7bbcb/research/spiral-joints/message"
+      ],
+      [
+       "What is proved",
+       "https://github.com/Aether-254/langtonsant/blob/62a2aad21133a14f97b8fd9c74bfee2c83e7bbcb/research/spiral-joints/corners/buried/README.md"
+      ]
+     ],
+     "note": "The numbers are distances between pairs of marks in one wall of an L-shaped spiral. The corner that points inwards moves along this wall and uses up one pair after the other. After the last pair the spiral grows regularly for ever. The start that says “Hi” has 6,944 black squares. We ran it with our own program, which proves that it is a regular spiral from step 30,611,692 on. We have read the Lean statements, but not built the proof."
+    },
+    {
      "id": "squares",
      "says": "There are infinitely many square spirals. Each corner of the first one can be stretched, 30 steps at a time.",
      "by": [

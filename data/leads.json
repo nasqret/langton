@@ -1,24 +1,6 @@
 {
  "leads": [
   {
-   "url": "https://github.com/henriquebalieiro/langton-ant-10-squares",
-   "title": "henriquebalieiro/langton-ant-10-squares",
-   "source": "GitHub repositories",
-   "seen": "2026-12-26T03:42:33Z",
-   "status": "new",
-   "best": 9,
-   "changed": "2026-12-26T03:38:12Z"
-  },
-  {
-   "url": "https://github.com/Aether-254/langtonsant",
-   "title": "Aether-254/langtonsant",
-   "source": "GitHub repositories",
-   "seen": "2026-12-26T03:42:33Z",
-   "status": "new",
-   "best": 12,
-   "changed": "2026-12-26T03:32:52Z"
-  },
-  {
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8083617280",
    "title": "Answer by henriquebalieiro in our repository",
    "source": "GitHub issues and answers to us",
@@ -115,6 +97,15 @@
    "mentions": 5
   },
   {
+   "url": "https://github.com/henriquebalieiro/langton-ant-10-squares",
+   "title": "henriquebalieiro/langton-ant-10-squares",
+   "source": "GitHub repositories",
+   "seen": "2026-12-25T23:42:10Z",
+   "status": "reviewed",
+   "best": 9,
+   "changed": "2026-12-25T22:31:56Z"
+  },
+  {
    "url": "https://github.com/oliverboersma/langtons-ant-4x4",
    "title": "oliverboersma/langtons-ant-4x4",
    "source": "GitHub repositories",
@@ -163,6 +154,15 @@
    "seen": "2026-12-25T16:01:17Z",
    "status": "reviewed",
    "best": null
+  },
+  {
+   "url": "https://github.com/Aether-254/langtonsant",
+   "title": "Aether-254/langtonsant",
+   "source": "GitHub repositories",
+   "seen": "2026-12-25T15:58:41Z",
+   "status": "reviewed",
+   "best": 12,
+   "changed": "2026-12-25T15:42:05Z"
   },
   {
    "url": "https://github.com/blueprint202609/langton-ant-19",
