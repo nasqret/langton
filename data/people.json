@@ -579,16 +579,12 @@
    "did": "Gave the full list of the squares that the ant never visits, for the first start with 10 black squares and for the three with nine, with an argument for the whole plane. Also showed that parts of the three starts with nine, plus one square anywhere, always lead to the highway.",
    "links": [
     [
-     "The unvisited squares",
+     "GitHub",
+     "https://github.com/Aussiemini/langton-spirals"
+    ],
+    [
+     "The unvisited squares, ten",
      "https://github.com/nasqret/langton/issues/1#issuecomment-8067782045"
-    ],
-    [
-     "The same for nine squares",
-     "https://github.com/nasqret/langton/issues/1#issuecomment-8094382708"
-    ],
-    [
-     "One square more",
-     "https://github.com/nasqret/langton/issues/1#issuecomment-8094254285"
     ]
    ]
   }

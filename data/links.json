@@ -217,6 +217,11 @@
      "rayhandestian/slow-ants",
      "https://github.com/rayhandestian/slow-ants",
      "Why some ants with other rules spread so slowly, and a conjectured link to the Ising model"
+    ],
+    [
+     "Aussiemini/langton-spirals",
+     "https://github.com/Aussiemini/langton-spirals",
+     "The three starts with nine squares: which squares the ant never visits, and what one more black square does. Notes, Java and Python"
     ]
    ]
   },

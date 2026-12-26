@@ -168,7 +168,15 @@
      "how": "program",
      "links": [
       [
-       "The lists, the argument and a program",
+       "The lists and the argument",
+       "https://github.com/Aussiemini/langton-spirals/blob/9917c6062573cb02295cff0eb9238f1a4a98e8d0/visits.md"
+      ],
+      [
+       "Program",
+       "https://github.com/Aussiemini/langton-spirals/blob/9917c6062573cb02295cff0eb9238f1a4a98e8d0/Langton9.py"
+      ],
+      [
+       "First posted here",
        "https://github.com/nasqret/langton/issues/1#issuecomment-8094382708"
       ],
       [
@@ -867,7 +875,15 @@
      "how": "program",
      "links": [
       [
-       "Argument and program",
+       "The argument",
+       "https://github.com/Aussiemini/langton-spirals/blob/9917c6062573cb02295cff0eb9238f1a4a98e8d0/one-square.md"
+      ],
+      [
+       "Program",
+       "https://github.com/Aussiemini/langton-spirals/blob/9917c6062573cb02295cff0eb9238f1a4a98e8d0/Extensions.java"
+      ],
+      [
+       "First posted here",
        "https://github.com/nasqret/langton/issues/1#issuecomment-8094254285"
       ],
       [
