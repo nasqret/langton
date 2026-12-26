@@ -49,6 +49,10 @@
       [
        "of the third",
        "https://github.com/henriquebalieiro/langton-ant-10-squares/blob/ff328873bd711e680970c717c980e42efec82fe5/lean/Nine2.lean"
+      ],
+      [
+       "The paper by Henrique Balieiro",
+       "https://hexagonmath.org/abs/2612.08547v1"
       ]
      ],
      "note": "Henrique Balieiro found two more starts from the first five squares of the first one, and proved all three in Lean. Our own program confirms all three. We have read the Lean statements, but not built the proofs."
@@ -69,6 +73,10 @@
       [
        "Of the second start",
        "https://github.com/gtjmpaamgdgtpdj/langton-ant-97/blob/5bd8609806adae34366b9140258bb1c825d2e5fa/ten/Langton10_2.lean"
+      ],
+      [
+       "The paper by Henrique Balieiro",
+       "https://hexagonmath.org/abs/2612.08547v1"
       ]
      ],
      "note": "Two starts that differ in one square. Our own program confirms both."
@@ -708,6 +716,10 @@
       [
        "The open question",
        "#open-four"
+      ],
+      [
+       "The paper by Henrique Balieiro",
+       "https://hexagonmath.org/abs/2612.08547v1"
       ]
      ],
      "note": "In 14,622,025,414 of these starts at least one square lies outside the 21 × 21 square around the ant. We wrote a program of our own from the rules alone. It finds the same number of starts, ran every one of them to the end, and all of them reach the highway. The slowest is the same, (11,7) (4,18) (43,36) (43,42). This is a search, not a proof for four squares anywhere."
