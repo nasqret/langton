@@ -93,6 +93,8 @@ button, select {
   padding: 6px 12px 5px; cursor: pointer; line-height: 1.4;
 }
 button:hover { border-color: currentColor; }
+button > * { pointer-events: none; }   /* a press belongs to the button, not to its text or picture */
+button { touch-action: manipulation; }
 .go { background: var(--sign); border-color: var(--sign); color: #fff; font-weight: 600; padding: 9px 18px 7px; }
 .go:hover { background: #00486f; border-color: #00486f; }
 a.go { display: inline-block; border-radius: 7px; text-decoration: none; }
@@ -269,7 +271,7 @@ th[aria-sort="descending"] button::after { transform: translateY(3px) rotate(180
 #busy .theorem { margin: 20px 0 24px; }
 #busy p + p, #busy .note + p { margin-top: 14px; }
 #busy .scroll { margin: 22px 0 14px; }
-.busy { width: auto; font-variant-numeric: tabular-nums; }
+.busy { width: auto; font-variant-numeric: tabular-nums; border-collapse: separate; border-spacing: 0; }
 .busy :is(th, td) { text-align: right; white-space: nowrap; padding-left: 14px; padding-right: 10px; }
 .busy tbody :is(th, td) { vertical-align: baseline; }
 .busy thead tr:first-child th { border-bottom: 0; }
@@ -278,6 +280,7 @@ th[aria-sort="descending"] button::after { transform: translateY(3px) rotate(180
 .busy [scope="colgroup"] { text-align: left; }
 .busy tbody th { font-size: 1.25rem; font-weight: 800; border-bottom: 1px solid var(--line); }
 .busy button { border: 0; padding: 0; background: none; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+.busy :is(tbody th, thead tr:first-child th:first-child) { position: sticky; left: 0; z-index: 1; background: var(--page); }
 .busy button:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 .busy small { display: block; font-size: 0.875rem; color: var(--muted); }
 .busy .open { border-bottom: 4px solid var(--works); }
@@ -448,7 +451,7 @@ footer p + p { margin-top: 8px; }
 .thumbs svg { display: block; width: 100%; height: auto; }
 
 /* Without scripts the text and pictures stay, and what cannot work goes. */
-html:not(.js) :is(.shown, #jump, .stage canvas, .lens, .deck, .gauges, #chapters, .legend, .live, button, #check, #folding, #proof input, #proof label, #every input, #every label, #climbboard) { display: none; }
+html:not(.js) :is(.shown, #jump, .stage canvas, .lens, .deck, .gauges, #chapters, .legend, .live, button:not([data-slow]), #check, #folding, #proof input, #proof label, #every input, #every label, #climbboard) { display: none; }
 html:not(.js) .board + .board { margin-top: 56px; }
 .still { display: block; width: 100%; height: auto; image-rendering: pixelated; }
 @media print { .top, .viewer, #check, #updates { display: none; } .board[hidden]:not(#bnumber) { display: block !important; } }

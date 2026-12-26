@@ -33,6 +33,7 @@ const scrub = $('#scrub');
 const playButton = $('#play');
 const verdict = $('#verdict');
 
+let shows = null;   // what the button says now
 const viewer = new Viewer($('#board'), (v) => {
   const { walk } = v;
   $('#step').textContent = num(walk.time);
@@ -40,8 +41,11 @@ const viewer = new Viewer($('#board'), (v) => {
   $('#pose').textContent = `(${walk.x}, ${walk.y}) facing ${HEADINGS[walk.heading]}`.replace(/-/g, '−');
   if (document.activeElement !== scrub || v.playing) scrub.value = Math.round(v.progress * 1000);
   scrub.setAttribute('aria-valuetext', `step ${num(walk.time)}`);
-  playButton.setAttribute('aria-pressed', v.playing);
-  playButton.lastElementChild.textContent = v.playing ? 'Pause' : 'Play';
+  if (shows !== v.playing) {   // not in every frame: Safari drops a click if the text is written again while the button is down
+    shows = v.playing;
+    playButton.setAttribute('aria-pressed', shows);
+    playButton.lastElementChild.textContent = shows ? 'Pause' : 'Play';
+  }
   for (const c of $$('#chapters button')) c.setAttribute('aria-current', Number(c.dataset.step) === walk.time);
 });
 
@@ -59,6 +63,7 @@ function open(b, { play = false, push = false } = {}) {
     a.hidden = a.id !== `b${b.id}`;
     a.removeAttribute('data-more');
   }
+  for (const a of $$('.thumbs [aria-pressed="true"]')) a.setAttribute('aria-pressed', 'false');
   $('#chapters').replaceChildren(...b.chapters.map(({ step, label, image, picture }) => {
     const button = document.createElement('button');
     button.type = 'button';
@@ -74,6 +79,15 @@ function open(b, { play = false, push = false } = {}) {
   caption(b);
   if (push) history.replaceState(null, '', `#${b.id === 'number' ? b.count : b.id}`);
   if (play) viewer.play();
+}
+
+/** Show a start that has no entry of its own above: its credit, and what is known about it. */
+function extra({ black, ant = [0, 0], heading = 0 }, end, credit, words) {
+  open({ id: 'extra', black, ant, heading, end, credit, chapters: [] });
+  verdict.hidden = false;
+  verdict.textContent = words;
+  toBoard();
+  if (!calm()) viewer.play();
 }
 
 function select(id, options) {
@@ -116,8 +130,9 @@ async function go(n, options) {
 /** Who and how many, over the board, with the way to the neighbours. */
 function caption(b) {
   const n = b.black.length, bold = document.createElement('b');
-  bold.textContent = `${n} squares`;
+  bold.textContent = `${num(n)} ${n === 1 ? 'square' : 'squares'}`;
   $('#shown').replaceChildren(bold, ` ${b.credit}`);
+  $('.shown .pair').hidden = b.id === 'extra';   // the neighbours belong to the list of spirals
   for (const [button, m, text] of [[$('#less'), n - 1, `‹ ${n - 1}`], [$('#more'), n + 1, `${n + 1} ›`]]) {
     button.textContent = text;
     button.disabled = !slots.has(m);
@@ -301,13 +316,8 @@ $('.compare tbody').addEventListener('click', (e) => {
 // --- a start for every number --------------------------------------------------------
 
 connect(boards.get('12'), (board, n, steps) => {
-  edit(false);
-  viewer.load({ ...board, edited: true }, steps + 60000);
-  caption({ ...board, id: 'climb', credit: steps ? 'on the way to Peiyuan Cai’s start' : 'Peiyuan Cai' });
-  verdict.hidden = false;
-  verdict.textContent = steps ? `After ${num(steps)} ${steps === 1 ? 'step' : 'steps'} the ant reaches Cai’s 12 squares, then it spirals forever.` : 'Cai’s 12 squares.';
-  toBoard();
-  if (!calm()) viewer.play();
+  extra(board, steps + 60000, steps ? 'on the way to Peiyuan Cai’s start' : 'Peiyuan Cai',
+    steps ? `After ${num(steps)} ${steps === 1 ? 'step' : 'steps'} the ant reaches Cai’s 12 squares, then it spirals forever.` : 'Cai’s 12 squares.');
 });
 
 // --- what is proved ------------------------------------------------------------------
@@ -330,13 +340,8 @@ for (const box of $$('.thumbs[data-starts]')) box.addEventListener('click', asyn
   const file = box.dataset.starts;
   lists[file] ??= fetch(file).then((r) => r.json());
   const i = Number(button.dataset.start), start = (await lists[file]).starts[i];
-  edit(false);
-  for (const b of $$('.thumbs button')) b.setAttribute('aria-pressed', b === button);
-  viewer.load({ black: start.black, ant: [0, 0], heading: 0, edited: true }, start.settles + 60000);
-  verdict.hidden = false;
-  verdict.textContent = `Start ${i + 1} by ${start.by}. The pattern sets in at step ${num(start.settles)}.`;
-  panel.scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' });
-  if (!calm()) viewer.play();
+  extra(start, start.settles + 60000, start.by, `Start ${i + 1}. The pattern sets in at step ${num(start.settles)}.`);
+  button.setAttribute('aria-pressed', 'true');
 });
 
 // --- the busy ant ----------------------------------------------------------------------
@@ -346,14 +351,10 @@ $('.busy').onclick = async (e) => {
   const button = e.target.closest('[data-slow]');
   if (!button) return;
   slow ??= fetch('data/busy.json').then((r) => r.json());
-  const start = (await slow).starts[Number(button.dataset.slow)], n = start.black.length;
-  edit(false);
-  viewer.load({ black: start.black, ant: [0, 0], heading: 0, edited: true }, start.steps + 20000);
-  $('#shown').replaceChildren(Object.assign(document.createElement('b'), { textContent: `${n} ${n === 1 ? 'square' : 'squares'}` }), ` ${button.nextElementSibling.textContent}`);
-  verdict.hidden = false;
-  verdict.textContent = `The highway begins at step ${num(start.steps)}.`;
-  toBoard();
-  if (!calm()) viewer.play();
+  const start = (await slow).starts[Number(button.dataset.slow)];
+  const place = button.closest('td'), R = $$('.busy thead tr:last-child th')[place.cellIndex - 1].textContent;
+  extra(start, start.steps + 20000, button.nextElementSibling.textContent,
+    `The highway begins at step ${num(start.steps)}. J(${place.parentNode.cells[0].textContent}, ${R}) ${place.matches('.open') ? 'is at least that' : 'is that number'}. ${button.title}.`);
 };
 
 // --- a start that takes long ---------------------------------------------------------
@@ -363,13 +364,7 @@ for (const button of $$('[data-watch]')) {
     const d = await fetch(button.dataset.watch).then((r) => r.json());
     const black = [], [left, top] = d.corner;
     d.rows.forEach((r, j) => [...r].forEach((c, i) => { if (c === 'X') black.push([left + i, top - j]); }));
-    edit(false);
-    viewer.load({ black, ant: d.ant, heading: d.heading, edited: true }, d.T + 20000);
-    $('#shown').replaceChildren(Object.assign(document.createElement('b'), { textContent: `${num(black.length)} squares` }), ` ${d.credit}`);
-    verdict.hidden = false;
-    verdict.textContent = `The highway begins at step ${num(d.T)}.`;
-    toBoard();
-    if (!calm()) viewer.play();
+    extra({ black, ant: d.ant, heading: d.heading }, d.T + 20000, d.credit, `The highway begins at step ${num(d.T)}.`);
   };
 }
 
@@ -433,8 +428,7 @@ form.onsubmit = async (e) => {
   watch.type = 'button';
   watch.textContent = 'Watch it run';
   watch.onclick = () => {
-    viewer.load({ ...board, edited: true }, answer.verdict === 'highway' ? Math.max(12000, Math.min(Math.round(answer.from * 1.25), answer.from + 90000)) : 80000);
-    panel.scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' });
+    extra(board, answer.verdict === 'highway' ? Math.max(12000, Math.min(Math.round(answer.from * 1.25), answer.from + 90000)) : 80000, 'your start', say(answer));
     viewer.play();
   };
   const parts = [line, watch];
@@ -448,9 +442,10 @@ form.onsubmit = async (e) => {
   tell(...parts);
 };
 $('#fill').onclick = () => {
-  form.squares.value = current.black.map((c) => c.join(' ')).join('\n');
-  [form.x.value, form.y.value] = current.ant;
-  form.heading.value = current.heading;
+  const { black, ant, heading } = viewer.board;
+  form.squares.value = black.map((c) => c.join(' ')).join('\n');
+  [form.x.value, form.y.value] = ant;
+  form.heading.value = heading;
   form.squares.focus();
 };
 
