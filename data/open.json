@@ -4,7 +4,7 @@
   {
    "id": "smallest",
    "question": "How few black squares can avoid the highway?",
-   "known": "The smallest known start has {best}. Every number from {best} up works. With up to three black squares the ant always reaches the highway. So the answer is between 4 and {best}. If four, five or six squares are enough, one of them lies more than six squares away from the ant, along a row or a column. With seven squares one lies more than five away, with eight more than four. Kenichi Osaki ran all the other starts. Cai's 12 cannot be shortened by taking two squares away and adding one. Taking three away and adding two is open in general. Baris Ari proved for two large groups of such starts that they all reach the highway. For 51 starts with 12 squares, Aether-254 took two squares away and added one on the way of the ant, and always came to the highway. Our own program confirms it. The starts with 11 and 10 squares are not near these, they share at most three squares with any of them. Aussiemini showed that a start with eight squares shares at most six with each of the three starts with nine, if the ant starts in the same place. Henrique Balieiro kept the first four squares of the first start with nine and added four others in 4.5 billion ways, within limits that are named in the thread. No start with eight squares came out. That is a search, not a proof.",
+   "known": "The smallest known start has {best}. Every number from {best} up works. With up to three black squares the ant always reaches the highway. So the answer is between 4 and {best}. If four, five or six squares are enough, one of them lies more than six squares away from the ant, along a row or a column. With seven squares one lies more than five away, with eight more than four. Kenichi Osaki ran all the other starts. Cai's 12 cannot be shortened by taking two squares away and adding one. Taking three away and adding two is open in general. Baris Ari proved for two large groups of such starts that they all reach the highway. For 51 starts with 12 squares, Aether-254 took two squares away and added one on the way of the ant, and always came to the highway. Our own program confirms it. The starts with 11 and 10 squares are not near these, they share at most three squares with any of them. Aussiemini showed that a start with eight squares shares at most six with each of the three starts with nine, if the ant starts in the same place. Henrique Balieiro took the first four squares of 164 known starts, thirteen different sets, and added four others in 65.7 billion ways, within limits that are named there. No start with eight squares came out. That is a search, not a proof.",
    "settle": "A start with {below} or fewer, or a proof that there is none.",
    "links": [
     [
@@ -41,7 +41,7 @@
     ],
     [
      "A search for eight squares, by Henrique Balieiro",
-     "https://github.com/nasqret/langton/issues/1#issuecomment-8084034383"
+     "https://github.com/henriquebalieiro/langton-ant-10-squares/blob/0f800d63a9d4305bd7c0290d707642234ae13b97/searches/README.md"
     ]
    ],
    "working": [
@@ -54,7 +54,7 @@
   {
    "id": "four",
    "question": "Do four black squares always lead to the highway?",
-   "known": "Three do. If the ant never reads one of the four, that square can be dropped, so only starts that use all four are left. In the 21 × 21 square around the ant there is no exception.",
+   "known": "Three do. If the ant never reads one of the four, that square can be dropped, so only starts that use all four are left. In the 21 × 21 square around the ant there is no exception. Henrique Balieiro also ran 15.1 billion starts along the ant's way, most of them with a square outside that area, and all of them reach the highway. Our own program confirms it.",
    "settle": "A proof for every position, or one start with four squares that avoids the highway.",
    "links": [
     [
@@ -62,11 +62,18 @@
      "#proved-around"
     ],
     [
+     "15.1 billion starts, by Henrique Balieiro",
+     "#proved-fourway"
+    ],
+    [
      "What remains, in Chinese",
      "https://github.com/Mutsu-Saki-841/Langton-Highway/blob/main/guide/open-problems.md"
     ]
    ],
-   "asked": "qunxing"
+   "asked": "qunxing",
+   "working": [
+    "balieiro"
+   ]
   },
   {
    "id": "second",

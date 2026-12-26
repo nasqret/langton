@@ -689,6 +689,30 @@
      "note": "Our own program finds the same numbers for the nine slow starts that the report lists. Neither this result nor the one for six squares contains the other."
     },
     {
+     "id": "fourway",
+     "says": "Four black squares along the ant's way, in 15,140,616,345 starts. Each square is white when the ant first reads it. That happens at step 9,000 at the latest, before the ant has left the square from −64 to 64, and at most 2,100 steps after the square before or after the last piece of straight wall. The slowest start needs 409,885 steps.",
+     "by": [
+      "balieiro"
+     ],
+     "when": "2026-12-26",
+     "how": "program",
+     "links": [
+      [
+       "Rules, checks and programs",
+       "https://github.com/henriquebalieiro/langton-ant-10-squares/blob/0f800d63a9d4305bd7c0290d707642234ae13b97/searches/README.md"
+      ],
+      [
+       "First posted here",
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8096607971"
+      ],
+      [
+       "The open question",
+       "#open-four"
+      ]
+     ],
+     "note": "In 14,622,025,414 of these starts at least one square lies outside the 21 × 21 square around the ant. We wrote a program of our own from the rules alone. It finds the same number of starts, ran every one of them to the end, and all of them reach the highway. The slowest is the same, (11,7) (4,18) (43,36) (43,42). This is a search, not a proof for four squares anywhere."
+    },
+    {
      "id": "4x4",
      "says": "Everything that fits into a 4 × 4 square together with the ant, after at most 152,597 steps. One pattern needs that many.",
      "by": [
