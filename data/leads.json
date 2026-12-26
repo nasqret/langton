@@ -1,6 +1,23 @@
 {
  "leads": [
   {
+   "url": "https://github.com/henriquebalieiro/langton-ant-10-squares",
+   "title": "henriquebalieiro/langton-ant-10-squares",
+   "source": "GitHub repositories",
+   "seen": "2026-12-26T17:08:57Z",
+   "status": "new",
+   "best": 9,
+   "changed": "2026-12-26T17:08:48Z"
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8098543339",
+   "title": "Answer by hggy6frdch-hue in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-26T17:08:57Z",
+   "status": "new",
+   "best": null
+  },
+  {
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8098411668",
    "title": "Answer by Aussiemini in our repository",
    "source": "GitHub issues and answers to us",
@@ -33,15 +50,6 @@
    "status": "reviewed",
    "best": 11,
    "changed": "2026-12-26T16:08:47Z"
-  },
-  {
-   "url": "https://github.com/henriquebalieiro/langton-ant-10-squares",
-   "title": "henriquebalieiro/langton-ant-10-squares",
-   "source": "GitHub repositories",
-   "seen": "2026-12-26T15:47:34Z",
-   "status": "reviewed",
-   "best": 9,
-   "changed": "2026-12-26T15:42:35Z"
   },
   {
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8096836170",
