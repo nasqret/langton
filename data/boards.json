@@ -4333,8 +4333,8 @@
    "where": "GitHub",
    "source": "https://github.com/gtjmpaamgdgtpdj/langton-ant-97#ten-black-squares",
    "tools": "Claude Opus 5.6",
-   "more": "11 starts",
-   "story": "One of eleven starts with 11 squares, published together with the two with 10. All of them share eight squares with those and choose three others. Offroad-ant proved three of them in Lean and ran the other eight for 30 million steps. We proved all eleven.",
+   "more": "15 starts",
+   "story": "One of fifteen starts with 11 squares. Eleven came out together with the two with 10 and share eight squares with them. The other four followed the same night and begin differently. Offroad-ant proved all fifteen in Lean, and we proved them too.",
    "proofs": [
     {
      "kind": "lean",
@@ -4343,6 +4343,10 @@
     }
    ],
    "links": [
+    {
+     "label": "All fifteen, with proofs",
+     "url": "https://github.com/gtjmpaamgdgtpdj/langton-ant-97/blob/3ffc527ede343fdbeada8ccbe45c642c256a4e54/README.md#eleven-black-squares"
+    },
     {
      "label": "How it was found, and what was tried for 9",
      "url": "https://github.com/gtjmpaamgdgtpdj/langton-ant-97/blob/5bd8609806adae34366b9140258bb1c825d2e5fa/README.md#notes-that-may-help"
@@ -4633,7 +4637,7 @@
    "where": "GitHub",
    "source": "https://github.com/henriquebalieiro/langton-ant-10-squares",
    "tools": "Claude",
-   "story": "The second start with 9 squares, 55 minutes after the first. Henrique Balieiro kept the first five squares that the ant meets in the first one and searched for the others. Seven of the nine squares are the same. It is the first start with 9 squares that has a published proof in Lean. Our program confirms it.",
+   "story": "The second start with 9 squares, 55 minutes after the first. Henrique Balieiro kept the first five squares that the ant meets in the first one and tried 3 billion ways to add four others. Seven of the nine squares are the same. It is the first start with 9 squares that has a published proof in Lean. Our program confirms it.",
    "proofs": [
     {
      "kind": "lean",
@@ -4643,8 +4647,83 @@
    ],
    "links": [
     {
-     "label": "All starts and notes",
-     "url": "https://github.com/henriquebalieiro/langton-ant-10-squares/blob/0d88c48e670b762f78dcb3cf99239f1343da0a64/README.md"
+     "label": "All starts, and how they were found",
+     "url": "https://github.com/henriquebalieiro/langton-ant-10-squares/blob/23ea9b8d54f956ce5a58c7ec4bc1d63211a985a9/README.md"
+    },
+    {
+     "label": "Repository",
+     "url": "https://github.com/henriquebalieiro/langton-ant-10-squares"
+    }
+   ],
+   "licence": "No licence is given. Listed here at the author’s request."
+  },
+  {
+   "id": "9c",
+   "count": 9,
+   "visibility": "public",
+   "ant": [
+    0,
+    0
+   ],
+   "heading": 0,
+   "black": [
+    [
+     -2,
+     1
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     5,
+     10
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     5,
+     14
+    ]
+   ],
+   "people": [
+    "balieiro"
+   ],
+   "credit": "Henrique Balieiro",
+   "published": "2026-12-26T03:38:09Z",
+   "where": "GitHub",
+   "source": "https://github.com/henriquebalieiro/langton-ant-10-squares",
+   "tools": "Claude",
+   "story": "The third start with 9 squares, from the same search. It shares seven squares with each of the other two. Behind these first five squares, the search found only these three ways to go on. Our program confirms this start too.",
+   "proofs": [
+    {
+     "kind": "lean",
+     "label": "Lean 4 proof by the author",
+     "url": "https://github.com/henriquebalieiro/langton-ant-10-squares/blob/23ea9b8d54f956ce5a58c7ec4bc1d63211a985a9/lean/Nine2.lean"
+    }
+   ],
+   "links": [
+    {
+     "label": "All starts, and how they were found",
+     "url": "https://github.com/henriquebalieiro/langton-ant-10-squares/blob/23ea9b8d54f956ce5a58c7ec4bc1d63211a985a9/README.md"
     },
     {
      "label": "Repository",

@@ -321,7 +321,7 @@ for (const button of $$('.choose button')) {
   };
 }
 
-// --- all starts with 10 and with 12 squares ------------------------------------------
+// --- all starts with 10, 11 and 12 squares -------------------------------------------
 
 const lists = {};
 for (const box of $$('.thumbs[data-starts]')) box.addEventListener('click', async (e) => {

@@ -16,6 +16,7 @@ black squares, with credits, pictures, animations and links, and checks each one
 |---:|---|---|
 | 9 | [Bartosz Naskręcki](https://nasqret.github.io/langton/#9) | 2026-12-26 02:27 |
 | 9 | [Henrique Balieiro](https://github.com/henriquebalieiro/langton-ant-10-squares) | 2026-12-26 03:22 |
+| 9 | [Henrique Balieiro](https://github.com/henriquebalieiro/langton-ant-10-squares) | 2026-12-26 03:38 |
 | 10 | [offroad-ant](https://github.com/gtjmpaamgdgtpdj/langton-ant-97#ten-black-squares) | 2026-12-25 10:31 |
 | 10 | [offroad-ant](https://github.com/gtjmpaamgdgtpdj/langton-ant-97#ten-black-squares) | 2026-12-25 10:31 |
 | 10 | [Henrique Balieiro](https://github.com/henriquebalieiro/langton-ant-10-squares) | 2026-12-25 18:44 |

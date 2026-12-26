@@ -352,6 +352,15 @@
    "record": false
   },
   {
+   "count": 11,
+   "who": "offroad",
+   "time": "2026-12-25T23:45:39Z",
+   "url": "https://github.com/gtjmpaamgdgtpdj/langton-ant-97/blob/3ffc527ede343fdbeada8ccbe45c642c256a4e54/README.md#eleven-black-squares",
+   "where": "GitHub",
+   "note": "Four more starts with 11 squares, with new beginnings",
+   "record": false
+  },
+  {
    "count": 9,
    "who": "naskrecki",
    "time": "2026-12-26T02:27:52Z",
@@ -367,6 +376,15 @@
    "url": "https://github.com/henriquebalieiro/langton-ant-10-squares",
    "where": "GitHub",
    "note": "A second start, with a proof in Lean",
+   "record": false
+  },
+  {
+   "count": 9,
+   "who": "balieiro",
+   "time": "2026-12-26T03:38:09Z",
+   "url": "https://github.com/henriquebalieiro/langton-ant-10-squares",
+   "where": "GitHub",
+   "note": "A third start, from the same search",
    "record": false
   }
  ]

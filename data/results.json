@@ -40,10 +40,14 @@
       ],
       [
        "Lean proof of the second start",
-       "https://github.com/henriquebalieiro/langton-ant-10-squares/blob/0d88c48e670b762f78dcb3cf99239f1343da0a64/lean/Nine.lean"
+       "https://github.com/henriquebalieiro/langton-ant-10-squares/blob/23ea9b8d54f956ce5a58c7ec4bc1d63211a985a9/lean/Nine.lean"
+      ],
+      [
+       "of the third",
+       "https://github.com/henriquebalieiro/langton-ant-10-squares/blob/23ea9b8d54f956ce5a58c7ec4bc1d63211a985a9/lean/Nine2.lean"
       ]
      ],
-     "note": "The first start came with a proof by program. Henrique Balieiro found the second one from its first five squares and proved it in Lean. Our own program confirms both."
+     "note": "The first start came with a proof by program. Henrique Balieiro found two more from its first five squares, proved both in Lean, and reports that the first one passes the same Lean proof. Our own program confirms all three."
     },
     {
      "id": "10",

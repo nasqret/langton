@@ -152,7 +152,7 @@
    "short": "offroad-ant",
    "about": "Pseudonym",
    "role": "race",
-   "did": "Published the first start under 100, with 97 squares, and a compact Lean proof that others have since adapted. Then found 52 more starts with 12 squares, and on 25 December the first ones with 11 and 10.",
+   "did": "Published the first start under 100, with 97 squares, and a compact Lean proof that others have since adapted. Then found 52 more starts with 12 squares, and on 25 December the first two with 10 and fifteen with 11.",
    "links": [
     [
      "10 squares",
@@ -170,7 +170,7 @@
    "short": "Balieiro",
    "about": "",
    "role": "race",
-   "did": "Found seventeen more starts with 10 squares, most of them before the first two were published, and a second one with 9. Every start has a proof in Lean.",
+   "did": "Found seventeen more starts with 10 squares, most of them before the first two were published, and two more with 9. Every start has a proof in Lean.",
    "links": [
     [
      "Starts and Lean proofs",
