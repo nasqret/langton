@@ -152,12 +152,16 @@
   {
    "id": "endings",
    "question": "Are the known highway and the known kind of spiral all there is?",
-   "known": "blueprint202609 conjectures that they are. Every finite start would end on the highway of 104 steps, or in a spiral that goes round once per lap, has the known wall and moves out two squares per lap. In the long run, the greatest distance from the start would be 1/52 of the number of steps on the highway, and a quarter of its square root in a spiral. The conjecture is split into four claims, and none of them is proved. F: from some step on, the laps of every start are regular. W: a growing spiral has no other wall. W′: its laps stop crossing each other. Hw: there is no second highway. What follows from F alone is proved in Lean. The other conclusions are arguments on paper, and nobody has reviewed them yet. In 75,143 runs with a changed board, blueprint202609 saw no other ending. All spirals on this page fit too, but our checker can prove no other kind, so that says little.",
+   "known": "blueprint202609 conjectures that they are. Every finite start would end on the highway of 104 steps, or in a spiral that goes round once per lap, has the known wall and moves out two squares per lap. In the long run, the greatest distance from the start would be 1/52 of the number of steps on the highway, and a quarter of its square root in a spiral. The conjecture is split into four claims, and none of them is proved. F: from some step on, the laps of every start are regular. W: a growing spiral has no other wall. W′: its laps stop crossing each other. Hw: there is no second highway. What follows from F alone is proved in Lean. The other conclusions are arguments on paper. Kenichi Osaki has reviewed three of them, and the sketch that the four claims together say the same as the conjecture. No gap was found in the three, but one needs a small addition. For the sketch the conjecture has to be worded more exactly, and the review proposes a wording. In 75,143 runs with a changed board, blueprint202609 saw no other ending. All spirals on this page fit too, but our checker can prove no other kind, so that says little.",
    "settle": "Proofs of all four claims, or one start that breaks the conjecture.",
    "links": [
     [
      "The conjecture, by blueprint202609",
      "https://github.com/blueprint202609/langton-ant-19/tree/main/classification"
+    ],
+    [
+     "The review, by Kenichi Osaki",
+     "https://github.com/blueprint202609/langton-ant-19/issues/1"
     ],
     [
      "Claim F",
