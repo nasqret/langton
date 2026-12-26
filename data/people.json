@@ -576,7 +576,7 @@
    "short": "Aussiemini",
    "about": "GitHub name",
    "role": "lower",
-   "did": "Gave the full list of the squares that the ant never visits, for the first start with 10 black squares and for the three with nine, with an argument for the whole plane. Also showed that parts of the three starts with nine, plus one square anywhere, always lead to the highway, and how much one moving square can delay it.",
+   "did": "Gave the full list of the squares that the ant never visits, for the first start with 10 black squares and for the three with nine, with an argument for the whole plane. Also showed that parts of the three starts with nine, plus one square anywhere, always lead to the highway, and how much one moving square can delay it. On the first evening of the busy ant found 22 slow starts, which took 24 places of the table.",
    "links": [
     [
      "GitHub",
@@ -599,6 +599,24 @@
     [
      "The question",
      "https://mathstodon.xyz/@MaloTarpin/117853395367565293"
+    ]
+   ]
+  },
+  {
+   "id": "cyj",
+   "name": "cyj-hashtag",
+   "short": "cyj-hashtag",
+   "about": "GitHub name",
+   "role": "lower",
+   "did": "Found a black line that the ant sweeps for ever, as long as one end finds a new black square in every cycle, and asks for an end that needs none. That would give a second highway.",
+   "links": [
+    [
+     "GitHub",
+     "https://github.com/cyj-hashtag"
+    ],
+    [
+     "The line",
+     "https://github.com/nasqret/langton/issues/1#issuecomment-8100774038"
     ]
    ]
   }

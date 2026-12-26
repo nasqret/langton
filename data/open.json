@@ -78,12 +78,16 @@
   {
    "id": "second",
    "question": "Is there a second highway?",
-   "known": "It would repeat after an even number of steps, at least 140, and gain a multiple of four black squares each time. Aether-254 finds none below 162 steps. From 140 on this rests on programs that are not verified, and some of the cases from 156 on were run with only one of them. blueprint202609 conjectures that there is no second highway.",
+   "known": "It would repeat after an even number of steps, at least 140, and gain a multiple of four black squares each time. Aether-254 finds none below 162 steps. From 140 on this rests on programs that are not verified, and some of the cases from 156 on were run with only one of them. cyj-hashtag found a black line that the ant sweeps for ever, but one of its ends needs a new black square in every cycle. An end that needs none, on a line that keeps its length, would give a second highway. cyj-hashtag searched for one and found none. blueprint202609 conjectures that there is no second highway.",
    "settle": "A finite start that ends in another repeating pattern, or a proof that the known highway is the only one.",
    "links": [
     [
      "The conjecture that there is none",
      "#open-endings"
+    ],
+    [
+     "A black line that the ant sweeps",
+     "#proved-line"
     ],
     [
      "Periods below 140",
@@ -100,18 +104,23 @@
    ],
    "asked": "aether",
    "working": [
-    "aether"
+    "aether",
+    "cyj"
    ]
   },
   {
    "id": "third",
    "question": "Highway, growing spiral, or something else?",
-   "known": "Every finite start whose fate is known ends in one of these two ways. The wall of a spiral can carry marks that every lap copies, and even a mark that moves along the wall for ever. Aether-254 has proved both in Lean, and Maren Ellwood the first one for marks made during a run in another spiral. All these spirals are still regular. When a moving mark ran into another mark, or a mark ran into an inner corner, the ant ended on the highway in every trial, as long as no other squares had been changed. With a few extra squares, laid out in advance, an inner corner can use up as many marks as you like, as Aether-254 has proved too. But a finite start holds only finitely many, and after the last one the spiral is regular. To go on like this for ever, the ant would have to make new marks and new squares by itself, and nobody knows how. blueprint202609 conjectures that there is no third ending. Another ant, RRRLL, always ends in neither, as Josh Miller has proved.",
+   "known": "Every finite start whose fate is known ends in one of these two ways. The wall of a spiral can carry marks that every lap copies, and even a mark that moves along the wall for ever. Aether-254 has proved both in Lean, and Maren Ellwood the first one for marks made during a run in another spiral. All these spirals are still regular. When a moving mark ran into another mark, or a mark ran into an inner corner, the ant ended on the highway in every trial, as long as no other squares had been changed. With a few extra squares, laid out in advance, an inner corner can use up as many marks as you like, as Aether-254 has proved too. But a finite start holds only finitely many, and after the last one the spiral is regular. To go on like this for ever, the ant would have to make new marks and new squares by itself, and nobody knows how. A black line that the ant sweeps and that gets longer every time would be another way. For that, too, an end is missing that needs no new squares. blueprint202609 conjectures that there is no third ending. Another ant, RRRLL, always ends in neither, as Josh Miller has proved.",
    "settle": "A finite start that provably ends in neither, or a proof that there is none.",
    "links": [
     [
      "The conjecture that there is none",
      "#open-endings"
+    ],
+    [
+     "A black line that the ant sweeps",
+     "#proved-line"
     ],
     [
      "Marks in the wall",

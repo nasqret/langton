@@ -17,7 +17,7 @@ let ticket = 0;
 worker.onmessage = ({ data }) => { waiting.get(data.id)?.(data.answer); waiting.delete(data.id); };
 const ask = (task, board, cert) => new Promise((done) => {
   waiting.set(++ticket, done);
-  worker.postMessage({ id: ticket, task, cert, board: { black: board.black, ant: board.ant, heading: board.heading, T: board.T } });
+  worker.postMessage({ id: ticket, task, cert, board: { black: board.black, ant: board.ant, heading: board.heading } });
 });
 const certs = new Map();
 const certificate = async (id) => {
@@ -377,7 +377,7 @@ function readBoard(text) {
     const black = Array.isArray(d) ? d : d.black ?? d.cells ?? d.seed;
     if (Array.isArray(black) && black.every((c) => Array.isArray(c) && c.length === 2)) {
       const h = d.heading ?? d.dir;
-      return { black, ant: d.pos ?? d.ant ?? d.start, heading: Number.isInteger(h) ? h & 3 : undefined, T: d.T };
+      return { black, ant: d.pos ?? d.ant ?? d.start, heading: Number.isInteger(h) ? h & 3 : undefined };
     }
   } catch { /* not JSON */ }
   const rows = text.split('\n').map((r) => r.trimEnd()).filter(Boolean);
@@ -417,7 +417,7 @@ form.onsubmit = async (e) => {
   }
   if (got.ant) { [form.x.value, form.y.value] = got.ant; }
   if (got.heading !== undefined) form.heading.value = got.heading;
-  const board = { black, ant: [Number(form.x.value) || 0, Number(form.y.value) || 0], heading: Number(form.heading.value), T: got.T };
+  const board = { black, ant: [Number(form.x.value) || 0, Number(form.y.value) || 0], heading: Number(form.heading.value) };
   tell('Checking.');
   const answer = await ask('judge', board);
   const line = document.createElement('p');

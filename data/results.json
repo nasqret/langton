@@ -195,6 +195,30 @@
      "note": "The square from −N to N contains 4N − 31, 4N − 29 and 4N − 30 of them for the three starts, for every N ≥ 14. The square (5, 3) is visited most often, 23 times. Far out a quarter of all squares is visited twice, half of them four times and a quarter six times. We compared the lists and the numbers with a simulation of our own up to radius 600. For the whole plane the argument uses the regular double laps, which our program proves for all three starts. It is not in Lean and has not been refereed."
     },
     {
+     "id": "backwards",
+     "says": "No other start with at most nine black squares makes the turns 400 to 11,999 of one of the three starts with nine, if they begin at its own turn 640 or earlier.",
+     "by": [
+      "aussiemini"
+     ],
+     "when": "2026-12-26",
+     "how": "program",
+     "links": [
+      [
+       "The argument",
+       "https://github.com/Aussiemini/langton-spirals/tree/f79a6da7356bc27b80766e4d16f9be6db23d1773/ReverseEight"
+      ],
+      [
+       "Program",
+       "https://github.com/Aussiemini/langton-spirals/blob/f79a6da7356bc27b80766e4d16f9be6db23d1773/ReverseEight/Unique.java"
+      ],
+      [
+       "First posted here",
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8100738810"
+      ]
+     ],
+     "note": "So a start with eight squares cannot join the way of one of the three at this point and that early. Later meetings and other parts of the way are open. The search goes backwards from the turns, over the whole plane. We repeated it with a program of our own, which visits the same 66,655,866 cases, and carried it on to turn 784."
+    },
+    {
      "id": "outlines",
      "says": "The spiral need not be a plain square. It can look like an L, a T, a plus or a staircase.",
      "by": [
@@ -1138,6 +1162,22 @@
        "https://imfinn.github.io/langton-ant/positive-speed/"
       ]
      ]
+    },
+    {
+     "id": "line",
+     "says": "The ant can sweep along a solid black line for ever, four rows further in every cycle, if one end of the line finds one new black square per cycle. With n such squares it makes n cycles and then builds the highway.",
+     "by": [
+      "cyj"
+     ],
+     "when": "2026-12-26",
+     "how": "program",
+     "links": [
+      [
+       "First posted here",
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8100774038"
+      ]
+     ],
+     "note": "The line has an odd length L of at least 5, and a cycle takes 16L + 32 steps. The other end needs no new squares. If there were such an end for this side, too, and the line kept its length, the ant would build a second highway. Both parts are checked by cyj-hashtag and by a program of our own, for every odd length from 5 to 101 and for n up to 100."
     }
    ]
   },

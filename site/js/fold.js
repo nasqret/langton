@@ -171,13 +171,10 @@ function repeatsForever(walk, turns, at) {
   return now.size === then.length && then.every((c) => now.has(c));
 }
 
-/** First step from which the ant stays on the highway, or null. */
-export function highway(turns, walk) {
-  const word = new Uint8Array(turns.length + PERIOD);
-  word.set(turns);
-  if (!repeatsForever(walk, word, turns.length)) return null;
-  let i = word.length - 1;
-  while (i >= PERIOD && word[i] === word[i - PERIOD]) i--;
+/** First step from which the first n turns repeat every 104 steps. */
+function repeatsFrom(turns, n) {
+  let i = n - 1;
+  while (i >= PERIOD && turns[i] === turns[i - PERIOD]) i--;
   return Math.max(i - PERIOD + 1, 0);
 }
 
@@ -251,14 +248,28 @@ function bands(board, cert) {
   return y ? [x, y] : null;
 }
 
-/** Decide a board as far as possible within a number of steps. */
-export function judge(board, limit = 400000) {
-  let steps = 40000;
+/** Decide a board as far as possible within a number of steps. One walk, looked at
+    every 40,000 steps: soon after the highway begins the ant is already far away,
+    and following it further costs more than everything before. */
+export function judge(board, limit = 5e6) {
+  const walk = new Walk(board);
+  let turns = new Uint8Array(1 << 16), steps = 0, look = 40000;
   for (;;) {
-    const turns = new Uint8Array(steps);
-    const from = highway(turns, new Walk(board).run(steps, turns));
-    if (from !== null) return { verdict: 'highway', from, steps };
-    for (const cert of propose(turns)) {
+    if (steps + 40000 + PERIOD > turns.length) {
+      const more = new Uint8Array(2 * turns.length);
+      more.set(turns);
+      turns = more;
+    }
+    walk.run(40000, turns, steps);
+    steps += 40000;
+    if (steps - repeatsFrom(turns, steps) >= 2 * PERIOD) {
+      const forever = repeatsForever(walk, turns, steps);
+      steps += PERIOD;
+      if (forever) return { verdict: 'highway', from: repeatsFrom(turns, steps), steps };
+    }
+    if (steps < look && steps < limit) continue;
+    look = 2 * steps;
+    for (const cert of propose(turns.subarray(0, steps))) {
       try {
         const found = bands(board, cert);
         if (!found) continue;
@@ -269,6 +280,5 @@ export function judge(board, limit = 400000) {
       }
     }
     if (steps >= limit) return { verdict: 'open', steps };
-    steps = Math.min(2 * steps, limit);
   }
 }
