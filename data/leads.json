@@ -1,6 +1,68 @@
 {
  "leads": [
   {
+   "url": "https://github.com/oliverboersma/langtons-ant-4x4",
+   "title": "oliverboersma/langtons-ant-4x4",
+   "source": "GitHub repositories",
+   "seen": "2026-12-26T04:05:07Z",
+   "status": "new",
+   "best": 12,
+   "changed": "2026-12-26T04:04:46Z"
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8084034383",
+   "title": "Answer by henriquebalieiro in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-26T04:05:07Z",
+   "status": "new",
+   "best": 9,
+   "board": {
+    "black": [
+     [
+      -2,
+      1
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      5,
+      5
+     ],
+     [
+      5,
+      8
+     ],
+     [
+      5,
+      10
+     ],
+     [
+      5,
+      14
+     ]
+    ],
+    "ant": [
+     0,
+     0
+    ],
+    "heading": 0
+   }
+  },
+  {
    "url": "https://github.com/henriquebalieiro/langton-ant-10-squares",
    "title": "henriquebalieiro/langton-ant-10-squares",
    "source": "GitHub repositories",
@@ -121,15 +183,6 @@
    "status": "reviewed",
    "best": null,
    "mentions": 5
-  },
-  {
-   "url": "https://github.com/oliverboersma/langtons-ant-4x4",
-   "title": "oliverboersma/langtons-ant-4x4",
-   "source": "GitHub repositories",
-   "seen": "2026-12-25T23:42:10Z",
-   "status": "reviewed",
-   "best": 12,
-   "changed": "2026-12-25T23:06:01Z"
   },
   {
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8079212339",
