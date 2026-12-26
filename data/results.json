@@ -545,7 +545,7 @@
     },
     {
      "id": "seven",
-     "says": "Up to seven black squares in the 9 × 9 square around the ant, after at most 374,658 steps. These are 3,829,130,794 patterns.",
+     "says": "Up to nine black squares in the 9 × 9 square around the ant, after at most 455,518 steps. These are 296,881,218,694 patterns.",
      "by": [
       "tomarigi"
      ],
@@ -553,19 +553,43 @@
      "how": "program",
      "links": [
       [
-       "What was run",
-       "https://github.com/nasqret/langton/issues/1#issuecomment-8067856279"
+       "Exactly nine",
+       "https://github.com/To-marigi/langtons-ant-highway/tree/main/box9_k9"
       ],
       [
-       "Result and programs",
+       "Exactly eight",
+       "https://github.com/To-marigi/langtons-ant-highway/tree/main/box9_k8"
+      ],
+      [
+       "Up to seven",
        "https://github.com/To-marigi/langtons-ant-highway/tree/d567f655535842dac2e787e9cc6df40e816a69d9/box9_k7"
       ],
       [
-       "The plan, in Japanese",
-       "https://github.com/To-marigi/langtons-ant-highway/blob/d567f655535842dac2e787e9cc6df40e816a69d9/PREREG_box9_k7.md"
+       "What was run first",
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8067856279"
       ]
      ],
-     "note": "New are the 3,477,216,600 patterns with exactly seven squares. The slowest start is one of them. Our own program confirms it, and also ran three million of the others, chosen at random. Nobody has repeated the whole count yet, and it has not been refereed."
+     "note": "With up to seven squares it takes at most 374,658 steps, with eight at most 434,979. The slowest start has nine. Our own program confirms the slowest starts, and ran a million others with eight and a million with nine, chosen at random. Nobody has repeated the whole count yet, and it has not been refereed."
+    },
+    {
+     "id": "eleven",
+     "says": "Up to seven black squares in the 11 × 11 square around the ant, after at most 440,236 steps. These are 67,191,221,230 patterns.",
+     "by": [
+      "tomarigi"
+     ],
+     "when": "2026-12-25",
+     "how": "program",
+     "links": [
+      [
+       "Results",
+       "https://github.com/To-marigi/langtons-ant-highway/tree/main/box11_k7"
+      ],
+      [
+       "The plan, in Japanese",
+       "https://github.com/To-marigi/langtons-ant-highway/blob/dfddfc718a227ff315e69ee201ec454415a38afb/PREREG_box11_k7.md"
+      ]
+     ],
+     "note": "The slowest start has seven squares. Our own program confirms it, and ran a million others with seven, chosen at random. Nobody has repeated the whole count yet, and it has not been refereed."
     },
     {
      "id": "around",

@@ -4,7 +4,7 @@
   {
    "id": "smallest",
    "question": "How few black squares can avoid the highway?",
-   "known": "The smallest known start has {best}. Every number from 10 up works. With up to three black squares the ant always reaches the highway. So the answer is between 4 and {best}. If four, five or six squares are enough, one of them lies more than six squares away from the ant, along a row or a column. Kenichi Osaki ran all the other starts. Cai's 12 cannot be shortened by taking two squares away and adding one. Taking three away and adding two is open in general. Baris Ari proved for two large groups of such starts that they all reach the highway. For 51 starts with 12 squares, Aether-254 took two squares away and added one on the way of the ant, and always came to the highway. Our own program confirms it. The starts with 11 and 10 squares are not near these, they share at most three squares with any of them.",
+   "known": "The smallest known start has {best}. Every number from 10 up works. With up to three black squares the ant always reaches the highway. So the answer is between 4 and {best}. If four, five or six squares are enough, one of them lies more than six squares away from the ant, along a row or a column. With seven squares one lies more than five away, with eight or nine more than four. Kenichi Osaki ran all the other starts. Cai's 12 cannot be shortened by taking two squares away and adding one. Taking three away and adding two is open in general. Baris Ari proved for two large groups of such starts that they all reach the highway. For 51 starts with 12 squares, Aether-254 took two squares away and added one on the way of the ant, and always came to the highway. Our own program confirms it. The starts with 11 and 10 squares are not near these, they share at most three squares with any of them.",
    "settle": "A start with {below} or fewer, or a proof that there is none.",
    "links": [
     [
@@ -18,6 +18,10 @@
     [
      "Up to six squares near the ant, by Kenichi Osaki",
      "#proved-six"
+    ],
+    [
+     "Seven, eight and nine squares, by Kenichi Osaki",
+     "#proved-seven"
     ],
     [
      "One square anywhere, by Baris Ari",
@@ -34,7 +38,8 @@
    ],
    "working": [
     "ellwood",
-    "barislabs"
+    "barislabs",
+    "tomarigi"
    ]
   },
   {
@@ -230,7 +235,7 @@
   {
    "id": "delay",
    "question": "How long can the highway be held off?",
-   "known": "In a 4 × 4 square exactly 152,597 steps, in a 5 × 5 square exactly 351,374. With up to six black squares in the 13 × 13 square around the ant it is exactly 422,491. For every N ≥ 26 some start in an N × N square needs at least (N − 25)³/10. A search by Nova and Wren in a 200 × 200 square found one with 19,802 black squares that needs 4,500,814. They write 4,500,813, because the squares alone repeat one step earlier. Our own programs confirm it.",
+   "known": "In a 4 × 4 square exactly 152,597 steps, in a 5 × 5 square exactly 351,374. With up to six black squares in the 13 × 13 square around the ant it is exactly 422,491, and with up to nine in the 9 × 9 square 455,518. For every N ≥ 26 some start in an N × N square needs at least (N − 25)³/10. A search by Nova and Wren in a 200 × 200 square found one with 19,802 black squares that needs 4,500,814. They write 4,500,813, because the squares alone repeat one step earlier. Our own programs confirm it.",
    "settle": "An upper bound for the starts in an N × N square that do reach the highway. We know of none.",
    "links": [
     [

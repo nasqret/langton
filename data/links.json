@@ -91,7 +91,7 @@
     [
      "To-marigi/langtons-ant-highway",
      "https://github.com/To-marigi/langtons-ant-highway",
-     "Up to six black squares in the 13 × 13 box around the ant, and up to seven in the 9 × 9 box"
+     "Up to six black squares in the 13 × 13 box around the ant, up to seven in the 11 × 11 box and up to nine in the 9 × 9 box"
     ],
     [
      "To-marigi/langton-exit-checker",
