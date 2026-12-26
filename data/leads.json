@@ -1,13 +1,54 @@
 {
  "leads": [
   {
+   "url": "https://github.com/blueprint202609/langton-ant-19",
+   "title": "blueprint202609/langton-ant-19",
+   "source": "GitHub repositories",
+   "seen": "2026-12-26T13:39:44Z",
+   "status": "new",
+   "best": 11,
+   "changed": "2026-12-26T13:33:02Z"
+  },
+  {
+   "url": "https://github.com/xjhocc-ctrl/euclidean-phoenix-highways",
+   "title": "xjhocc-ctrl/euclidean-phoenix-highways",
+   "source": "GitHub repositories",
+   "seen": "2026-12-26T13:39:44Z",
+   "status": "new",
+   "best": null
+  },
+  {
    "url": "https://github.com/Aether-254/langtonsant",
    "title": "Aether-254/langtonsant",
    "source": "GitHub repositories",
-   "seen": "2026-12-26T12:30:32Z",
+   "seen": "2026-12-26T13:39:44Z",
    "status": "new",
    "best": 12,
-   "changed": "2026-12-26T12:00:29Z"
+   "changed": "2026-12-26T13:31:19Z"
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8094382708",
+   "title": "Answer by Aussiemini in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-26T13:39:44Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8094254285",
+   "title": "Answer by Aussiemini in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-26T13:39:44Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8093370853",
+   "title": "Answer by hggy6frdch-hue in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-26T13:39:44Z",
+   "status": "new",
+   "best": null
   },
   {
    "url": "https://github.com/oliverboersma/langtons-ant-4x4",
@@ -43,15 +84,6 @@
    "status": "new",
    "best": 9,
    "changed": "2026-12-26T10:56:47Z"
-  },
-  {
-   "url": "https://github.com/blueprint202609/langton-ant-19",
-   "title": "blueprint202609/langton-ant-19",
-   "source": "GitHub repositories",
-   "seen": "2026-12-26T06:16:02Z",
-   "status": "new",
-   "best": 12,
-   "changed": "2026-12-26T04:37:42Z"
   },
   {
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8084034383",
