@@ -545,8 +545,8 @@ def busy(people):
             f'  <p class="note">Click a number to watch that start. A plain number is final: every start has been counted, or there is a proof. A number with ≥ is the best so far, and its place is open. {len(final)} of {places} places are final.{" Being counted now: " + now + "." if now else ""}</p>'), data["asked"]
 
 
-def links():
-    groups = json.loads((DATA / "links.json").read_text())["groups"]
+def links(name="links"):
+    groups = json.loads((DATA / f"{name}.json").read_text())["groups"]
     return '<div class="groups">' + "".join(
         f"<section><h3>{e(g['title'])}</h3><ul class=\"plain\">"
         + "".join(f"<li>{link(u, t)}<span>{e(note)}</span></li>" for t, u, note in g["links"])
@@ -582,13 +582,13 @@ def page(boards, people, private):
         "firsts_text": firsts_text(rows_n), "road": road(rows_n, boards, people), "groups": groups(rows_n, people),
         "low": rows_n[0]["count"], "high": rows_n[-1]["count"],
         "compare": compare(boards), "ten_title": ten_title, "ten": tens, "eleven_title": eleven_title, "eleven": elevens, "twelve_title": twelve_title, "twelve": twelves, "race_title": title, "race": rows,
-        "people": people_list(people), "links": links(), "climb": climb(boards), "results": results(boards, people), "open": questions(boards, people),
+        "people": people_list(people), "links": links(), "mentions": links("mentions"), "mentions_read": since(json.loads((DATA / "mentions.json").read_text())["read"]), "climb": climb(boards), "results": results(boards, people), "open": questions(boards, people),
         "theorem_link": theorem_link(), "busy": slow, "busy_asked": asked_by, "repo": REPO, "thread": THREAD,
         "fold_board": small["id"], "fold_count": small["count"],
         "footer_links": " ".join([link(REPO, "Source and data"), link("data/boards.json", "All starts as JSON"),
                                   link(f"{REPO}/blob/main/tools/fold.py", "The checking program")]),
     }
-    raw = {"sign", "details", "road", "groups", "compare", "ten", "eleven", "twelve", "race", "people", "links", "private_notice", "footer_links",
+    raw = {"sign", "details", "road", "groups", "compare", "ten", "eleven", "twelve", "race", "people", "links", "mentions", "private_notice", "footer_links",
            "climb", "results", "open", "theorem_link", "busy"}
     text = (SITE / "page.html").read_text()
     for key, value in fields.items():
@@ -638,7 +638,7 @@ def write(out, private):
         {"about": "Starts from which Langton's ant never builds a highway: the first one and those with fewer than 100 black squares. "
                   "White: turn right. Black: turn left. x grows to the east, y to the north. Headings 0 to 3 are north, east, south, west.",
          "boards": listing}, ensure_ascii=False, indent=1) + "\n")
-    for name in ("race.json", "people.json", "links.json", "ten.json", "eleven.json", "twelve.json", "firsts.json", "delay.json", "busy.json"):
+    for name in ("race.json", "people.json", "links.json", "ten.json", "eleven.json", "twelve.json", "firsts.json", "delay.json", "busy.json", "mentions.json"):
         shutil.copy(DATA / name, out / "data" / name)
     for name, data in (("results.json", proved(boards)), ("open.json", asked(boards))):
         (out / "data" / name).write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")

@@ -1,0 +1,53 @@
+{
+ "about": "Pages and projects that translate, copy, use or mention https://nasqret.github.io/langton/. Each entry: name, address, what is there. Looked for on GitHub (code, forks, issues), Wikipedia, Mastodon, Bluesky, Hacker News, Hexagon and with a web search. Every one was read before it was listed.",
+ "read": "2026-12-26",
+ "groups": [
+  {
+   "title": "Translations and forks",
+   "links": [
+    ["This page in Chinese, Japanese and Polish", "https://langton.abnt.it/", "By Aether-254, with a language switch. Online since 26 December"],
+    ["Aether-254/langton-zh", "https://github.com/Aether-254/langton-zh", "The fork behind it, the only one on GitHub so far. It takes over new results from here"]
+   ]
+  },
+  {
+   "title": "Articles and encyclopedias",
+   "links": [
+    ["Ten black squares keep Langton's ant off its highway forever. Take one away, and it's back", "https://steamdb.com/en/home/langtons-ant-no-highway-10-squares", "By Joseph K. on steamdb.com, 25 December, with a simulation of its own. Dates and counts come from the list on this page"],
+    ["Langton's ant on Wikipedia", "https://en.wikipedia.org/wiki/Langton%27s_ant", "The English article has had a link to this page since 24 December"]
+   ]
+  },
+  {
+   "title": "Posts",
+   "links": [
+    ["Robin Houston on Mastodon", "https://mathstodon.xyz/@robinhouston/117840923754092220", "24 December, on the start with 12 squares. In the answers Malo Tarpin asks for a busy ant number, and now there is a section about it here"]
+   ]
+  },
+  {
+   "title": "Papers",
+   "links": [
+    ["Balieiro, Two nine-square and seventeen ten-square starts without a highway", "https://hexagonmath.org/abs/2612.08547v1", "26 December. It cites the list and grows its two starts with nine squares from the first one"]
+   ]
+  },
+  {
+   "title": "Projects that use the starts, the programs or the format",
+   "links": [
+    ["barislabs/langtons-ant-highway-certificates", "https://github.com/barislabs/langtons-ant-highway-certificates", "By Baris Ari. Takes the three starts with nine squares from our records and adds one square anywhere"],
+    ["Aussiemini/langton-spirals", "https://github.com/Aussiemini/langton-spirals", "Results on the same three starts, with our certificates as data"],
+    ["blueprint202609/langton-ant-19", "https://github.com/blueprint202609/langton-ant-19/tree/main/classification", "Its collection of 840 spirals was checked with our program fold.py. Some of the starts come from our data files"],
+    ["oliverboersma/langtons-ant-4x4", "https://github.com/oliverboersma/langtons-ant-4x4/blob/main/certificates/FORMAT.md", "The shared format for certificates is built on our board format, so “Check a start” reads it"],
+    ["To-marigi/langtons-ant-highway", "https://github.com/To-marigi/langtons-ant-highway", "By Kenichi Osaki, in Japanese and English. The three starts with nine squares test the program that counts"],
+    ["henriquebalieiro/langton-ant-10-squares", "https://github.com/henriquebalieiro/langton-ant-10-squares", "In English and Portuguese, with a Lean proof of our start with nine squares"]
+   ]
+  },
+  {
+   "title": "Projects that point here",
+   "links": [
+    ["gtjmpaamgdgtpdj/langton-ant-97", "https://github.com/gtjmpaamgdgtpdj/langton-ant-97", "By offroad-ant, in English and Japanese. The times in its table of records come from the list"],
+    ["SyntaxDavi/langtons-ant-spirals", "https://github.com/SyntaxDavi/langtons-ant-spirals", "By Davi Arthur Muller. Quotes our check of two of its boards"],
+    ["hggy6frdch-hue/langton-wall-memory", "https://github.com/hggy6frdch-hue/langton-wall-memory", "By Maren Ellwood. Takes the coordinates of the 19-square start from the list"],
+    ["rayhandestian/slow-ants", "https://github.com/rayhandestian/slow-ants", "On the open question about the ant RRRLL, with a longer run"],
+    ["NovaNine/claude-langtons-ant", "https://github.com/NovaNine/claude-langtons-ant", "By Nova and Wren. Points to the list for starts that never reach the highway"]
+   ]
+  }
+ ]
+}

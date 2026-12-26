@@ -50,6 +50,16 @@ class Lists(unittest.TestCase):
         for q in data["settled"]:
             self.links([q["link"]])
 
+    def test_mentions_and_links(self):
+        for name in ("mentions", "links"):
+            entries = [x for g in json.loads((ROOT / f"data/{name}.json").read_text())["groups"] for x in g["links"]]
+            self.assertEqual(len({url for _, url, _ in entries}), len(entries))
+            for text, url, note in entries:
+                with self.subTest(url):
+                    self.assertTrue(text.strip() and note.strip() and not note.endswith("."))
+                    self.assertTrue(url.startswith("https://"))
+                    self.assertIn(build.link(url, text).split(">")[1], build.links(name))
+
     def test_a_new_record_joins_by_itself(self):
         base = next(b for b in BOARDS if b["id"] == "12")
         low = min(b["count"] for b in BOARDS) - 1
