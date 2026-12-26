@@ -1,6 +1,84 @@
 {
  "leads": [
   {
+   "url": "https://github.com/barislabs/langtons-ant-highway-certificates",
+   "title": "barislabs/langtons-ant-highway-certificates",
+   "source": "GitHub repositories",
+   "seen": "2026-12-26T18:54:18Z",
+   "status": "new",
+   "best": 9,
+   "changed": "2026-12-26T17:49:17Z",
+   "board": {
+    "black": [
+     [
+      -2,
+      1
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      3,
+      14
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      4,
+      11
+     ],
+     [
+      5,
+      5
+     ],
+     [
+      5,
+      8
+     ]
+    ],
+    "ant": [
+     0,
+     0
+    ],
+    "heading": 0
+   }
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8100103194",
+   "title": "Answer by Aussiemini in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-26T18:54:18Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8099477234",
+   "title": "Answer by Aussiemini in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-26T18:54:18Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8099457613",
+   "title": "Answer by barislabs in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-26T18:54:18Z",
+   "status": "new",
+   "best": null
+  },
+  {
    "url": "https://github.com/henriquebalieiro/langton-ant-10-squares",
    "title": "henriquebalieiro/langton-ant-10-squares",
    "source": "GitHub repositories",
@@ -574,15 +652,6 @@
    "seen": "2026-12-25T01:21:05Z",
    "status": "reviewed",
    "best": null
-  },
-  {
-   "url": "https://github.com/barislabs/langtons-ant-highway-certificates",
-   "title": "barislabs/langtons-ant-highway-certificates",
-   "source": "GitHub repositories",
-   "seen": "2026-12-25T00:04:00Z",
-   "status": "reviewed",
-   "best": 12,
-   "changed": "2026-12-24T21:29:52Z"
   },
   {
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8047852109",
