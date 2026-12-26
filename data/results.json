@@ -1177,7 +1177,7 @@
        "https://github.com/nasqret/langton/issues/1#issuecomment-8100774038"
       ]
      ],
-     "note": "The line has an odd length L of at least 5, and a cycle takes 16L + 32 steps. The other end needs no new squares. If there were such an end for this side, too, and the line kept its length, the ant would build a second highway. Both parts are checked by cyj-hashtag and by a program of our own, for every odd length from 5 to 101 and for n up to 100."
+     "note": "The line has an odd length L of at least 5, and a cycle takes 16L + 32 steps. The other end needs no new squares. If there were such an end for this side, too, and the line kept its length, the ant would build a second highway. cyj-hashtag and a program of our own have checked the endless sweep for every odd length from 5 to 101. The version with n squares is checked for odd lengths from 5 to 21 and n up to 100, by us for eight values of n."
     }
    ]
   },
