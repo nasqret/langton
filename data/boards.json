@@ -4353,6 +4353,71 @@
     }
    ],
    "licence": "MIT"
+  },
+  {
+   "id": "9",
+   "count": 9,
+   "visibility": "public",
+   "ant": [
+    0,
+    0
+   ],
+   "heading": 0,
+   "black": [
+    [
+     -2,
+     1
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     14
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     4,
+     11
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     8
+    ]
+   ],
+   "people": [
+    "naskrecki"
+   ],
+   "credit": "Bartosz Naskręcki",
+   "published": "2026-12-26T02:27:52Z",
+   "where": "this page",
+   "source": "https://nasqret.github.io/langton/#9",
+   "tools": "Claude Code",
+   "story": "Found by a computer search run with Claude Code.",
+   "proofs": [],
+   "links": [
+    {
+     "label": "Data file",
+     "url": "https://github.com/nasqret/langton/blob/main/data/certificates/9.json"
+    }
+   ],
+   "licence": "BSD Zero Clause License"
   }
  ]
 }

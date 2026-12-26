@@ -14,6 +14,7 @@ black squares, with credits, pictures, animations and links, and checks each one
 
 | Black squares | Found by | Published (UTC) |
 |---:|---|---|
+| 9 | [Bartosz Naskręcki](https://nasqret.github.io/langton/#9) | 2026-12-26 02:27 |
 | 10 | [offroad-ant](https://github.com/gtjmpaamgdgtpdj/langton-ant-97#ten-black-squares) | 2026-12-25 10:31 |
 | 10 | [offroad-ant](https://github.com/gtjmpaamgdgtpdj/langton-ant-97#ten-black-squares) | 2026-12-25 10:31 |
 | 11 | [offroad-ant](https://github.com/gtjmpaamgdgtpdj/langton-ant-97#ten-black-squares) | 2026-12-25 10:31 |

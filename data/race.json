@@ -341,6 +341,15 @@
    "where": "GitHub",
    "note": "Two starts that differ in one square",
    "record": true
+  },
+  {
+   "count": 9,
+   "who": "naskrecki",
+   "time": "2026-12-26T02:27:52Z",
+   "url": "https://nasqret.github.io/langton/#9",
+   "where": "This page",
+   "note": "Found with Claude Code",
+   "record": true
   }
  ]
 }
