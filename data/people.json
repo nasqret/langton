@@ -576,11 +576,15 @@
    "short": "Aussiemini",
    "about": "GitHub name",
    "role": "lower",
-   "did": "Gave the full list of the squares that the ant never visits from the first start with 10 black squares, with an argument for the whole plane.",
+   "did": "Gave the full list of the squares that the ant never visits from the first start with 10 black squares, with an argument for the whole plane. Also showed that parts of the three starts with nine squares, plus one square anywhere, always lead to the highway.",
    "links": [
     [
-     "The argument",
+     "The unvisited squares",
      "https://github.com/nasqret/langton/issues/1#issuecomment-8067782045"
+    ],
+    [
+     "One square more",
+     "https://github.com/nasqret/langton/issues/1#issuecomment-8094254285"
     ]
    ]
   }

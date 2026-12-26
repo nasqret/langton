@@ -838,6 +838,26 @@
      "note": "These are 130,460 infinite families. In each of them the two new squares move out along the highway together. Our own program finds the same number and ran every family at its four shortest distances, 521,840 boards in all."
     },
     {
+     "id": "near9",
+     "says": "Any of the three starts with nine squares without at least one of its squares, plus one black square anywhere, as long as this does not bring back the start itself.",
+     "by": [
+      "aussiemini"
+     ],
+     "when": "2026-12-26",
+     "how": "program",
+     "links": [
+      [
+       "Argument and program",
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8094254285"
+      ],
+      [
+       "The method, by Baris Ari",
+       "https://github.com/barislabs/langtons-ant-highway-certificates/blob/main/extension/Far.md"
+      ]
+     ],
+     "note": "So a start with eight squares that avoids the highway shares at most six squares with each of the three, if the ant starts in the same place. We repeated the finite part, 2,481,008 boards, with a program of our own and ran every infinite family at its 60 shortest distances, another 1,685,640 boards. One family has five black squares. Each time its last square moves by (−2, −2), the highway begins 416 steps later, at step 174,207 + 416n. We checked it for every n up to 400."
+    },
+    {
      "id": "random",
      "says": "Most sparse random starts. Put R black squares at random into the square of radius R around the ant. As R grows, the chance of the highway stays above 93 percent.",
      "by": [
