@@ -376,7 +376,7 @@
        "https://github.com/nasqret/langton/issues/1#issuecomment-8055673868"
       ]
      ],
-     "note": "Aether-254 found this kind of mark and gave the first example, Maren Ellwood proved it. The marks of a row are 12 squares apart. In the north wall one argument now covers 55 places in a row, 23 of them new. The proof about reading has a condition that the author names: the marked wall must already look as expected. Not proved yet: rows of 13 and more, how marks act on each other, and reading several marks. Kenichi Osaki built three of the proofs again and confirms them. In our own simulation the first 78 examples and the 23 new places hold for 56 million steps, and reading works in each of 400 double laps in a row. We have read the main statements about the north wall and about reading, but not built these files. For the 55 places in the east wall and the longer rows we have read only the author's summary."
+     "note": "Aether-254 found this kind of mark and gave the first example, Maren Ellwood proved it. The marks of a row are 12 squares apart. In the north wall one argument now covers 55 places in a row, 23 of them new. The proof about reading has a condition that the author names: the marked wall must already look as expected. Nothing is published yet on rows of 13 and more, on how marks act on each other, and on reading several marks. Kenichi Osaki built three of the proofs again and confirms them. In our own simulation the first 78 examples and the 23 new places hold for 56 million steps, and reading works in each of 400 double laps in a row. We have read the main statements about the north wall and about reading, but not built these files. For the 55 places in the east wall and the longer rows we have read only the author's summary."
     },
     {
      "id": "moving",
@@ -976,6 +976,38 @@
       ]
      ],
      "note": "With another set of 1,146 fixed squares, every move delays the highway by 2,000 steps. We checked both with two programs of our own. One finds the places where the walk gets longer and repeats the argument for all positions of the moving square. The other ran 15,410 starts directly, with the highway beginning at step 4,107,987 at the latest. Everything agrees. The argument is not in Lean and has not been refereed. Whether every move can gain the same number of periods, for any number you choose, is open."
+    },
+    {
+     "id": "returns",
+     "says": "One black square moves farther away, and the ant then walks a longer way out and back thirteen times before its highway begins. With 1,638 fixed squares and one more at (−920 − 32q, 914 + 32q) the highway begins exactly at step 2,010,748 + 49,452q, for every q from 0 on. Many such boards can stand in a row, each with a moving square of its own. Then the ant makes thirteen returns in each of them, and the extra times add up.",
+     "by": [
+      "aussiemini"
+     ],
+     "when": "2026-12-26",
+     "how": "program",
+     "links": [
+      [
+       "The argument",
+       "https://github.com/Aussiemini/langton-spirals/blob/5f5c979005551f4642c324491fa74b7038bec6f8/ReturnChains/README.md"
+      ],
+      [
+       "Programs and squares",
+       "https://github.com/Aussiemini/langton-spirals/tree/5f5c979005551f4642c324491fa74b7038bec6f8/ReturnChains"
+      ],
+      [
+       "What can come after the thirteenth return",
+       "https://github.com/Aussiemini/langton-spirals/blob/5f5c979005551f4642c324491fa74b7038bec6f8/ReturnChains/End.md"
+      ],
+      [
+       "First posted here",
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8098411668"
+      ],
+      [
+       "The families before it",
+       "#proved-jumps"
+      ]
+     ],
+     "note": "We checked both parts with programs of our own. One repeats the argument for every q. The other ran the first family for q = 0 to 150 and 43 rows of one to eight boards directly. Everything agrees. The second note looks at the ground that the thirteenth return leaves behind. Five known kinds of regular walks can cross it in 23 ways, and none of them comes back. Any other regular walk that reads the middle of this ground must move by a multiple of 32 columns and 32 rows in each of its periods. Our own programs find the same. The argument is not in Lean and has not been refereed. Whether one moving square can cause any number of returns is open."
     },
     {
      "id": "random",
