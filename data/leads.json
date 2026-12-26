@@ -1,6 +1,41 @@
 {
  "leads": [
   {
+   "url": "https://github.com/Aether-254/langtonsant",
+   "title": "Aether-254/langtonsant",
+   "source": "GitHub repositories",
+   "seen": "2026-12-26T12:30:32Z",
+   "status": "new",
+   "best": 12,
+   "changed": "2026-12-26T12:00:29Z"
+  },
+  {
+   "url": "https://github.com/oliverboersma/langtons-ant-4x4",
+   "title": "oliverboersma/langtons-ant-4x4",
+   "source": "GitHub repositories",
+   "seen": "2026-12-26T12:30:32Z",
+   "status": "new",
+   "best": 12,
+   "changed": "2026-12-26T11:37:26Z"
+  },
+  {
+   "url": "https://github.com/hggy6frdch-hue/langton-wall-memory",
+   "title": "hggy6frdch-hue/langton-wall-memory",
+   "source": "GitHub repositories",
+   "seen": "2026-12-26T12:30:32Z",
+   "status": "new",
+   "best": 19,
+   "changed": "2026-12-26T11:56:39Z"
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8092361580",
+   "title": "Answer by hggy6frdch-hue in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-26T12:30:32Z",
+   "status": "new",
+   "best": null
+  },
+  {
    "url": "https://github.com/henriquebalieiro/langton-ant-10-squares",
    "title": "henriquebalieiro/langton-ant-10-squares",
    "source": "GitHub repositories",
@@ -8,24 +43,6 @@
    "status": "new",
    "best": 9,
    "changed": "2026-12-26T10:56:47Z"
-  },
-  {
-   "url": "https://github.com/Aether-254/langtonsant",
-   "title": "Aether-254/langtonsant",
-   "source": "GitHub repositories",
-   "seen": "2026-12-26T11:16:43Z",
-   "status": "new",
-   "best": 12,
-   "changed": "2026-12-26T09:41:30Z"
-  },
-  {
-   "url": "https://github.com/oliverboersma/langtons-ant-4x4",
-   "title": "oliverboersma/langtons-ant-4x4",
-   "source": "GitHub repositories",
-   "seen": "2026-12-26T09:06:36Z",
-   "status": "new",
-   "best": 12,
-   "changed": "2026-12-26T08:58:49Z"
   },
   {
    "url": "https://github.com/blueprint202609/langton-ant-19",
@@ -478,15 +495,6 @@
    "seen": "2026-12-24T17:54:26Z",
    "status": "reviewed",
    "best": null
-  },
-  {
-   "url": "https://github.com/hggy6frdch-hue/langton-wall-memory",
-   "title": "hggy6frdch-hue/langton-wall-memory",
-   "source": "GitHub repositories",
-   "seen": "2026-12-24T17:27:39Z",
-   "status": "reviewed",
-   "best": 19,
-   "changed": "2026-12-24T17:18:26Z"
   },
   {
    "url": "https://github.com/josh150/rrrll-finite-starts",
