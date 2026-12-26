@@ -1,6 +1,15 @@
 {
  "leads": [
   {
+   "url": "https://github.com/henriquebalieiro/langton-ant-10-squares",
+   "title": "henriquebalieiro/langton-ant-10-squares",
+   "source": "GitHub repositories",
+   "seen": "2026-12-26T03:57:27Z",
+   "status": "new",
+   "best": 9,
+   "changed": "2026-12-26T03:55:33Z"
+  },
+  {
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8083859058",
    "title": "Answer by Aether-254 in our repository",
    "source": "GitHub issues and answers to us",
@@ -60,15 +69,6 @@
     ],
     "heading": 0
    }
-  },
-  {
-   "url": "https://github.com/henriquebalieiro/langton-ant-10-squares",
-   "title": "henriquebalieiro/langton-ant-10-squares",
-   "source": "GitHub repositories",
-   "seen": "2026-12-26T03:42:33Z",
-   "status": "reviewed",
-   "best": 9,
-   "changed": "2026-12-26T03:38:12Z"
   },
   {
    "url": "https://github.com/Aether-254/langtonsant",
