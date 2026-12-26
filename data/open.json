@@ -4,7 +4,7 @@
   {
    "id": "smallest",
    "question": "How few black squares can avoid the highway?",
-   "known": "The smallest known start has {best}. Every number from {best} up works. With up to three black squares the ant always reaches the highway. So the answer is between 4 and {best}. If four, five or six squares are enough, one of them lies more than six squares away from the ant, along a row or a column. With seven squares one lies more than five away, with eight more than four. Kenichi Osaki ran all the other starts. Cai's 12 cannot be shortened by taking two squares away and adding one. Taking three away and adding two is open in general. Baris Ari proved for two large groups of such starts that they all reach the highway. For 51 starts with 12 squares, Aether-254 took two squares away and added one on the way of the ant, and always came to the highway. Our own program confirms it. The starts with 11 and 10 squares are not near these, they share at most three squares with any of them.",
+   "known": "The smallest known start has {best}. Every number from {best} up works. With up to three black squares the ant always reaches the highway. So the answer is between 4 and {best}. If four, five or six squares are enough, one of them lies more than six squares away from the ant, along a row or a column. With seven squares one lies more than five away, with eight more than four. Kenichi Osaki ran all the other starts. Cai's 12 cannot be shortened by taking two squares away and adding one. Taking three away and adding two is open in general. Baris Ari proved for two large groups of such starts that they all reach the highway. For 51 starts with 12 squares, Aether-254 took two squares away and added one on the way of the ant, and always came to the highway. Our own program confirms it. The starts with 11 and 10 squares are not near these, they share at most three squares with any of them. Henrique Balieiro kept the first four squares of the first start with nine and added four others in 4.5 billion ways, within limits that are named in the thread. No start with eight squares came out. That is a search, not a proof.",
    "settle": "A start with {below} or fewer, or a proof that there is none.",
    "links": [
     [
@@ -34,12 +34,17 @@
     [
      "Near the known starts, by Aether-254",
      "https://github.com/Aether-254/langtonsant/tree/main/research/small-starts"
+    ],
+    [
+     "A search for eight squares, by Henrique Balieiro",
+     "https://github.com/nasqret/langton/issues/1#issuecomment-8084034383"
     ]
    ],
    "working": [
     "ellwood",
     "barislabs",
-    "tomarigi"
+    "tomarigi",
+    "balieiro"
    ]
   },
   {
