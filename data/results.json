@@ -226,12 +226,16 @@
        "https://github.com/LiftoffLumberjack/langtons-ant-verification/blob/42af459066ad6a3374191c87f7312acecd409e6e/Interlaced-Sixteen/Proof.md"
       ],
       [
-       "First posted here",
-       "https://github.com/nasqret/langton/issues/1#issuecomment-8159290933"
+       "Eight turns tell them apart",
+       "https://github.com/LiftoffLumberjack/langtons-ant-verification/tree/3684928b3f90d4adcf51e22b2541f041c49a1e6e/Eight-Turn"
       ],
       [
-       "The wider family",
-       "https://github.com/nasqret/langton/issues/1#issuecomment-8164774564"
+       "Seven earlier starts",
+       "https://github.com/LiftoffLumberjack/langtons-ant-verification/tree/3684928b3f90d4adcf51e22b2541f041c49a1e6e/Seven-Earlier"
+      ],
+      [
+       "First posted here",
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8159290933"
       ],
       [
        "The mark in the wall",
@@ -242,7 +246,7 @@
        "#proved-coverthirteen"
       ]
      ],
-     "note": "Take the start with 13 squares that covers the plane and add (12 + 2n, 66 + 2n), (13 + 2n, 68 + 2n) and (17 + 2n, 71 + 2n), for any whole number n from 0 on. When the spiral gets there, the three squares become a mark in its north wall that every later lap copies. It is the mark that Aether-254 found. Its place tells the starts apart, even if any number of turns is cut off at the beginning. One step before the first of them, for n = −1, the ant builds a highway. We know of no earlier published family of this kind in which the number of black squares stays the same. We have read the statements and the argument, but not run the proof. A program of our own confirms the first 400 starts."
+     "note": "Take the start with 13 squares that covers the plane and add (12 + 2n, 66 + 2n), (13 + 2n, 68 + 2n) and (17 + 2n, 71 + 2n), for any whole number n from 0 on. When the spiral gets there, the three squares become a mark in its north wall that every later lap copies. It is the mark that Aether-254 found. Its place tells the starts apart, even if any number of turns is cut off at the beginning. The moments at which the eight turns RLRLRRLL begin are enough for that. For n = −1 the ant builds a highway, but seven earlier starts, n = −18 to −13 and n = −4, cover the plane again. We know of no earlier published family of this kind in which the number of black squares stays the same. We have read the statements and the arguments, but not run the proofs. Programs of our own confirm the first 400 starts and the seven earlier ones."
     },
     {
      "id": "unvisited",
