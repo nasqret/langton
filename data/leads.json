@@ -1,6 +1,23 @@
 {
  "leads": [
   {
+   "url": "https://github.com/LiftoffLumberjack/langtons-ant-verification",
+   "title": "LiftoffLumberjack/langtons-ant-verification",
+   "source": "GitHub repositories",
+   "seen": "2026-12-28T18:03:58Z",
+   "status": "new",
+   "best": 9,
+   "changed": "2026-12-28T17:55:07Z"
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8159290933",
+   "title": "Answer by LiftoffLumberjack in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-28T18:03:58Z",
+   "status": "new",
+   "best": null
+  },
+  {
    "url": "https://github.com/Aussiemini/langton-spirals",
    "title": "Aussiemini/langton-spirals",
    "source": "GitHub repositories",
@@ -66,15 +83,6 @@
    "seen": "2026-12-28T05:50:41Z",
    "status": "reviewed",
    "best": null
-  },
-  {
-   "url": "https://github.com/LiftoffLumberjack/langtons-ant-verification",
-   "title": "LiftoffLumberjack/langtons-ant-verification",
-   "source": "GitHub repositories",
-   "seen": "2026-12-28T03:45:07Z",
-   "status": "reviewed",
-   "best": 9,
-   "changed": "2026-12-28T03:14:17Z"
   },
   {
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8137673919",
