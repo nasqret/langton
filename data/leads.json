@@ -1,6 +1,23 @@
 {
  "leads": [
   {
+   "url": "https://github.com/Aussiemini/langton-spirals",
+   "title": "Aussiemini/langton-spirals",
+   "source": "GitHub repositories",
+   "seen": "2026-12-28T14:17:18Z",
+   "status": "new",
+   "best": 11,
+   "changed": "2026-12-28T13:13:52Z"
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8151464096",
+   "title": "Answer by Aussiemini in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-28T14:17:18Z",
+   "status": "new",
+   "best": 13
+  },
+  {
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8148080834",
    "title": "Answer by hggy6frdch-hue in our repository",
    "source": "GitHub issues and answers to us",
@@ -351,14 +368,6 @@
    "seen": "2026-12-27T07:40:20Z",
    "status": "reviewed",
    "best": null
-  },
-  {
-   "url": "https://github.com/Aussiemini/langton-spirals",
-   "title": "Aussiemini/langton-spirals",
-   "source": "GitHub repositories",
-   "seen": "2026-12-27T07:17:41Z",
-   "status": "reviewed",
-   "best": 11
   },
   {
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8114601453",
