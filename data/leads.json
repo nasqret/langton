@@ -1,6 +1,23 @@
 {
  "leads": [
   {
+   "url": "https://github.com/hggy6frdch-hue/langton-wall-memory",
+   "title": "hggy6frdch-hue/langton-wall-memory",
+   "source": "GitHub repositories",
+   "seen": "2026-12-28T10:26:01Z",
+   "status": "new",
+   "best": 19,
+   "changed": "2026-12-28T10:16:29Z"
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8146981239",
+   "title": "Answer by hggy6frdch-hue in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-28T10:26:01Z",
+   "status": "new",
+   "best": null
+  },
+  {
    "url": "https://github.com/oliverboersma/langtons-ant-4x4",
    "title": "oliverboersma/langtons-ant-4x4",
    "source": "GitHub repositories",
@@ -179,15 +196,6 @@
    "seen": "2026-12-27T19:23:12Z",
    "status": "reviewed",
    "best": null
-  },
-  {
-   "url": "https://github.com/hggy6frdch-hue/langton-wall-memory",
-   "title": "hggy6frdch-hue/langton-wall-memory",
-   "source": "GitHub repositories",
-   "seen": "2026-12-27T18:08:44Z",
-   "status": "reviewed",
-   "best": 19,
-   "changed": "2026-12-27T18:05:50Z"
   },
   {
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8126975548",
