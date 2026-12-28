@@ -452,7 +452,7 @@
   {
    "id": "related",
    "question": "Do the ants LLRRL, LLRRR, LRRLL and LRRRL ever build a highway?",
-   "known": "On the empty grid, RRRLL and its mirror image LLLRR never do. These four are the same ant, up to a mirror, but every square starts one to four visits later. Liam Welsh ran each for 100 billion steps and found no highway. After 100 billion steps their boxes are 65 to 79 squares wide, and that of RRRLL 64, as T. S. McNamara measured. Josh Miller proved that they get at least as far as the logarithm of the number of steps. Whether they also stay that close, as RRRLL does, is open.",
+   "known": "On the empty grid, RRRLL and its mirror image LLLRR never do. These four are the same ant, up to a mirror, but every square starts one to four visits later. Liam Welsh ran each for 100 billion steps and found no highway. Josh Miller went on to 1,000 billion, and all four still come back to where they began. A program of our own agrees. After 100 billion steps their boxes are 65 to 79 squares wide, and that of RRRLL 64, as T. S. McNamara measured. After 1,000 billion they are 72 to 90 squares wide, and that of RRRLL 70. Josh Miller proved that they get at least as far as the logarithm of the number of steps. Whether they also stay that close, as RRRLL does, is open.",
    "settle": "A proof for one of the four, or a highway.",
    "links": [
     [
@@ -466,6 +466,10 @@
     [
      "The four ants, by Liam Welsh",
      "https://lcww1.github.io/turmite-highway-atlas/open-problems.html#OP-01"
+    ],
+    [
+     "Pictures after 1,000 billion steps, by Josh Miller",
+     "https://josh150.github.io/ant_catalog.html"
     ],
     [
      "The boxes, by T. S. McNamara",
