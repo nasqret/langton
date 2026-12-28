@@ -208,6 +208,39 @@
      "top": true
     },
     {
+     "id": "coversixteen",
+     "says": "With exactly 16 black squares there are infinitely many starts whose walks stay different for ever. From each of them the ant visits every square of the plane, between one and 12 times.",
+     "by": [
+      "payden"
+     ],
+     "when": "2026-12-28",
+     "how": "native",
+     "also": "with OpenAI Codex",
+     "links": [
+      [
+       "Lean proof and programs",
+       "https://github.com/LiftoffLumberjack/langtons-ant-verification/tree/05f957e28f5d0393cab509e6fb258a54083ae3a3/Infinite-Sixteen"
+      ],
+      [
+       "The argument in words",
+       "https://github.com/LiftoffLumberjack/langtons-ant-verification/blob/05f957e28f5d0393cab509e6fb258a54083ae3a3/Infinite-Sixteen/Proof.md"
+      ],
+      [
+       "First posted here",
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8159290933"
+      ],
+      [
+       "The mark in the wall",
+       "#proved-copied"
+      ],
+      [
+       "The 13 squares",
+       "#proved-coverthirteen"
+      ]
+     ],
+     "note": "Take the start with 13 squares that covers the plane and add (30 + 4i, 84 + 4i), (31 + 4i, 86 + 4i) and (35 + 4i, 89 + 4i), for any whole number i from 0 on. When the spiral gets there, the three squares become a mark in its north wall that every later lap copies. It is the mark that Aether-254 found. Its place tells the starts apart, even if any number of turns is cut off at the beginning. We know of no earlier published family of this kind in which the number of black squares stays the same. We have read the statements and the argument, but not run the proof. A program of our own confirms the first 200 starts."
+    },
+    {
      "id": "unvisited",
      "says": "From the first start with 10 black squares the ant never visits infinitely many squares, and all of them are known: (1, −7) and two diagonal rows, (−7 − 2j, 1 − 2j) and (2j − 1, −6 − 2j) for every j ≥ 0. No square is visited more than 15 times.",
      "by": [

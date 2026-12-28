@@ -634,7 +634,7 @@
    "short": "Payden Miller",
    "about": "LiftoffLumberjack on GitHub",
    "role": "lower",
-   "did": "Started a project with OpenAI Codex on the start with 15 squares. It proves in Lean that the ant visits every square of the plane, and that one more black square, at places as far out as one likes, sends it off in any of the four diagonal directions. Then found that 14 squares are enough to visit the whole plane, and soon afterwards that 13 are.",
+   "did": "Started a project with OpenAI Codex on the start with 15 squares. It proves in Lean that the ant visits every square of the plane, and that one more black square, at places as far out as one likes, sends it off in any of the four diagonal directions. Then found that 14 squares are enough to visit the whole plane, and soon afterwards that 13 are. With 16 squares there are infinitely many such starts, and their walks stay different for ever.",
    "links": [
     [
      "Preprint",
