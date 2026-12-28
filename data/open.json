@@ -13,7 +13,7 @@
     "Payden Miller, with OpenAI Codex: if a start with eight squares ever makes the turns of one of the seven starts with nine, from turn 400 or an earlier one on for ever, then at that moment the two boards differ in at least four squares. For 9f and 9g at least one of these lies at most 23 columns and 23 rows away from the place where the ant of the start with nine squares begins. And no start with eight squares makes all turns of 9f or 9g from turn 92 or an earlier one on, however long its beginning is. Programs of ours agree with all three. Whether four differences are enough later on is open.",
     "Henrique Balieiro took the first four squares of 164 known starts, thirteen different sets, and added four others in 65.7 billion ways, within limits that are named there.",
     "cyj-hashtag did the same with the first four squares of 9d to 9g, which are not among the thirteen. All 3,362,328,530 starts with eight squares that the ant reads by step 5,100, inside a square of 64 × 64, reach the highway.",
-    "A search by cyj-hashtag with only the first three of these squares fixed uses a filter and found nothing either."
+    "cyj-hashtag also tried about 1.57 trillion other starts with eight squares and found none. They went through a filter that can miss one."
    ],
    "settle": "A start with {below} or fewer, or a proof that there is none.",
    "links": [
@@ -78,8 +78,7 @@
     "ellwood",
     "barislabs",
     "tomarigi",
-    "balieiro",
-    "cyj"
+    "balieiro"
    ]
   },
   {
@@ -118,7 +117,7 @@
   {
    "id": "second",
    "question": "Is there a second highway?",
-   "known": "It would repeat after an even number of steps, at least 140, and gain a multiple of four black squares each time. Aether-254 finds none below 162 steps. From 140 on this rests on programs that are not verified, and some of the cases from 156 on were run with only one of them. cyj-hashtag found a black line that the ant sweeps for ever, but one of its ends needs a new black square in every cycle. An end that needs none, on a line that keeps its length, would give a second highway. cyj-hashtag searched for one and found none, and neither did a program of our own within the same limits. cyj-hashtag also tried ends that move outwards. blueprint202609 conjectures that there is no second highway.",
+   "known": "It would repeat after an even number of steps, at least 140, and gain a multiple of four black squares each time. Aether-254 finds none below 162 steps. From 140 on this rests on programs that are not verified, and some of the cases from 156 on were run with only one of them. It cannot move by two squares along a row or a column, or by one square along a diagonal, in one period. cyj-hashtag found a black line that the ant sweeps for ever, but one of its ends needs a new black square in every cycle. An end that needs none, on a line that keeps its length, would give a second highway. cyj-hashtag searched for one and found none, and neither did a program of our own within the same limits. cyj-hashtag also tried ends that move outwards. blueprint202609 conjectures that there is no second highway.",
    "settle": "A finite start that ends in another repeating pattern, or a proof that the known highway is the only one.",
    "links": [
     [
@@ -132,6 +131,10 @@
     [
      "The search for an end, by cyj-hashtag",
      "https://github.com/nasqret/langton/issues/1#issuecomment-8109217338"
+    ],
+    [
+     "Steps that are too small",
+     "#proved-drift"
     ],
     [
      "Periods below 140",
@@ -148,8 +151,7 @@
    ],
    "asked": "aether",
    "working": [
-    "aether",
-    "cyj"
+    "aether"
    ]
   },
   {

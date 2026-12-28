@@ -144,7 +144,7 @@
    "title": "henriquebalieiro/langton-ant-10-squares",
    "source": "GitHub repositories",
    "seen": "2026-12-27T21:34:00Z",
-   "status": "new",
+   "status": "reviewed",
    "best": 9,
    "changed": "2026-12-27T21:30:29Z"
   },
@@ -250,7 +250,7 @@
    "title": "Aether-254/langtonsant",
    "source": "GitHub repositories",
    "seen": "2026-12-27T15:15:42Z",
-   "status": "new",
+   "status": "reviewed",
    "best": 12,
    "changed": "2026-12-27T14:39:30Z"
   },
@@ -333,7 +333,7 @@
    "title": "Aussiemini/langton-spirals",
    "source": "GitHub repositories",
    "seen": "2026-12-27T07:17:41Z",
-   "status": "new",
+   "status": "reviewed",
    "best": 11
   },
   {
@@ -357,7 +357,7 @@
    "title": "Hierarchical Motion Words and Polynomial Return Times of Langton's Ant on Hyperbolic Square Tilings",
    "source": "Hexagon",
    "seen": "2026-12-27T06:34:23Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -623,7 +623,7 @@
    "title": "barislabs/langtons-ant-highway-certificates",
    "source": "GitHub repositories",
    "seen": "2026-12-26T18:54:18Z",
-   "status": "new",
+   "status": "reviewed",
    "best": 9,
    "changed": "2026-12-26T17:49:17Z",
    "board": {

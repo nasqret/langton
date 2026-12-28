@@ -1387,6 +1387,44 @@
      "top": true
     },
     {
+     "id": "drift",
+     "says": "No highway moves by two squares along a row or a column in one period, and none by one square along a diagonal. This holds for periods of every length.",
+     "by": [
+      "cyj"
+     ],
+     "when": "2026-12-28",
+     "how": "paper",
+     "also": "with Claude",
+     "links": [
+      [
+       "Proof, sections 9 and 10",
+       "https://github.com/cyj-hashtag/langtons-ant/blob/4b3a25b13fab67553caf5c052599d2714d987d0f/math/NOTES.md#10-highways-with-the-smallest-drifts-proved"
+      ],
+      [
+       "First posted here",
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8140531170"
+      ],
+      [
+       "The diagonal case, by Hao Ke",
+       "https://github.com/kehao95/langtons-ant-core/blob/b3429c25c33519c14f58f0a7171a857092bbd4cc/wake_synthesis/proof/periodic-growth-closure.md"
+      ],
+      [
+       "The front of a highway, in Lean, by Aether-254",
+       "https://github.com/Aether-254/langtonsant/blob/d7a19fbbe4f85b356f3832eb18bb315f056813cc/RecordPair.lean"
+      ],
+      [
+       "At least 172 steps, by Aether-254",
+       "https://github.com/Aether-254/langtonsant/tree/main/artifact/dot-2026-12-12-axial-period-168"
+      ],
+      [
+       "The open question",
+       "#open-second"
+      ]
+     ],
+     "note": "Hao Ke had proved the diagonal case in October. For two squares along a row or a column only conditions were known. Aether-254 had shown that such a highway would need at least 172 steps, and has the first part of the argument in Lean. The proof looks at the moments when the ant comes farther out in a diagonal direction than ever before. Each time it gains exactly two diagonals, and the next such moment cannot be a copy of the last one at the place where these highways would need it. We have read the proof line by line. A program of ours looked at 41,677 pairs of such moments in walks from random starts and found no exception to its rules. Along a row or a column, four squares in one period is now the smallest step that is still possible.",
+     "top": true
+    },
+    {
      "id": "speed",
      "says": "From every finite start the average velocity of the ant tends to a limit with rational coordinates. The limit is not zero exactly when the ant ends on a highway.",
      "by": [
@@ -1478,6 +1516,31 @@
        "https://doi.org/10.5281/zenodo.24489039"
       ]
      ]
+    },
+    {
+     "id": "pairlaw",
+     "says": "Take all pairs of black squares in which one lies higher and farther left than the other. Add to their number the black squares that come after the ant, and the column of the ant. The sum stays even for ever, or odd for ever.",
+     "by": [
+      "cyj"
+     ],
+     "when": "2026-12-28",
+     "how": "paper",
+     "also": "with Claude",
+     "links": [
+      [
+       "Exact statement and proof, sections 3 and 4",
+       "https://github.com/cyj-hashtag/langtons-ant/blob/4b3a25b13fab67553caf5c052599d2714d987d0f/math/NOTES.md#3-the-pair-law-proved"
+      ],
+      [
+       "First posted here",
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8140531170"
+      ],
+      [
+       "The law for rows and columns",
+       "#proved-parity"
+      ]
+     ],
+     "note": "To find the squares that come after the ant, put the ant in the middle of its last step. After a step up or down read the board column by column, after a step to the side row by row. The law does not follow from the one for rows and columns. We have read its proof, and a program of ours tested it on 60 random boards for 160 steps each. The notes also prove that there is no other new law that is built from single squares and pairs of them. We have not checked that proof yet."
     },
     {
      "id": "steer",

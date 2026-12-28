@@ -608,11 +608,15 @@
    "short": "cyj-hashtag",
    "about": "GitHub name",
    "role": "lower",
-   "did": "Found a black line that the ant sweeps for ever, as long as one end finds a new black square in every cycle, and asks for an end that needs none. That would give a second highway. Built the smallest double spiral so far, with 2,560 black squares.",
+   "did": "Found a black line that the ant sweeps for ever, as long as one end finds a new black square in every cycle, and asks for an end that needs none. That would give a second highway. Built the smallest double spiral so far, with 2,560 black squares. Proved that no highway moves by two squares along a row or a column in one period, and found a law about pairs of black squares that never changes.",
    "links": [
     [
      "GitHub",
      "https://github.com/cyj-hashtag"
+    ],
+    [
+     "Notes, programs and data",
+     "https://github.com/cyj-hashtag/langtons-ant"
     ],
     [
      "The double spiral with 2,560 squares",
