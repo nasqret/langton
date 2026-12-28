@@ -390,6 +390,31 @@
      "note": "The Lean proof is about walls without end. An L with 703 black squares has the shortest corner. Our program shows that it never builds a highway, and Aether-254 has proved it in Lean."
     },
     {
+     "id": "cleancorner",
+     "says": "When two equal walls of a spiral that leave only white squares behind meet in a corner, the corner always leaves black squares behind. And between two walls that move out by one row per lap, no corner that points outwards can repeat on every lap.",
+     "by": [
+      "cyj"
+     ],
+     "when": "2026-12-28",
+     "how": "paper",
+     "also": "with Claude",
+     "links": [
+      [
+       "Proofs, sections 11 and 12",
+       "https://github.com/cyj-hashtag/langtons-ant/blob/4b3a25b13fab67553caf5c052599d2714d987d0f/math/NOTES.md#11-convex-corners-how-often-can-they-repeat"
+      ],
+      [
+       "First posted here",
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8140531170"
+      ],
+      [
+       "What was known about corners, and searches, by Aether-254",
+       "https://github.com/Aether-254/langtonsant/tree/main/research/spiral-walls/corners"
+      ]
+     ],
+     "note": "For corners that repeat on every lap, Aether-254 had already shown the first statement. The new proof holds for every corner between two such walls, whether it points outwards or inwards, and also if it never repeats. It needs two things: both walls run undisturbed away from the corner, and the number of black squares is even in every column of the wall, or odd in every one. Aether-254 had also searched for outer corners that repeat on every lap and found none. We have read the proofs, and they are right under these conditions."
+    },
+    {
      "id": "walls",
      "says": "The ant can rebuild infinitely many different walls, lap after lap. In two families of walls, two short pieces follow each other in any order, and every lap copies the order.",
      "by": [
@@ -1540,7 +1565,7 @@
        "#proved-parity"
       ]
      ],
-     "note": "To find the squares that come after the ant, put the ant in the middle of its last step. After a step up or down read the board column by column, after a step to the side row by row. The law does not follow from the one for rows and columns. We have read its proof, and a program of ours tested it on 60 random boards for 160 steps each. The notes also prove that there is no other new law that is built from single squares and pairs of them. We have not checked that proof yet."
+     "note": "To find the squares that come after the ant, put the ant in the middle of its last step. After a step up or down read the board column by column, after a step to the side row by row. The law does not follow from the one for rows and columns. A program of ours tested it on 60 random boards for 160 steps each. The notes also prove that there is no other new law that is built from single squares and pairs of them. We have read both proofs."
     },
     {
      "id": "steer",
