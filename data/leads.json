@@ -1,6 +1,38 @@
 {
  "leads": [
   {
+   "url": "https://hexagonmath.org/abs/2612.09864v1",
+   "title": "Parity-dependent exact collective cycles of Langton ants on regular triangular tessellations",
+   "source": "Hexagon",
+   "seen": "2026-12-28T03:10:20Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://hexagonmath.org/abs/2612.09863v1",
+   "title": "The Ninth and Tenth Returns of Langton's Ant on Hyperbolic Square Tilings: A computer-assisted proof by hierarchical predecessor certificates",
+   "source": "Hexagon",
+   "seen": "2026-12-28T03:10:20Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://hexagonmath.org/abs/2612.09859v1",
+   "title": "A Universal Finite Two-Ant Cycle on Euclidean and Hyperbolic Regular Tilings",
+   "source": "Hexagon",
+   "seen": "2026-12-28T03:10:20Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://hexagonmath.org/abs/2612.09852v1",
+   "title": "An Exact Motion-Word Calculus for Langton's Ant: Continuation, Minimal Seeds and Parametric Decidability",
+   "source": "Hexagon",
+   "seen": "2026-12-28T03:10:20Z",
+   "status": "new",
+   "best": null
+  },
+  {
    "url": "https://github.com/oliverboersma/langtons-ant-4x4",
    "title": "oliverboersma/langtons-ant-4x4",
    "source": "GitHub repositories",
