@@ -30,7 +30,7 @@
    "title": "oliverboersma/langtons-ant-4x4",
    "source": "GitHub repositories",
    "seen": "2026-12-28T09:30:58Z",
-   "status": "new",
+   "status": "reviewed",
    "best": 12,
    "changed": "2026-12-28T08:59:01Z"
   },
@@ -39,7 +39,7 @@
    "title": "Answer by NovaNine in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-28T07:14:40Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -47,7 +47,7 @@
    "title": "Answer by cyj-hashtag in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-28T05:50:41Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -55,7 +55,7 @@
    "title": "LiftoffLumberjack/langtons-ant-verification",
    "source": "GitHub repositories",
    "seen": "2026-12-28T03:45:07Z",
-   "status": "new",
+   "status": "reviewed",
    "best": 9,
    "changed": "2026-12-28T03:14:17Z"
   },
@@ -64,7 +64,7 @@
    "title": "Answer by LiftoffLumberjack in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-28T03:45:07Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -226,7 +226,7 @@
    "title": "Exact Highway Periods and Transient Times in a Cyclic-Frame Generalization of Langton's Ant",
    "source": "Hexagon",
    "seen": "2026-12-27T18:08:44Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -510,7 +510,7 @@
    "title": "Four-colour Langton ants and one painted cell: 89 squares that grow for ever",
    "source": "Zenodo",
    "seen": "2026-12-27T01:14:18Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
