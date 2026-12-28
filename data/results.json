@@ -164,11 +164,15 @@
       "payden"
      ],
      "when": "2026-12-27",
-     "how": "native",
+     "how": "lean",
      "also": "with OpenAI Codex",
      "links": [
       [
-       "13 squares: start, Lean proof and programs",
+       "13 squares: Lean proof with the library’s visit schedules",
+       "https://github.com/LiftoffLumberjack/langtons-ant-verification/tree/47e00a2fb5e28f385fc1a156ed9de21a2cede631/Thirteen-Kernel"
+      ],
+      [
+       "13 squares: first Lean proof, start and programs",
        "https://github.com/LiftoffLumberjack/langtons-ant-verification/tree/a884922fba245fbdceed1df11dccb74a337a000e/Thirteen"
       ],
       [
@@ -196,7 +200,7 @@
        "#open-cover"
       ]
      ],
-     "note": "Two steps came before it, both with a Lean proof: the known start with 15 squares, and then three starts with 14 that come from offroad-ant’s starts with 11. From the start with 15 one more black square, as far out as one likes, can send the ant off in any of the four diagonal directions, and exactly 174 steps after the ant meets it the highway begins. Every number of black squares from 15 up has a start that covers the plane. We have read the main statements in Lean, not built the files. A program of our own, written from scratch, confirms the 13 for the whole plane. For the 14 and the 15 our own simulations agree in large squares around the ant. The author’s programs, outside Lean, also show that no start with 12 squares keeps 11 of these 13, and a second program of ours confirms this. More is true: if the turns of a start agree from some step on with the turns of these 13 squares from turn 325 on, then that start has at least 13 black squares as well, however long its beginning is. We confirm this with a program and a written proof of our own.",
+     "note": "Two steps came before it, both with a Lean proof: the known start with 15 squares, and then three starts with 14 that come from offroad-ant’s starts with 11. From the start with 15 one more black square, as far out as one likes, can send the ant off in any of the four diagonal directions, and exactly 174 steps after the ant meets it the highway begins. Every number of black squares from 15 up has a start that covers the plane. The new Lean proof for the 13 needs no compiled code. It uses the ant of our library, and it also shows that the turns of a walk that visits every square never settle into a repeating pattern. The authors report a complete check by Lean’s kernel. We have read the main statements of all these proofs and compared the data of the new one with the first version. We have not built the files. A program of our own, written from scratch, confirms the 13 for the whole plane. For the 14 and the 15 our own simulations agree in large squares around the ant. The author’s programs, outside Lean, also show that no start with 12 squares keeps 11 of these 13, and a second program of ours confirms this. More is true: if the turns of a start agree from some step on with the turns of these 13 squares from turn 325 on, then that start has at least 13 black squares as well, however long its beginning is. We confirm this with a program and a written proof of our own.",
      "top": true
     },
     {
