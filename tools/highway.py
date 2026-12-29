@@ -112,7 +112,7 @@ def make(board, longest=5_000_000):
             a, b = poses[T], poses[T + PERIOD]
             cert = {"ant": board["ant"], "heading": board["heading"], "black": board["black"], "T": T, "shift": [b[0] - a[0], b[1] - a[1]]}
             try:
-                check(cert)
+                check(cert, longest)
                 return cert
             except ValueError:
                 pass            # a black square further on ends this highway, go on

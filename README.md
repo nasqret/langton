@@ -105,7 +105,7 @@ corrections, questions.
 | `data/firsts.json` | the first start for each number of squares, with its source and its check |
 | `sizes/` | every size on the walk of the 12-square start, with proofs |
 | `data/results.json`, `data/open.json` | what is proved, by whom and how it was checked; what is open |
-| `data/delay.json` | a start by Nova and Wren that holds off the highway for 4,500,814 steps, as a drawing, under CC BY 4.0 |
+| `data/delay.json` | a start by Nova and Wren that holds off the highway for 5,912,799 steps, as a drawing, under CC BY 4.0 |
 | `data/race.json`, `people.json`, `links.json` | the timeline, the people, further links |
 | `data/leads.json` | pages found by the web sweep |
 | `lean/` | the Lean library with its reading page, under the Apache 2.0 licence |

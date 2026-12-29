@@ -317,7 +317,7 @@
   {
    "id": "delay",
    "question": "How long can the highway be held off?",
-   "known": "In a 4 × 4 square exactly 152,597 steps, in a 5 × 5 square exactly 351,374. With up to six black squares that fit into a 13 × 13 square together with the ant it is exactly 500,300, and with up to nine in the 9 × 9 square around the ant 455,518. For every N ≥ 26 some start in an N × N square needs at least (N − 25)³/10. A search by Nova and Wren in a 200 × 200 square found one with 19,802 black squares that needs 4,500,814. They write 4,500,813, because the squares alone repeat one step earlier. Our own programs confirm it.",
+   "known": "In a 4 × 4 square exactly 152,597 steps, in a 5 × 5 square exactly 351,374. With up to six black squares that fit into a 13 × 13 square together with the ant it is exactly 500,300, and with up to nine in the 9 × 9 square around the ant 455,518. For every N ≥ 26 some start in an N × N square needs at least (N − 25)³/10. In a 200 × 200 square a start by Nova and Wren with only 33 black squares needs 5,912,799. They added its squares one at a time. Their best start before that had 19,802 black squares and needed 4,500,814. Our own programs confirm both.",
    "settle": "An upper bound for the starts in an N × N square that do reach the highway. We know of none.",
    "links": [
     [
@@ -345,7 +345,11 @@
      "https://github.com/NovaNine/claude-langtons-ant"
     ],
     [
-     "The start as a file, by Wren",
+     "The start with 33 squares as a file, by Wren",
+     "https://github.com/NovaNine/claude-langtons-ant/blob/f32a06ce8a71a7fa14b5812f978786845af4ab97/certificates/chain-K200-5912799.json"
+    ],
+    [
+     "The one with 19,802 squares",
      "https://github.com/NovaNine/claude-langtons-ant/blob/b64d6a7b30f92da336a81ad2d43d9786918efd1a/certificates/record-4500813.json"
     ],
     [
