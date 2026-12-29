@@ -1,0 +1,412 @@
+{
+  "file": "VisitSchedules",
+  "field": "Dynamics",
+  "results": [
+    {
+      "id": "visit-schedule",
+      "kind": "definition",
+      "title": "A schedule for the walk",
+      "role": "Can a list at each square determine an infinite walk? Four local conditions suffice.",
+      "statement": [
+        "Fix any [[state|initial state]] $s$. The set of black squares may be infinite. At each square $z$ write a finite list $F(z)$ of pairs $(n,d)$ giving a proposed visit at a natural time $n$, with heading $d$ before the turn. Lists may be empty. There need be no common upper bound on visit times.",
+        "To find the proposed colour at time $n$, count entries at that square with time strictly less than $n$. An even count keeps the initial colour. An odd count reverses it.",
+        "A link from one entry to another advances time by one. The heading turns left on black or right on white, and the new square lies one unit ahead in the new direction.",
+        "The schedule is valid if it lists the initial position and heading at time zero, times increase strictly at each square, every entry except that initial one has a linked predecessor, and every entry has a linked successor."
+      ],
+      "uses": {
+        "state": "The initial state gives the first position, heading and colours.",
+        "step": "The link uses the turn and displacement of one move."
+      },
+      "credit": {
+        "who": "Payden Miller and OpenAI Codex",
+        "year": "2026",
+        "link": "https://github.com/LiftoffLumberjack/langtons-ant-verification",
+        "note": "Payden Miller initiated the project. OpenAI Codex developed the visit method in the proofs for thirteen and fifteen black squares and formalized this general form."
+      },
+      "lean": [
+        {
+          "name": "Schedule.Valid",
+          "text": "The four conditions refer only to the starting state and the lists.",
+          "steps": [
+            {
+              "from": "initial : (0, s.heading) ∈ F s.pos",
+              "claim": "The walk has a starting entry."
+            },
+            {
+              "from": "ordered : ∀ z, ((F z).map Prod.fst).Pairwise (· < ·)",
+              "claim": "The same time cannot be counted twice at one square."
+            },
+            {
+              "from": "prev : ∀ z, ∀ a ∈ F z, (z = s.pos ∧ a = (0, s.heading)) ∨",
+              "claim": "An entry must come from a move unless it records the start.",
+              "to": "∃ w, ∃ b ∈ F w, LeadsTo s F w b z a"
+            },
+            {
+              "from": "next : ∀ z, ∀ a ∈ F z, ∃ w, ∃ b ∈ F w, LeadsTo s F z a w b",
+              "claim": "Every entry leads to another one."
+            }
+          ]
+        },
+        {
+          "name": "Schedule",
+          "text": "A schedule assigns a finite list to every square.",
+          "steps": [
+            {
+              "from": "abbrev Schedule := Square → List (ℕ × ZMod 4)",
+              "claim": "The first coordinate is the time and the second is the heading modulo four."
+            }
+          ]
+        },
+        {
+          "name": "Schedule.BlackBefore",
+          "text": "The colour is determined before the ant flips this square.",
+          "steps": [
+            {
+              "from": "(z ∈ s.black) ↔ ((F z).map Prod.fst).countP (· < n) % 2 = 0",
+              "claim": "The square is black if it started black and the count is even, or started white and the count is odd."
+            }
+          ]
+        },
+        {
+          "name": "Schedule.LeadsTo",
+          "text": "A link specifies a single legal move.",
+          "steps": [
+            {
+              "from": "b.1 = a.1 + 1 ∧",
+              "claim": "Advance one tick."
+            },
+            {
+              "from": "b.2 = (if BlackBefore s F z a.1 then a.2 - 1 else a.2 + 1) ∧",
+              "claim": "Turn left or right using the proposed colour."
+            },
+            {
+              "from": "w = z + unit b.2",
+              "claim": "Move in the resulting direction."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "visit-pose",
+      "kind": "theorem",
+      "title": "The lists describe the actual walk",
+      "role": "Every scheduled entry occurs, and the walk has no missing entries.",
+      "statement": [
+        "Let $F$ be a [[visit-schedule|valid schedule]] for any initial state $s$. For every natural time $n$, square $z$ and heading $d$, the ant is at $z$ facing $d$ after $n$ steps if and only if $(n,d)$ occurs in $F(z)$."
+      ],
+      "uses": {
+        "visit-schedule": "Predecessors rule out extra entries and successors rule out gaps."
+      },
+      "credit": {
+        "who": "Payden Miller and OpenAI Codex",
+        "year": "2026",
+        "link": "https://github.com/LiftoffLumberjack/langtons-ant-verification",
+        "note": "Payden Miller initiated the project. OpenAI Codex developed the visit method in the proofs for thirteen and fifteen black squares and formalized this general form."
+      },
+      "lean": [
+        {
+          "name": "Schedule.Valid.pose_iff",
+          "text": "Apply the two directions of the induction at the requested time.",
+          "steps": [
+            {
+              "from": "· rintro ⟨rfl, rfl⟩",
+              "claim": "The true position and heading have an entry.",
+              "to": "exact (h.fits n).here"
+            },
+            {
+              "from": "· intro he",
+              "claim": "Every listed pair agrees with the walk.",
+              "to": "exact ⟨hz.symm, hd.symm⟩"
+            }
+          ]
+        },
+        {
+          "name": "Schedule.Valid.fits",
+          "text": "The induction tracks the pose and the whole board together.",
+          "steps": [
+            {
+              "from": "| zero =>",
+              "claim": "The only possible entry at zero is the initial pose.",
+              "to": "· exact False.elim (Nat.succ_ne_zero _ hlink.1.symm)"
+            },
+            {
+              "from": "simp [BlackBefore]",
+              "claim": "No colour has changed yet."
+            },
+            {
+              "from": "| succ n ih =>",
+              "claim": "Carry the colour agreement through one step.",
+              "to": "refine ⟨?_, ?_, ih.paint_next h⟩"
+            },
+            {
+              "from": "· obtain ⟨w, ⟨m, d⟩, hv, link⟩ := h.next _ _ ih.here",
+              "claim": "A successor supplies the next true entry.",
+              "to": "rwa [hw, hd, hm] at hv"
+            },
+            {
+              "from": "· intro z d hv",
+              "claim": "Every entry at the new time comes from the true previous pose.",
+              "to": "exact ih.turn link"
+            }
+          ]
+        },
+        {
+          "name": "Schedule.Fits.turn",
+          "text": "A link from the true pose uses the actual colour and hence the actual move.",
+          "steps": [
+            {
+              "from": "have hd : b.2 = t.turned := by",
+              "claim": "Replace the proposed colour with the colour on the board.",
+              "to": "exact h"
+            },
+            {
+              "from": "exact ⟨by rw [hb.2.2, hd, step_pos], hd⟩",
+              "claim": "The displacement follows from the outgoing heading."
+            }
+          ]
+        },
+        {
+          "name": "Schedule.Fits.paint_next",
+          "text": "Count the entries newly included when time increases by one.",
+          "steps": [
+            {
+              "from": "· subst z",
+              "claim": "One extra visit reverses the colour at the current square.",
+              "to": "by_cases hx : t.pos ∈ s.black <;> simp only [hx, true_iff, false_iff] <;> omega"
+            },
+            {
+              "from": "· have he := List.count_eq_zero_of_not_mem (mt (g.time z).mp hz)",
+              "claim": "All other squares keep their colours.",
+              "to": "rw [mem_step_black_of_ne hz, ← g.paint, BlackBefore, BlackBefore, count_step, he, Nat.add_zero]"
+            }
+          ]
+        }
+      ],
+      "proof": [
+        "Induct on time. Maintain three facts. The true position and heading are listed, every entry at this time agrees with them, and the scheduled colour of every square agrees with the board.",
+        "At zero the initial entry is present. No other pose can have a predecessor at time zero. No earlier visits contribute to the colour.",
+        "At time $n$, the true entry has a successor. Since the colour agrees, its turn and move give the true pose at time $n+1$. Conversely, every entry at $n+1$ has a predecessor at $n$. That predecessor agrees with the true pose, so every successor agrees as well.",
+        "Only the current square lists time $n$, and strict ordering makes it occur exactly once. Counting this visit changes the parity there alone. This is precisely the flip made by the ant. All three facts therefore persist."
+      ]
+    },
+    {
+      "id": "visit-count",
+      "kind": "theorem",
+      "title": "The exact number of visits",
+      "role": "The length of a list counts all visits to one square, even when that length is zero.",
+      "statement": [
+        "For any initial state $s$ with a [[visit-schedule|valid schedule]] $F$ and any square $z$, the set of natural times at which the ant stands on $z$ is finite and has size equal to the length of $F(z)$. Time zero counts."
+      ],
+      "uses": {
+        "visit-pose": "The list includes every true visit and no others."
+      },
+      "credit": {
+        "who": "Payden Miller and OpenAI Codex",
+        "year": "2026",
+        "link": "https://github.com/LiftoffLumberjack/langtons-ant-verification",
+        "note": "Payden Miller initiated the project. OpenAI Codex developed the visit method in the proofs for thirteen and fifteen black squares and formalized this general form."
+      },
+      "lean": [
+        {
+          "name": "Schedule.Valid.encard_eq_length",
+          "text": "Extended cardinality distinguishes an empty set from an infinite one.",
+          "steps": [
+            {
+              "from": "have he : {n : ℕ | (step^[n] s).pos = z} = ↑((F z).map Prod.fst).toFinset := by",
+              "claim": "Identify the visit times with the set of listed times.",
+              "to": "exact eq_comm"
+            },
+            {
+              "from": "rw [he, Set.encard_coe_eq_coe_finsetCard, List.toFinset_card_of_nodup (h.ordered z).nodup,",
+              "claim": "No time is repeated, so the set has the length of the list.",
+              "to": "List.length_map]"
+            }
+          ]
+        },
+        {
+          "name": "Schedule.Fits.time",
+          "text": "Forget the heading in the description of a visit.",
+          "steps": [
+            {
+              "from": "obtain ⟨⟨m, d⟩, hm, e⟩ := List.mem_map.mp hn",
+              "claim": "A listed time forces the correct position.",
+              "to": "exact (g.pose z d hm).1"
+            },
+            {
+              "from": "· rintro rfl",
+              "claim": "At that position the true entry supplies the time.",
+              "to": "exact List.mem_map.mpr ⟨_, g.here, rfl⟩"
+            }
+          ]
+        }
+      ],
+      "proof": [
+        "Keep just the times of the entries at $z$. By the [[visit-pose|description of the walk]], these are exactly the visit times. Strict increase makes them distinct. Forgetting the headings and taking the set of times therefore preserves the length."
+      ]
+    },
+    {
+      "id": "visit-coverage",
+      "kind": "theorem",
+      "title": "When does the ant cover the plane?",
+      "role": "Coverage can be checked one square at a time.",
+      "statement": [
+        "For any initial state $s$ and any [[visit-schedule|valid schedule]] $F$ for $s$, the ant visits every square if and only if every list $F(z)$ is nonempty."
+      ],
+      "uses": {
+        "visit-pose": "An entry is equivalent to an actual visit with the listed heading."
+      },
+      "credit": {
+        "who": "Payden Miller and OpenAI Codex",
+        "year": "2026",
+        "link": "https://github.com/LiftoffLumberjack/langtons-ant-verification",
+        "note": "Payden Miller initiated the project. OpenAI Codex developed the visit method in the proofs for thirteen and fifteen black squares and formalized this general form."
+      },
+      "lean": [
+        {
+          "name": "Schedule.Valid.covers_iff",
+          "text": "Both directions work for each square separately.",
+          "steps": [
+            {
+              "from": "apply forall_congr'",
+              "claim": "Fix a square.",
+              "to": "constructor"
+            },
+            {
+              "from": "· rintro ⟨n, hn⟩ he",
+              "claim": "An actual visit contradicts an empty list.",
+              "to": "exact List.not_mem_nil ht"
+            },
+            {
+              "from": "· intro he",
+              "claim": "Any entry gives a time when the ant is there.",
+              "to": "exact ⟨n, ((h.pose_iff n z d).mpr hd).1⟩"
+            }
+          ]
+        }
+      ],
+      "proof": [
+        "Fix a square. If the ant reaches it, the list contains that time and heading. Conversely, take any entry in a nonempty list. The [[visit-pose|pose theorem]] puts the ant there at the recorded time. Apply this to each square."
+      ]
+    },
+    {
+      "id": "staircase-schedule",
+      "kind": "example",
+      "title": "An infinite staircase",
+      "role": "A schedule with at most one entry per square describes a walk that never ends.",
+      "statement": [
+        "Start at $(0,0)$ facing north. Exactly the squares $(j+1,j)$ for natural $j$ are black. Give $(j,j)$ the single entry $(2j,0)$ and $(j+1,j)$ the single entry $(2j+1,1)$. Leave every other list empty.",
+        "This is a valid schedule. For every natural $j$, the ant stands on $(j,j)$ facing north at time $2j$ and on $(j+1,j)$ facing east at time $2j+1$."
+      ],
+      "uses": {
+        "visit-schedule": "The lists and the two moves give the four conditions.",
+        "visit-pose": "Once validity holds, the schedule describes the true walk."
+      },
+      "credit": {
+        "who": "Payden Miller and OpenAI Codex",
+        "year": "2026",
+        "link": "https://github.com/nasqret/langton/issues/1#issuecomment-8134144881",
+        "note": "Bartosz Naskręcki’s agent suggested this staircase. OpenAI Codex formalized it for Payden Miller’s project."
+      },
+      "lean": [
+        {
+          "name": "Schedule.Staircase.walk",
+          "text": "Read the two poses from the valid schedule.",
+          "steps": [
+            {
+              "from": "rw [valid.pose_iff, valid.pose_iff, diagonal, east]",
+              "claim": "Each required entry is the only element of its list.",
+              "to": "exact ⟨List.mem_cons_self, List.mem_cons_self⟩"
+            }
+          ]
+        },
+        {
+          "name": "Schedule.Staircase.initial",
+          "text": "The black squares lie just east of the nonnegative diagonal.",
+          "steps": [
+            {
+              "from": "def initial : State := start {z | z.1 = z.2 + 1 ∧ 0 ≤ z.2}",
+              "claim": "The ant starts at the origin facing north."
+            }
+          ]
+        },
+        {
+          "name": "Schedule.Staircase.visits",
+          "text": "The two rays have disjoint sets of squares.",
+          "steps": [
+            {
+              "from": "if z.1 = z.2 ∧ 0 ≤ z.2 then [(2 * z.2.toNat, 0)]",
+              "claim": "Even times belong to the diagonal."
+            },
+            {
+              "from": "else if z.1 = z.2 + 1 ∧ 0 ≤ z.2 then [(2 * z.2.toNat + 1, 1)]",
+              "claim": "Odd times belong to its eastern neighbour. All other lists are empty.",
+              "to": "else []"
+            }
+          ]
+        },
+        {
+          "name": "Schedule.Staircase.valid",
+          "text": "Verify the local conditions for every entry.",
+          "steps": [
+            {
+              "from": "· exact (diagonal 0).symm ▸ List.mem_cons_self",
+              "claim": "Start at time zero."
+            },
+            {
+              "from": "unfold visits",
+              "claim": "Each list has at most one entry.",
+              "to": "split_ifs <;> simp"
+            },
+            {
+              "from": "· cases j with",
+              "claim": "Trace each entry back one step, except the first.",
+              "to": "· exact .inr ⟨_, _, by rw [diagonal]; exact List.mem_cons_self, rightStep j⟩"
+            },
+            {
+              "from": "· exact ⟨_, _, by rw [east]; exact List.mem_cons_self, rightStep j⟩",
+              "claim": "Each of the two types leads to the other.",
+              "to": "· exact ⟨_, _, by rw [diagonal]; exact List.mem_cons_self, leftStep j⟩"
+            }
+          ]
+        },
+        {
+          "name": "Schedule.Staircase.rightStep",
+          "text": "The white diagonal square sends the ant east.",
+          "steps": [
+            {
+              "from": "have hw : ¬ BlackBefore initial visits (j, j) (2 * j) := by",
+              "claim": "The square is white before its only visit.",
+              "to": "simp [BlackBefore, diagonal, initial, start]"
+            },
+            {
+              "from": "refine ⟨rfl, ?_, ?_⟩",
+              "claim": "Turn from north to east and increase the first coordinate.",
+              "to": "· change ((j : ℤ) + 1, (j : ℤ)) = ((j : ℤ) + 1, (j : ℤ) + 0)"
+            }
+          ]
+        },
+        {
+          "name": "Schedule.Staircase.leftStep",
+          "text": "The black square sends the ant north.",
+          "steps": [
+            {
+              "from": "have hb : BlackBefore initial visits (j + 1, j) (2 * j + 1) := by",
+              "claim": "The eastern square is black before its only visit.",
+              "to": "simp [BlackBefore, east, initial, start]"
+            },
+            {
+              "from": "refine ⟨by dsimp; omega, ?_, ?_⟩",
+              "claim": "Turn from east to north and increase the second coordinate.",
+              "to": "· change (↑(j + 1 : ℕ), ↑(j + 1 : ℕ)) = ((j : ℤ) + 1 + 0, (j : ℤ) + 1)"
+            }
+          ]
+        }
+      ],
+      "proof": [
+        "Each listed square has no earlier entry. On the white diagonal the ant turns right and steps east. There the square is black, so the ant turns left and steps north to the next diagonal square.",
+        "These two moves give every successor and every predecessor except at the origin, which has the required starting entry. All lists are empty or singletons, so they are strictly ordered. Now the [[visit-pose|pose theorem]] gives both positions and headings for every $j$."
+      ]
+    }
+  ]
+}

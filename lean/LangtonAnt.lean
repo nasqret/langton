@@ -25,3 +25,4 @@ public import LangtonAnt.Ten
 public import LangtonAnt.Twelve
 public import LangtonAnt.Unbounded
 public import LangtonAnt.Unread
+public import LangtonAnt.VisitSchedules
