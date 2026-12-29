@@ -209,7 +209,7 @@
     },
     {
      "id": "coversixteen",
-     "says": "With exactly 16 black squares there are infinitely many starts whose walks stay different for ever. From each of them the ant visits every square of the plane, between one and 12 times.",
+     "says": "With exactly 16 black squares there are infinitely many starts from which the ant visits every square of the plane, and whose walks stay different for ever. There are also as many such starts as you like whose walks agree in every step from some move on.",
      "by": [
       "payden"
      ],
@@ -230,8 +230,12 @@
        "https://github.com/LiftoffLumberjack/langtons-ant-verification/tree/3684928b3f90d4adcf51e22b2541f041c49a1e6e/Eight-Turn"
       ],
       [
-       "Seven earlier starts",
-       "https://github.com/LiftoffLumberjack/langtons-ant-verification/tree/3684928b3f90d4adcf51e22b2541f041c49a1e6e/Seven-Earlier"
+       "Every place on the diagonal",
+       "https://github.com/LiftoffLumberjack/langtons-ant-verification/tree/5ba46217ae8c388fe15dc740201190d60b1dd419/Full-Diagonal"
+      ],
+      [
+       "Different starts, the same walk in the end",
+       "https://github.com/LiftoffLumberjack/langtons-ant-verification/tree/562e4119970331bf6f1191223df153544aaae9d6/Late-Observations/Same-Time"
       ],
       [
        "First posted here",
@@ -246,7 +250,7 @@
        "#proved-coverthirteen"
       ]
      ],
-     "note": "Take the start with 13 squares that covers the plane and add (12 + 2n, 66 + 2n), (13 + 2n, 68 + 2n) and (17 + 2n, 71 + 2n), for any whole number n from 0 on. When the spiral gets there, the three squares become a mark in its north wall that every later lap copies. It is the mark that Aether-254 found. Its place tells the starts apart, even if any number of turns is cut off at the beginning. The moments at which the eight turns RLRLRRLL begin are enough for that. For n = −1 the ant builds a highway, but seven earlier starts, n = −18 to −13 and n = −4, cover the plane again. We know of no earlier published family of this kind in which the number of black squares stays the same. We have read the statements and the arguments, but not run the proofs. Programs of our own confirm the first 400 starts and the seven earlier ones."
+     "note": "Take the start with 13 squares that covers the plane and add (x, x + 54), (x + 1, x + 56) and (x + 5, x + 59). For x = 12, 14, 16 and every later even number, for the even numbers from −24 to −14 and for x = 4 the ant covers the plane. For every other x it builds a highway, and its first step is known. When the spiral gets there, the three squares become a mark in its wall that every later lap copies. It is the mark that Aether-254 found. Its place tells the starts apart, even if any number of turns is cut off at the beginning: the moments at which the eight turns RLRLRRLL begin are enough for that. With three squares in the shape of an L the opposite happens. The ant makes a detour of seven moves, comes back to the walk of the 13 squares at the same moment, and never again meets the three squares that keep another colour. We know of no earlier published family of this kind in which the number of black squares stays the same. We have read the statements and the arguments, but not run the proofs. Programs of our own confirm the first 400 starts of the first kind, the highways for every x from −2,000 to 2,000, and 3,444 starts with an L."
     },
     {
      "id": "unvisited",
