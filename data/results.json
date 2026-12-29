@@ -180,6 +180,10 @@
        "https://github.com/Aussiemini/langton-spirals/tree/12c34c30c9c9baa342ccd21c76f43b71ae10e900/Cover13-17"
       ],
       [
+       "13 squares: five more starts, by Oliver Boersma",
+       "https://github.com/oliverboersma/langtons-ant-4x4/tree/2e69e7f63bdfedded14446aa6756c15068915b85/twelve"
+      ],
+      [
        "14 squares: starts, Lean proofs and programs",
        "https://github.com/LiftoffLumberjack/langtons-ant-verification/tree/d8b49566164f041a7d7fefd5ad083ee94b1346c6/Fourteen"
       ],
@@ -204,7 +208,7 @@
        "#open-cover"
       ]
      ],
-     "note": "Two steps came before it, both with a Lean proof: the known start with 15 squares, and then three starts with 14 that come from offroad-ant’s starts with 11. From the start with 15 one more black square, as far out as one likes, can send the ant off in any of the four diagonal directions, and exactly 174 steps after the ant meets it the highway begins. Every number of black squares from 15 up has a start that covers the plane. The new Lean proof for the 13 needs no compiled code. It uses the ant of our library, and it also shows that the turns of a walk that visits every square never settle into a repeating pattern. The authors report a complete check by Lean’s kernel. We have read the main statements of all these proofs and compared the data of the new one with the first version. We have not built the files. A program of our own, written from scratch, confirms the 13 for the whole plane. For the 14 and the 15 our own simulations agree in large squares around the ant. On 28 December Aussiemini found a second start with 13 squares that covers the plane. It shares nine squares with the first one, and there every square is visited one to 17 times. It has a proof by program, not in Lean. A program of our own, with a different argument, confirms it for the whole plane. Payden Miller’s programs, outside Lean, also show that no start with 12 squares keeps 11 of the first 13, and Aussiemini shows the same for the second 13. A second program of ours confirms both. More is true: if the turns of a start agree from some step on with the turns of the first 13 from turn 325 on, then that start has at least 13 black squares as well, however long its beginning is. We confirm this with a program and a written proof of our own.",
+     "note": "Two steps came before it, both with a Lean proof: the known start with 15 squares, and then three starts with 14 that come from offroad-ant’s starts with 11. From the start with 15 one more black square, as far out as one likes, can send the ant off in any of the four diagonal directions, and exactly 174 steps after the ant meets it the highway begins. Every number of black squares from 15 up has a start that covers the plane. The new Lean proof for the 13 needs no compiled code. It uses the ant of our library, and it also shows that the turns of a walk that visits every square never settle into a repeating pattern. The authors report a complete check by Lean’s kernel. We have read the main statements of all these proofs and compared the data of the new one with the first version. We have not built the files. A program of our own, written from scratch, confirms the 13 for the whole plane. For the 14 and the 15 our own simulations agree in large squares around the ant. On 28 December Aussiemini found a second start with 13 squares that covers the plane. It shares nine squares with the first one, and there every square is visited one to 17 times. It has a proof by program, not in Lean. On 29 December Oliver Boersma found five more, each with two squares or one exchanged. From them the ant ends in the same walk as from one of these two starts. A program of our own, with a different argument, confirms all six for the whole plane. Payden Miller’s programs, outside Lean, also show that no start with 12 squares keeps 11 of the first 13, and Aussiemini shows the same for the second 13. A second program of ours confirms both. More is true: if the turns of a start agree from some step on with the turns of the first 13 from turn 325 on, then that start has at least 13 black squares as well, however long its beginning is. We confirm this with a program and a written proof of our own.",
      "top": true
     },
     {
@@ -823,10 +827,10 @@
       ],
       [
        "Independent check, by Oliver Boersma",
-       "https://github.com/oliverboersma/langtons-ant-4x4/tree/16cbf8a4b5e64e96dff368a16a043f1392220398/three-far"
+       "https://github.com/oliverboersma/langtons-ant-4x4/tree/2e69e7f63bdfedded14446aa6756c15068915b85/three-far"
       ]
      ],
-     "note": "Oliver Boersma has confirmed both sentences with a program that shares no code with the one by Qunxing. It does not check Qunxing’s exact formula for each R. Our run for four black squares covers the first sentence once more. We have added up the table of Oliver Boersma’s 1,200 jobs, read the part of the program that checks the bound, and walked the start that reaches it. All are proofs by computer, and no person has reviewed them yet.",
+     "note": "Qunxing also gives the longest wait exactly, for every R. Oliver Boersma has confirmed all of this with a program that shares no code with the one by Qunxing. Our run for four black squares covers the first sentence once more. We have added up the table of Oliver Boersma’s 1,200 jobs, and walked the 39 slowest starts below R = 1,089 and ten of the endless family that follows. All are proofs by computer, and no person has reviewed them yet.",
      "top": true
     },
     {
