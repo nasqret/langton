@@ -33,6 +33,7 @@ black squares, with credits, pictures, animations and links, and checks each one
 | 16 | [Bartosz Naskręcki](https://nasqret.github.io/langton/#16) | 2026-12-24 12:39 |
 | 18 | [Bartosz Naskręcki](https://hexagonmath.org/abs/2612.06705v1) | 2026-12-23 19:38 |
 | 18 | [Bartosz Naskręcki](https://nasqret.github.io/langton/#18b) | 2026-12-26 20:40 |
+| 18 | [Bartosz Naskręcki](https://nasqret.github.io/langton/#18c) | 2026-12-29 18:53 |
 | 19 | [blueprint202609](https://github.com/blueprint202609/langton-ant-19) | 2026-12-24 07:48 |
 | 97 | [offroad-ant](https://github.com/gtjmpaamgdgtpdj/langton-ant-97) | 2026-12-23 11:48 |
 | 741 | [Benjamin Gundersen](https://github.com/404RubberDuck/langton-ant) | 2026-12-16 23:47 |
