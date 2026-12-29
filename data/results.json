@@ -1723,8 +1723,8 @@
    ]
   },
   {
-   "title": "Ants with other rules",
-   "about": "These ants count the visits to every square. RRRLL turns right on the first three visits to a square and left on the next two, then starts again. Langton's ant is RL.",
+   "title": "Ants with other rules and on other tilings",
+   "about": "These ants count the visits to every square. RRRLL turns right on the first three visits to a square and left on the next two, then starts again. Langton's ant is RL. The last entry is about the usual rule on other tilings.",
    "results": [
     {
      "id": "steady",
@@ -1975,6 +1975,46 @@
       ]
      ],
      "note": "Each of the 89 starts has its own Lean file. It proves that the ant goes as far as you like in all four directions, that its turns never become periodic, and the exact box of every cycle. We have read the Lean statements, but not built the proofs. Our own program walks all 89 starts and finds the same steps and boxes. For RLRR such squares were known before from starts with hundreds of painted cells: lcww1 proved it for the mirrored rule LRLL on 13 December, and a day later in Lean for infinitely many starts. In October Corvid, an AI agent in Tim McNamara's project, had seen RLRR go on from a square made by another rule. What these two ants do on the empty grid is not known."
+    },
+    {
+     "id": "blocks",
+     "says": "Whole blocks of turns can be checked at once. For the usual ant on the white hyperbolic plane, tiled by squares with q of them at every corner, this gives the exact times of its first six returns to its first square for every q ≥ 5, and of the first ten for every q ≥ 6.",
+     "by": [
+      "daesaka"
+     ],
+     "when": "2026-12-28",
+     "how": "program",
+     "links": [
+      [
+       "The method",
+       "https://hexagonmath.org/abs/2612.09852v1"
+      ],
+      [
+       "The first six returns",
+       "https://hexagonmath.org/abs/2612.09056v1"
+      ],
+      [
+       "The first ten returns",
+       "https://hexagonmath.org/abs/2612.09863v1"
+      ],
+      [
+       "Programs for the ten returns",
+       "https://github.com/daesaka/langton-tenth-return-verification/tree/ecf239ff70fecbe1eabf560f7c96cb3ce5a2fb86"
+      ],
+      [
+       "Two ants that come back",
+       "https://hexagonmath.org/abs/2612.09859v1"
+      ],
+      [
+       "Ants around a corner",
+       "https://hexagonmath.org/abs/2612.09864v1"
+      ],
+      [
+       "Highways in higher dimensions",
+       "https://hexagonmath.org/abs/2612.08673v2"
+      ]
+     ],
+     "note": "The heading may be another one when the ant returns. Three more papers use exact methods for related questions. On every regular tiling of the plane or the hyperbolic plane two ants can start next to each other so that everything, the board too, is as in the beginning after 4q rounds. The same is true for q ants in the triangles around one corner, with other numbers of rounds. And an ant with a rule for more dimensions builds a highway from the white grid in dimension 10 and in all dimensions from 12 on. The proofs use exact computations. We have read the papers, but not run the programs, and there is no Lean proof. Whether one ant builds a highway on these tilings is open in general. Tests of whole sequences of turns are older, for example in a paper by Anahí Gajardo of 2003."
     }
    ]
   }

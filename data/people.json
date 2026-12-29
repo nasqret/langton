@@ -607,6 +607,24 @@
    ]
   },
   {
+   "id": "daesaka",
+   "name": "T. daesaka",
+   "short": "T. daesaka",
+   "about": "daesaka on GitHub",
+   "role": "lower",
+   "did": "Wrote six papers in December 2026 that check whole blocks of turns at once. They prove exact times for the ant on tilings of the hyperbolic plane, groups of ants that come back to their start together with the board, and highways of a related ant in dimension 10 and from 12 on.",
+   "links": [
+    [
+     "Papers on Hexagon",
+     "https://hexagonmath.org/abs/2612.09852v1"
+    ],
+    [
+     "Programs",
+     "https://github.com/daesaka/langton-tenth-return-verification"
+    ]
+   ]
+  },
+  {
    "id": "cyj",
    "name": "cyj-hashtag",
    "short": "cyj-hashtag",
