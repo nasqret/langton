@@ -136,7 +136,7 @@ That the actual list fulfils it is not proved in this package. Missing are the f
 and the computation.
 
 *A list for one square, by Aether-254.* On 30 December 2026 Aether-254 published
-[a list of 1,693 nodes](https://github.com/Aether-254/langtonsant/tree/b0e90c75a06b73d81c0baca3e1a4f925250e32f7/research/ant-surgery-k1) with a Lean proof that it
+[a list of 1,693 nodes](https://github.com/Aether-254/langtonsant/tree/a817e64c094b00a4a09d7b55290e222dbdd87295/research/ant-surgery-k1) with a Lean proof that it
 fulfils `Certified 1`. It builds on this package. We have read the final statement and its proof, but not yet built the files.
 
 *A test of the families.* The proof shows that every start that is reached lies in one of the families. That the families

@@ -502,8 +502,8 @@
        "https://github.com/Aether-254/langtonsant/blob/b0e90c75a06b73d81c0baca3e1a4f925250e32f7/research/spiral-walls/more-walls/PROOF.md"
       ],
       [
-       "Parts of that proof in Lean",
-       "https://github.com/Aether-254/langtonsant/blob/b0e90c75a06b73d81c0baca3e1a4f925250e32f7/research/spiral-walls/more-walls/InfiniteDataWalls.lean"
+       "The same in Lean",
+       "https://github.com/Aether-254/langtonsant/blob/a817e64c094b00a4a09d7b55290e222dbdd87295/research/spiral-walls/more-walls/InfiniteDataWalls.lean"
       ],
       [
        "The search",
@@ -514,7 +514,7 @@
        "#open-walls"
       ]
      ],
-     "note": "The proof is about walls without end. No finite start is known whose spiral has one of these new walls. In one of the two families the pieces change places on every lap, so the order is back after two laps. Twelve walls look the same after every lap and have at most 48 steps in a period. Six of them are new. That there are no others is the result of a program, and a search of our own finds the same twelve. All twelve pass our check, and so does every order of up to twelve pieces. We have read the Lean statements, but not built the proof. On paper Aether-254 has extended one of the two families from two pieces to infinitely many, again in any order. Parts of that proof are in Lean. A program of ours confirms it for 1,180 rows with pieces of up to 196 steps."
+     "note": "The proof is about walls without end. No finite start is known whose spiral has one of these new walls. In one of the two families the pieces change places on every lap, so the order is back after two laps. Twelve walls look the same after every lap and have at most 48 steps in a period. Six of them are new. That there are no others is the result of a program, and a search of our own finds the same twelve. All twelve pass our check, and so does every order of up to twelve pieces. We have read the Lean statements, but not built the proof. Aether-254 has extended one of the two families from two pieces to infinitely many, again in any order, first on paper and since 30 December 2026 in Lean. We have read that file as well, but not built it. Two programs of ours agree with it, on 1,180 repeating rows and on 1,200 random ones."
     },
     {
      "id": "memory",

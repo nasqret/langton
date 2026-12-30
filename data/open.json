@@ -223,7 +223,7 @@
   {
    "id": "endings",
    "question": "Which kinds of growing spirals are there?",
-   "known": "Two are known. In the first kind the ant goes round once, and every side has moved out by two squares. In the second, Benjamin Gundersen's double spiral, that takes two laps, and the laps change places for ever. blueprint202609 has found six more double spirals and cyj-hashtag one with 2,560 black squares, which Aether-254 has brought down to 1,592. A search for one that needs three laps found none, but it covers only a few shapes. blueprint202609 now conjectures that every finite start ends on the highway of 104 steps or in a regular spiral with the known wall. Three claims are open. F: from some step on, the laps of every start are regular. W: a growing spiral has no other wall. Hw: there is no second highway. From F alone it follows that a start either moves on at a steady speed or grows like the square root of the number of steps. This is proved in Lean. If a spiral has four long sides and r runs along each of them keep moving, the greatest distance from the start, divided by the square root of the number of steps, should tend to 1/(4√r). blueprint202609 has worked this out on paper. The first kind has r = 1, the double spiral r = 2.",
+   "known": "Two are known. In the first kind the ant goes round once, and every side has moved out by two squares. In the second, Benjamin Gundersen's double spiral, that takes two laps, and the laps change places for ever. blueprint202609 has found six more double spirals and cyj-hashtag one with 2,560 black squares, which Aether-254 has brought down to 1,592. A search for one that needs three laps found none, but it covers only a few shapes. For straight walls whose pattern repeats every two squares, blueprint202609 has now ruled out three laps and every other odd number, with a proof in Lean. We have checked the count behind it, but not built the proof. blueprint202609 now conjectures that every finite start ends on the highway of 104 steps or in a regular spiral with the known wall. Three claims are open. F: from some step on, the laps of every start are regular. W: a growing spiral has no other wall. Hw: there is no second highway. From F alone it follows that a start either moves on at a steady speed or grows like the square root of the number of steps. This is proved in Lean. If a spiral has four long sides and r runs along each of them keep moving, the greatest distance from the start, divided by the square root of the number of steps, should tend to 1/(4√r). blueprint202609 has worked this out on paper. The first kind has r = 1, the double spiral r = 2.",
    "settle": "A spiral with r = 3 or more, or a proof that there is none. Proofs of F, W and Hw, or a start that breaks one of them.",
    "links": [
     [
@@ -237,6 +237,10 @@
     [
      "The search for three laps",
      "https://github.com/blueprint202609/langton-ant-19/tree/fb754ffba6253100d0a0ced1f1b32d97bf393c9d/multi-spirals/r3-joint"
+    ],
+    [
+     "No odd number of laps, for walls with step two",
+     "https://github.com/blueprint202609/langton-ant-19/tree/97a705bbec4d110cd8e69c96ae1783dc166e5d97/multi-spirals/odd-layer-obstruction"
     ],
     [
      "The review, by Kenichi Osaki",
