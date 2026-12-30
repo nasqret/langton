@@ -126,7 +126,7 @@
   {
    "id": "second",
    "question": "Is there a second highway?",
-   "known": "It would repeat after an even number of steps, at least 140, and gain a multiple of four black squares each time. Aether-254 finds none below 162 steps. From 140 on this rests on programs that are not verified, and some of the cases from 156 on were run with only one of them. It cannot move by two squares along a row or a column, or by one square along a diagonal, in one period. cyj-hashtag found a black line that the ant sweeps for ever, but one of its ends needs a new black square in every cycle. An end that needs none, on a line that keeps its length, would give a second highway. cyj-hashtag searched for one and found none, and neither did a program of our own within the same limits. cyj-hashtag also tried ends that move outwards. blueprint202609 conjectures that there is no second highway.",
+   "known": "It would repeat after an even number of steps, at least 140, and gain a multiple of four black squares each time. Aether-254 finds none below 162 steps. From 140 on this rests on programs that are not verified, and some of the cases from 156 on were run with only one of them. It cannot move by two squares along a row or a column, or by one square along a diagonal, in one period. It also needs room. Qunxing proves by computer that an ant from a finite start cannot stay in ten neighbouring rows or columns, and that one that stays in 13 neighbouring diagonals ends on the known highway. So another diagonal highway takes at least 15 diagonals. The known one takes 11, and Atharva Jillhewar shows that none is narrower. We have read these results but have not run the programs. cyj-hashtag found a black line that the ant sweeps for ever, but one of its ends needs a new black square in every cycle. An end that needs none, on a line that keeps its length, would give a second highway. cyj-hashtag searched for one and found none, and neither did a program of our own within the same limits. cyj-hashtag also tried ends that move outwards. blueprint202609 conjectures that there is no second highway.",
    "settle": "A finite start that ends in another repeating pattern, or a proof that the known highway is the only one.",
    "links": [
     [
@@ -148,6 +148,18 @@
     [
      "Periods below 140",
      "#proved-138"
+    ],
+    [
+     "Ten rows or columns, by Qunxing (in Chinese)",
+     "https://github.com/Mutsu-Saki-841/Langton-Highway/blob/0912c96467d1c3bc94b8e6fadd888d92b23f0edd/volume-ii/periods/TEN.md"
+    ],
+    [
+     "Thirteen diagonals, by Qunxing (in Chinese)",
+     "https://github.com/Mutsu-Saki-841/Langton-Highway/blob/0912c96467d1c3bc94b8e6fadd888d92b23f0edd/volume-ii/periods/TWELVE.md"
+    ],
+    [
+     "The least width, by Atharva Jillhewar",
+     "https://github.com/Atharva12456/langtons-ant-supplementary-materials/blob/01fed099682f55ac2c857807621f426468ed519a/01_Report/report.tex"
     ],
     [
      "The search below 162 steps, by Aether-254",
