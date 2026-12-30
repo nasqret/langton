@@ -1,6 +1,14 @@
 {
  "leads": [
   {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8205299492",
+   "title": "Answer by To-marigi in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-30T01:55:23Z",
+   "status": "new",
+   "best": null
+  },
+  {
    "url": "https://github.com/LiftoffLumberjack/langtons-ant-verification",
    "title": "LiftoffLumberjack/langtons-ant-verification",
    "source": "GitHub repositories",
