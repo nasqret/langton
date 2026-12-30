@@ -499,11 +499,11 @@
       ],
       [
        "Walls with infinitely many pieces, on paper",
-       "https://github.com/Aether-254/langtonsant/blob/b0e90c75a06b73d81c0baca3e1a4f925250e32f7/research/spiral-walls/more-walls/PROOF.md"
+       "https://github.com/Aether-254/langtonsant/blob/5089b4f5e082eb5759c241e608a5bc0a716199a9/research/spiral-walls/more-walls/PROOF.md"
       ],
       [
        "The same in Lean",
-       "https://github.com/Aether-254/langtonsant/blob/a817e64c094b00a4a09d7b55290e222dbdd87295/research/spiral-walls/more-walls/InfiniteDataWalls.lean"
+       "https://github.com/Aether-254/langtonsant/blob/5089b4f5e082eb5759c241e608a5bc0a716199a9/research/spiral-walls/more-walls/InfiniteDataWalls.lean"
       ],
       [
        "The search",
