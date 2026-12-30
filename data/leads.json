@@ -1,13 +1,22 @@
 {
  "leads": [
   {
+   "url": "https://github.com/blueprint202609/langton-ant-19",
+   "title": "blueprint202609/langton-ant-19",
+   "source": "GitHub repositories",
+   "seen": "2026-12-30T12:16:51Z",
+   "status": "new",
+   "best": 11,
+   "changed": "2026-12-30T11:44:06Z"
+  },
+  {
    "url": "https://github.com/Aether-254/langtonsant",
    "title": "Aether-254/langtonsant",
    "source": "GitHub repositories",
-   "seen": "2026-12-30T10:15:59Z",
+   "seen": "2026-12-30T12:16:51Z",
    "status": "new",
    "best": 12,
-   "changed": "2026-12-30T08:33:29Z"
+   "changed": "2026-12-30T11:05:08Z"
   },
   {
    "url": "https://github.com/LiftoffLumberjack/langtons-ant-verification",
@@ -608,15 +617,6 @@
    "status": "reviewed",
    "best": null,
    "mentions": 4
-  },
-  {
-   "url": "https://github.com/blueprint202609/langton-ant-19",
-   "title": "blueprint202609/langton-ant-19",
-   "source": "GitHub repositories",
-   "seen": "2026-12-27T11:27:09Z",
-   "status": "reviewed",
-   "best": 11,
-   "changed": "2026-12-27T11:01:18Z"
   },
   {
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8117285551",
