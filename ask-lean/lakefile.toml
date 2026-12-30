@@ -1,0 +1,23 @@
+name = "AntQuestions"
+version = "1.0.0"
+license = "Apache-2.0"
+defaultTargets = ["AntQuestions"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+warningAsError = true
+pp.unicode.fun = true
+weak.linter.mathlibStandardSet = true
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+
+[[require]]
+name = "LangtonAnt"
+path = "../lean"
+
+[[lean_lib]]
+name = "AntQuestions"

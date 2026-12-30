@@ -706,6 +706,16 @@ def write(out, private):
     (out / "js").mkdir(exist_ok=True)
     for f in (SITE / "js").glob("*.js"):
         (out / "js" / f.name).write_text(re.sub(r"'(\./[a-z]+\.js)'", rf"'\1?v={version()}'", f.read_text()))
+    ask, pages = SITE / "ask", (".html", ".js", ".css", ".json", ".py")
+    (out / "ask").mkdir(exist_ok=True)
+    mark = hashlib.sha256(b"".join(f.read_bytes() for f in sorted(ask.iterdir()) if f.suffix in pages) + version().encode()).hexdigest()[:10]
+    for f in ask.iterdir():
+        if f.suffix not in pages:
+            continue
+        text = re.sub(r"'(\.\./js/[a-z]+\.js)'", rf"'\1?v={version()}'", f.read_text()).replace("'boards.json'", f"'boards.json?v={mark}'")
+        for name, v in (("../site.css", version()), ("ask.css", mark), ("ask.js", mark)):
+            text = text.replace(f'"{name}"', f'"{name}?v={v}"')
+        (out / "ask" / f.name).write_text(text)
     for sub in ("data/boards", "data/certificates", "img", "media"):
         (out / sub).mkdir(parents=True, exist_ok=True)
     fields = ["id", "count", "ant", "heading", "black", "credit", "published", "where", "source", "tools", "story", "proofs", "links", "licence"]

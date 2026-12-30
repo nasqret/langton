@@ -2,6 +2,15 @@
  "about": "What stands on the front page: the newest results, newest first, and the main ones. By hand: only what answers an open question, brings a new method or beats a listed number. A new record joins by itself.",
  "new": [
   {
+   "when": "2026-12-30",
+   "says": "The ant divides by three: give it a number, and its last highway points to the remainder.",
+   "by": [
+    "naskrecki"
+   ],
+   "also": "with Claude Code and OpenAI’s Codex",
+   "link": "ask/"
+  },
+  {
    "when": "2026-12-28",
    "says": "No highway moves by two squares along a row or a column in one period, however long the period is.",
    "by": [

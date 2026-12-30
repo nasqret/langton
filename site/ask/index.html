@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Langton's ant divides by three</title>
+<meta name="description" content="Black squares that make Langton's ant find the remainder of a number divided by three. Its last highway points to the answer.">
+<meta name="theme-color" content="#005b8c">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="canonical" href="https://nasqret.github.io/langton/ask/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&amp;display=swap">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="ask.css">
+<script>document.documentElement.className = 'js'</script>
+<script type="module" src="ask.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../"><img src="../mark.svg" alt="" width="36" height="36">No highway</a>
+  <nav aria-label="On this page"><a href="#divide">Dividing by three</a><a href="#check">Check it yourself</a></nav>
+</header>
+<main>
+<section class="opening">
+  <h1>The ant divides by three</h1>
+  <p>Langton's ant turns right on a white square and left on a black one, changes the colour of the square and goes one square ahead. That is one step, and there is no other rule. At step 0 the ant stands on (0, 0) and faces up. What it does then depends only on the black squares at the start. So the squares can ask a question, and the walk is the answer.</p>
+  <p>Here the ant always ends on a highway: from some step on it repeats the same 104 turns for ever, each time two columns and two rows further on.</p>
+</section>
+
+<section id="divide" class="question">
+  <div class="words">
+    <h2>Which remainder does it leave?</h2>
+    <p>Choose a number from 1 to 2047. The page writes it in binary, and every digit becomes five black squares. The five for the next digit lie 56 columns and 56 rows further on. For a 1 they lie 52 columns further left and 10 rows higher than for a 0. One more black square stands before the first digit, and two stand after the last one.</p>
+    <p>The ant starts at the lower left. When it meets one of the squares, it wanders for a while and then builds a new highway. The last one goes on for ever, and its direction tells the remainder of the number divided by three.</p>
+    <p class="choose number"><label for="n">Number, 1 to 2047</label><input type="number" id="n" min="1" max="2047" value="11" inputmode="numeric"><button id="n-any">Any number</button></p>
+    <p class="hint" id="n-hint" hidden>Please type a whole number from 1 to 2047.</p>
+    <ol id="n-digits" aria-label="Binary digits"></ol>
+    <ul class="exits" aria-label="The three answers">
+      <li data-r="1"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M30 34V20Q30 14 24 14H12M18 7l-8 7 8 7"/></svg><b>left</b>remainder 1</li>
+      <li data-r="0"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 35V8M12 15l8-8 8 8"/></svg><b>straight on</b>divisible by 3</li>
+      <li data-r="2"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 34V20Q10 14 16 14H28M22 7l8 7-8 7"/></svg><b>right</b>remainder 2</li>
+    </ul>
+  </div>
+  <div class="view">
+    <div class="stage"><canvas id="n-board" class="walk" role="img" aria-label="The walk of the ant"></canvas><p class="verdict" id="n-verdict" hidden></p></div>
+    <div class="deck"><button class="go" id="n-play" aria-pressed="false">Play</button><button id="n-jump">To the answer</button><span class="time" id="n-time"></span></div>
+  </div>
+
+  <details class="why">
+    <summary><span>Why this is true for every number</span></summary>
+    <div class="proof">
+      <div>
+        <p>Read the number digit by digit from the left and keep only the remainder <i>r</i> so far. The next digit <i>b</i> turns it into the remainder of 2<i>r</i> + <i>b</i>. The ant does the same. Before each digit it comes to one of three places, always facing east, and the place tells the remainder so far.</p>
+        <div class="wide"><table>
+          <thead><tr><th scope="col">So far</th><th scope="col">Place</th><th scope="col">Digit 0</th><th scope="col">Digit 1</th><th scope="col">No digit left</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">0</th><td>(83, 78)</td><td>0 after 2,912</td><td>1 after 12,988</td><td>(2, 2) after 66</td></tr>
+            <tr><th scope="row">1</th><td>(129, 64)</td><td>2 after 12,244</td><td>0 after 10,852</td><td>(−2, 2) after 577</td></tr>
+            <tr><th scope="row">2</th><td>(161, 32)</td><td>1 after 11,596</td><td>2 after 2,912</td><td>(2, −2) after 5,693</td></tr>
+          </tbody>
+        </table></div>
+        <p>The table gives the new remainder and the number of steps to its place. The places are those for the first digit. For each further digit they lie 56 columns and 56 rows further on. The ant reaches the first place after 4,389 steps. When no digit is left, the last column says how the highway moves in 104 steps, and after how many more steps the ant is on it at the latest.</p>
+      </div>
+      <div>
+        <p>Why does the old trail not disturb the ant? For each of the three places one keeps only the part of the board that lies far enough ahead, with its black and its white squares. These are three fixed pictures. Without the squares that are still to come they have 109, 113 and 109 black squares. For remainder 0 one more square is left out: it can have either colour, and the ant never reads it again. The way from (0,&nbsp;0) to the first place leads to the first picture.</p>
+        <p>Then six walks are checked, one for each remainder and digit. Each of them reads only squares whose colour is known, and it does not touch any later digit. At its end the board agrees with one of the three pictures, moved by (56,&nbsp;56), wherever the next walk needs it. So the next digit starts from the same situation, and this goes on for any number of digits.</p>
+        <p>At the end there are three ways out. In each of them the ant repeats the same 104 turns, moved by two columns and two rows each time. The squares ahead always have the colours that this needs, so it goes on for ever.</p>
+      </div>
+    </div>
+  </details>
+</section>
+
+<section id="check" class="end">
+  <h2>Check it yourself</h2>
+  <p>All starts come from a short list of squares and a rule for moving them. The page builds the start from this list and lets a plain ant walk. Then it looks for the first step from which the turns repeat every 104 steps up to the end of a long trial walk. That they repeat for ever is what the proof shows.</p>
+  <ul>
+    <li><a href="boards.json">The list of squares</a> and <a href="ask.py">a program in Python</a> that builds every start and runs the ant. Save both in one folder, open a terminal there and type <code>python3 ask.py divide 11</code>.</li>
+    <li>The remainder is proved for numbers of any length. Lean, a system that checks proofs, has accepted the proof. <a href="https://github.com/nasqret/langton/tree/main/ask-lean">Statement and proof</a>.</li>
+    <li>AI agents wrote the proof and the Lean files. No person has reviewed them yet.</li>
+    <li>Earlier work: Anahí Gajardo, Andrés Moreira and Eric Goles built <a href="https://arxiv.org/abs/nlin/0306022">logical circuits for the ant</a> (2002). Diego Maldonado, Gajardo, Benjamin Hellouin de Menibus and Moreira built circuits for <a href="https://arxiv.org/abs/1702.05547">every rule that has both right and left turns</a> (2017). For numbers of each length such circuits can test divisibility by three, too, by whether the ant visits a chosen square in time. So it is not new that the ant can do this. What we like about this start is that it is small, 5<i>n</i> + 3 black squares in all for <i>n</i> digits, and that the last highway tells the answer. If you know something closer, please tell us in the thread.</li>
+    <li>Hao Ke found thirty kinds of collisions of a highway with a single black square and proved that matching ones can be <a href="https://www.kehao.me/papers/langtons-ant-four-cell-port/paper-v0.2.1-reading-20261101.pdf">chained to any finite length</a> (2026). In this way Ke can steer the last highway in one of two directions, and the place of each square is calculated from the collisions before it. Our walk uses four of the thirty kinds. Here the five squares of a digit depend only on the digit and its place. A proof that adds piece after piece and needs only finitely many cases also stands in Ke's paper on <a href="https://github.com/kehao95/langtons-ant-core/blob/b3429c25c33519c14f58f0a7171a857092bbd4cc/four_row_escape/paper/main.tex">how long the ant can stay in four rows</a>.</li>
+    <li>Two more come close. By a theorem of <a href="https://github.com/To-marigi/langtons-ant-highway/blob/5d31b016418fc779d016eb17c67b5dfa619350c9/paper5/paper5.md">Kenichi Osaki</a> (2026) a column of black squares on an otherwise white plane can tell odd from even. It stands ten columns to the left of the ant, begins one row above it and runs down. From 47 squares on, an odd length sends the last highway to the upper left and an even length to the lower right. In a chain of strips by <a href="https://github.com/Aussiemini/langton-spirals/blob/d8053bc31ac3c0b1a05702659d0f0002f2f3c32d/ReturnChains/README.md">Aussiemini</a> (a draft of 2026) one black square in each strip sets a number of its own, and every unit in the sum of these numbers delays the last highway by 49,452 steps.</li>
+  </ul>
+</section>
+</main>
+<footer>
+  <p>Kept by <a href="https://x.com/nasqret">Bartosz Naskręcki</a>, built with Claude Code and OpenAI Codex. <a href="../">Starts without a highway</a> and <a href="https://github.com/nasqret/langton/issues/1">the open thread</a>.</p>
+</footer>
+</body>
+</html>

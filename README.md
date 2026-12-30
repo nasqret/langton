@@ -109,6 +109,7 @@ corrections, questions.
 | `data/delay.json` | a start by Nova and Wren that holds off the highway for 5,912,799 steps, as a drawing, under CC BY 4.0 |
 | `data/race.json`, `people.json`, `links.json` | the timeline, the people, further links |
 | `data/leads.json` | pages found by the web sweep |
+| `ask-lean/` | the proof in Lean for the page [The ant divides by three](https://nasqret.github.io/langton/ask/), Apache 2.0 |
 | `lean/` | the Lean library with its reading page, under the Apache 2.0 licence |
 | `few-squares/` | every start with at most four black squares ends on the highway: article, programs, tests |
 | `tools/fold.py` | the checking program (Python, standard library only) |
