@@ -137,7 +137,8 @@ and the computation.
 
 *A list for one square, by Aether-254.* On 30 December 2026 Aether-254 published
 [a list of 1,693 nodes](https://github.com/Aether-254/langtonsant/tree/a817e64c094b00a4a09d7b55290e222dbdd87295/research/ant-surgery-k1) with a Lean proof that it
-fulfils `Certified 1`. It builds on this package. We have read the final statement and its proof, but not yet built the files.
+fulfils `Certified 1`. It builds on this package. We have read all its files and built them with Lean 4.36.0 on 30 December 2026.
+The kernel accepts the proof, and `Cert1.all_one_square_highway` depends only on `propext`, `Classical.choice` and `Quot.sound`.
 
 *A test of the families.* The proof shows that every start that is reached lies in one of the families. That the families
 are not larger, which would ask for too much, was only tested: for one artificial node with two crossing gaps and a common
