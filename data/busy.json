@@ -109,6 +109,9 @@
   {"black": [[-45, 20], [-43, -50], [-41, 25], [-37, -18], [-16, 50], [43, 47]], "steps": 847925, "by": "aether", "when": "2026-12-30", "source": "https://github.com/Aether-254/langtonsant/blob/b0e90c75a06b73d81c0baca3e1a4f925250e32f7/research/highway-delay/busy_sweep_results.txt"},
   {"black": [[-45, 20], [-43, -50], [-37, -18], [-32, 33], [33, 18], [43, -38], [47, 40]], "steps": 1070626, "by": "aether", "when": "2026-12-30", "source": "https://github.com/Aether-254/langtonsant/blob/b0e90c75a06b73d81c0baca3e1a4f925250e32f7/research/highway-delay/busy_sweep_results.txt"},
   {"black": [[-45, 20], [-43, -50], [-37, -18], [-32, 33], [33, 18], [43, -38], [47, 40], [48, -46]], "steps": 1195093, "by": "aether", "when": "2026-12-30", "source": "https://github.com/Aether-254/langtonsant/blob/b0e90c75a06b73d81c0baca3e1a4f925250e32f7/research/highway-delay/busy_sweep_results.txt"},
-  {"black": [[-45, 20], [-43, -50], [-37, -18], [-32, 33], [33, 18], [43, -38], [47, 40], [49, -45], [50, -48]], "steps": 1418297, "by": "aether", "when": "2026-12-30", "source": "https://github.com/Aether-254/langtonsant/blob/b0e90c75a06b73d81c0baca3e1a4f925250e32f7/research/highway-delay/busy_sweep_results.txt"}
+  {"black": [[-45, 20], [-43, -50], [-37, -18], [-32, 33], [33, 18], [43, -38], [47, 40], [49, -45], [50, -48]], "steps": 1418297, "by": "aether", "when": "2026-12-30", "source": "https://github.com/Aether-254/langtonsant/blob/b0e90c75a06b73d81c0baca3e1a4f925250e32f7/research/highway-delay/busy_sweep_results.txt"},
+  {"black": [[-34, 28], [-25, -24], [-10, 14], [8, 30]], "steps": 574026, "by": "naskrecki", "when": "2026-12-30", "source": "https://github.com/nasqret/langton/blob/main/data/busy.json"},
+  {"black": [[-48, -44], [-34, 28], [-25, -24], [-10, 14], [8, 30]], "steps": 764383, "by": "naskrecki", "when": "2026-12-30", "source": "https://github.com/nasqret/langton/blob/main/data/busy.json"},
+  {"black": [[-39, -34], [-34, 28], [-25, -24], [-10, 14], [8, 30], [11, -45]], "steps": 942726, "by": "naskrecki", "when": "2026-12-30", "source": "https://github.com/nasqret/langton/blob/main/data/busy.json"}
  ]
 }
