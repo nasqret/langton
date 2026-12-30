@@ -12,8 +12,8 @@ project:
     number of gaps along both axes, if the reasons are equal lists and clean zones, or clean zones and gaps without
     contact. From this follows a form of the reduction theorem of the article (Theorem B), for every number K of squares:
     if a finite list of nodes fulfils certain conditions, the ant ends on the highway from every start with at most K
-    black squares. The conditions speak of finitely many steps and finitely many points only. No list of nodes has been
-    shown to fulfil them in Lean, not even for K = 1. The computation itself, about 5 million million walks, is not
+    black squares. The conditions speak of finitely many steps and finitely many points only. No list of nodes in this
+    package is shown to fulfil them, not even for K = 1. The computation itself, about 5 million million walks, is not
     formalized, nor are equal lists next to a gap without contact in one node. So the theorem on four squares is not
     proved in Lean.
   authors: ["Bartosz Naskręcki"]
@@ -58,8 +58,8 @@ status:
     Certified K speaks of finitely many steps and finitely many points. It is weaker than Theorem B of the article in
     these points. A node that needs the reasons "no contact" and "lists" at once must be split. A gap has one zone for
     all its changes, and it is changed without contact either always or never. Certified has no decision procedure as a
-    whole, because the patches have to be given; for given patches there is one. No list of nodes has been shown to
-    fulfil Certified in Lean, not even for K = 1. Not formalized: the computation over all starts with four squares and
+    whole, because the patches have to be given; for given patches there is one. No list of nodes in this package is
+    shown to fulfil Certified, not even for K = 1. Not formalized: the computation over all starts with four squares and
     the programs that do it (small examples are checked, for two squares).
   sorry_count: 0
   sorry_in_definitions: 0

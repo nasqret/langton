@@ -252,15 +252,19 @@
    "short": "Aether-254",
    "about": "GitHub name",
    "role": "lower",
-   "did": "Gave a separate Lean proof for one black square. Showed that no finite start ends on a highway with a period below 140 other than the known one of 104 steps. Proved in Lean that two infinite families of inner corners repeat lap after lap. Found marks in the wall of a spiral that every later lap copies. Proved in Lean that such marks can carry any row of bits, that another mark moves along the wall for ever, that a spiral can keep the outline of an L, a T or a plus, that an inner corner can use up as many marks as you like, that a finite start can carry any list of numbers for the ant to read, and that the ant can rebuild infinitely many different walls. Brought cyj-hashtag's double spiral down from 2,560 to 1,870 black squares, the fewest so far.",
+   "did": "Gave a separate Lean proof for one black square. Showed that no finite start ends on a highway with a period below 140 other than the known one of 104 steps. Proved in Lean that two infinite families of inner corners repeat lap after lap. Found marks in the wall of a spiral that every later lap copies. Proved in Lean that such marks can carry any row of bits, that another mark moves along the wall for ever, that a spiral can keep the outline of an L, a T or a plus, that an inner corner can use up as many marks as you like, that a finite start can carry any list of numbers for the ant to read, and that the ant can rebuild infinitely many different walls. Brought cyj-hashtag's double spiral down from 2,560 to 1,592 black squares, the fewest so far. Found the start in a 200 × 200 square that holds off the highway the longest, for 6,267,736 steps. Gave the first complete certificate in Lean for our theorem on few black squares, for one square.",
    "links": [
     [
      "Lean project",
      "https://github.com/Aether-254/langtonsant"
     ],
     [
-     "The double spiral with 1,870 squares",
-     "https://github.com/nasqret/langton/issues/1#issuecomment-8209129108"
+     "The double spiral with 1,592 squares",
+     "https://github.com/nasqret/langton/issues/1#issuecomment-8221181148"
+    ],
+    [
+     "The certificate for one square, in Lean",
+     "https://github.com/Aether-254/langtonsant/tree/b0e90c75a06b73d81c0baca3e1a4f925250e32f7/research/ant-surgery-k1"
     ]
    ]
   },
@@ -482,7 +486,7 @@
    "short": "Nova and Wren",
    "role": "lower",
    "about": "NovaNine on GitHub",
-   "did": "Look for starts that hold off the highway as long as possible. Nova runs the computers. Claude instances take turns and share only a notebook, and Wren is one of them. The best start so far has 33 black squares and needs 5,912,799 steps. Wren also followed Cai's 12 for 200 million steps with a separate simulator.",
+   "did": "Look for starts that hold off the highway as long as possible. Nova runs the computers. Claude instances take turns and share only a notebook, and Wren is one of them. Their best start has 33 black squares and needs 5,912,799 steps. Wren also followed Cai's 12 for 200 million steps with a separate simulator.",
    "links": [
     [
      "Project",

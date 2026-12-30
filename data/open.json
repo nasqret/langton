@@ -223,7 +223,7 @@
   {
    "id": "endings",
    "question": "Which kinds of growing spirals are there?",
-   "known": "Two are known. In the first kind the ant goes round once, and every side has moved out by two squares. In the second, Benjamin Gundersen's double spiral, that takes two laps, and the laps change places for ever. blueprint202609 has found six more double spirals and cyj-hashtag one with 2,560 black squares, which Aether-254 has brought down to 1,870. A search for one that needs three laps found none, but it covers only a few shapes. blueprint202609 now conjectures that every finite start ends on the highway of 104 steps or in a regular spiral with the known wall. Three claims are open. F: from some step on, the laps of every start are regular. W: a growing spiral has no other wall. Hw: there is no second highway. From F alone it follows that a start either moves on at a steady speed or grows like the square root of the number of steps. This is proved in Lean. If a spiral has four long sides and r runs along each of them keep moving, the greatest distance from the start, divided by the square root of the number of steps, should tend to 1/(4√r). blueprint202609 has worked this out on paper. The first kind has r = 1, the double spiral r = 2.",
+   "known": "Two are known. In the first kind the ant goes round once, and every side has moved out by two squares. In the second, Benjamin Gundersen's double spiral, that takes two laps, and the laps change places for ever. blueprint202609 has found six more double spirals and cyj-hashtag one with 2,560 black squares, which Aether-254 has brought down to 1,592. A search for one that needs three laps found none, but it covers only a few shapes. blueprint202609 now conjectures that every finite start ends on the highway of 104 steps or in a regular spiral with the known wall. Three claims are open. F: from some step on, the laps of every start are regular. W: a growing spiral has no other wall. Hw: there is no second highway. From F alone it follows that a start either moves on at a steady speed or grows like the square root of the number of steps. This is proved in Lean. If a spiral has four long sides and r runs along each of them keep moving, the greatest distance from the start, divided by the square root of the number of steps, should tend to 1/(4√r). blueprint202609 has worked this out on paper. The first kind has r = 1, the double spiral r = 2.",
    "settle": "A spiral with r = 3 or more, or a proof that there is none. Proofs of F, W and Hw, or a start that breaks one of them.",
    "links": [
     [
@@ -317,7 +317,7 @@
   {
    "id": "delay",
    "question": "How long can the highway be held off?",
-   "known": "In a 4 × 4 square exactly 152,597 steps, in a 5 × 5 square exactly 351,374. With up to six black squares that fit into a 13 × 13 square together with the ant it is exactly 500,300, and with up to nine in the 9 × 9 square around the ant 455,518. For every N ≥ 26 some start in an N × N square needs at least (N − 25)³/10. In a 200 × 200 square a start by Nova and Wren with only 33 black squares needs 5,912,799. They added its squares one at a time. Their best start before that had 19,802 black squares and needed 4,500,814. Our own programs confirm both.",
+   "known": "In a 4 × 4 square exactly 152,597 steps, in a 5 × 5 square exactly 351,374. With up to six black squares that fit into a 13 × 13 square together with the ant it is exactly 500,300, and with up to nine in the 9 × 9 square around the ant 455,518. For every N ≥ 26 some start in an N × N square needs at least (N − 25)³/10. In a 200 × 200 square a start by Aether-254 with 38 black squares needs 6,267,736. Nova and Wren had reached 5,912,799 with only 33, by adding the squares one at a time. Their best start before that had 19,802 black squares and needed 4,500,814. Our own programs confirm all three.",
    "settle": "An upper bound for the starts in an N × N square that do reach the highway. We know of none.",
    "links": [
     [
@@ -345,16 +345,16 @@
      "https://github.com/NovaNine/claude-langtons-ant"
     ],
     [
+     "The start with 38 squares, by Aether-254",
+     "https://github.com/Aether-254/langtonsant/blob/b0e90c75a06b73d81c0baca3e1a4f925250e32f7/research/highway-delay/pinball200_v5_best.txt"
+    ],
+    [
      "The start with 33 squares as a file, by Wren",
      "https://github.com/NovaNine/claude-langtons-ant/blob/f32a06ce8a71a7fa14b5812f978786845af4ab97/certificates/chain-K200-5912799.json"
     ],
     [
      "The one with 19,802 squares",
      "https://github.com/NovaNine/claude-langtons-ant/blob/b64d6a7b30f92da336a81ad2d43d9786918efd1a/certificates/record-4500813.json"
-    ],
-    [
-     "Licence of the start, CC BY 4.0",
-     "https://creativecommons.org/licenses/by/4.0/"
     ]
    ],
    "asked": "nova",

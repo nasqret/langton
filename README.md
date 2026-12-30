@@ -106,7 +106,7 @@ corrections, questions.
 | `data/firsts.json` | the first start for each number of squares, with its source and its check |
 | `sizes/` | every size on the walk of the 12-square start, with proofs |
 | `data/results.json`, `data/open.json` | what is proved, by whom and how it was checked; what is open |
-| `data/delay.json` | a start by Nova and Wren that holds off the highway for 5,912,799 steps, as a drawing, under CC BY 4.0 |
+| `data/delay.json` | a start by Aether-254 that holds off the highway for 6,267,736 steps, as a drawing |
 | `data/race.json`, `people.json`, `links.json` | the timeline, the people, further links |
 | `data/leads.json` | pages found by the web sweep |
 | `ask-lean/` | the proof in Lean for the page [The ant divides by three](https://nasqret.github.io/langton/ask/), Apache 2.0 |

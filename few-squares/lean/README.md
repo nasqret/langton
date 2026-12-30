@@ -6,8 +6,8 @@ computation itself is **not** formalized, and no theorem here says that all star
 
 The main theorem outside of `Challenge.lean` is `Certified.highway` in `AntSurgery/Sheets.lean`, a form of Theorem B
 (Theorem B (`thm:B`)): if a finite list of nodes fulfils the structure `Certified K`, the ant ends on the highway from every start
-with at most `K` black squares. `Certified K` asks only for finitely many steps and finitely many points. No list has been
-shown to fulfil it in Lean, not even for `K` = 1. The section "Theorem B" below says what is weaker than in the article.
+with at most `K` black squares. `Certified K` asks only for finitely many steps and finitely many points. No list in this
+package is shown to fulfil it. For `K` = 1 Aether-254 has published one on 30 December 2026. The section "Theorem B" below says what is weaker than in the article.
 
 The names `lem:…` are the labels in the source of the article, so that this file does not depend on its numbers.
 
@@ -128,12 +128,16 @@ What is weaker than in the article:
   for the next squares of all its starts, are not formalized. Here the zones are looked at again in every node.
 * `Certified` has no decision procedure as a whole, because it says that patches exist. They have to be given. For given
   patches there is one (`Sheet.Covered`), and one for `Node.Settled`.
-* No list of nodes has been shown to fulfil `Certified` in Lean, not even for `K` = 1.
+* No list of nodes in this package is shown to fulfil `Certified`, not even for `K` = 1.
 
 *What this means for one square.* If a list of 1,661 nodes (the empty start, 1,638 single starts, 22 families) fulfils
 `Certified 1`, the ant ends on the highway from every start with at most one black square. This implication is proved.
-That the actual list fulfils it is not proved in Lean. Missing are the facts of the nodes, the patches, the numbers `b`
+That the actual list fulfils it is not proved in this package. Missing are the facts of the nodes, the patches, the numbers `b`
 and the computation.
+
+*A list for one square, by Aether-254.* On 30 December 2026 Aether-254 published
+[a list of 1,693 nodes](https://github.com/Aether-254/langtonsant/tree/b0e90c75a06b73d81c0baca3e1a4f925250e32f7/research/ant-surgery-k1) with a Lean proof that it
+fulfils `Certified 1`. It builds on this package. We have read the final statement and its proof, but not yet built the files.
 
 *A test of the families.* The proof shows that every start that is reached lies in one of the families. That the families
 are not larger, which would ask for too much, was only tested: for one artificial node with two crossing gaps and a common

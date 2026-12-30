@@ -338,7 +338,7 @@
     },
     {
      "id": "double",
-     "says": "A spiral can need two laps to grow as much as the first one does in one. Its laps then cross each other for ever. Benjamin Gundersen found the first start that does this, with 8,318 black squares. blueprint202609 followed with 5,929 and cyj-hashtag with 2,560. Aether-254 has brought that one down to 1,870. The greatest distance from the start, divided by the square root of the number of steps, tends to 1/√32. For the spirals known before, this number is 1/4.",
+     "says": "A spiral can need two laps to grow as much as the first one does in one. Its laps then cross each other for ever. Benjamin Gundersen found the first start that does this, with 8,318 black squares. blueprint202609 followed with 5,929 and cyj-hashtag with 2,560. Aether-254 has brought that one down to 1,592. The greatest distance from the start, divided by the square root of the number of steps, tends to 1/√32. For the spirals known before, this number is 1/4.",
      "by": [
       "gundersen",
       "blueprint",
@@ -361,8 +361,8 @@
        "https://github.com/404RubberDuck/langton-ant-research/blob/619c3193a6d0965a8d3f2414e0a1348cce75ced7/two-lap-spiral/lean/Twin.lean"
       ],
       [
-       "The one with 1,870 squares, by Aether-254",
-       "https://github.com/nasqret/langton/issues/1#issuecomment-8209129108"
+       "The one with 1,592 squares, by Aether-254",
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8221181148"
       ],
       [
        "The one with 2,560 squares, by cyj-hashtag",
@@ -385,7 +385,7 @@
        "https://github.com/nasqret/langton/issues/1#issuecomment-8114601453"
       ]
      ],
-     "note": "This refutes a conjecture of blueprint202609. The same draft had worked out how fast such a spiral would grow, but knew of none. cyj-hashtag and we have each confirmed the walk and the growth from the 8,318 squares, with programs of our own. We have read the Lean statements, but not built the proofs. The Lean proof is for the 8,318 squares. For the 5,929 there is an exact check by two programs of blueprint202609, and we have followed the walk for 28 rounds of four laps with a program of our own. For the 2,560 a program of cyj-hashtag proves that it goes on for ever, and Aether-254 used the same program for the 1,870. A program of ours proves both again, without the other one."
+     "note": "This refutes a conjecture of blueprint202609. The same draft had worked out how fast such a spiral would grow, but knew of none. cyj-hashtag and we have each confirmed the walk and the growth from the 8,318 squares, with programs of our own. We have read the Lean statements, but not built the proofs. The Lean proof is for the 8,318 squares. For the 5,929 there is an exact check by two programs of blueprint202609, and we have followed the walk for 28 rounds of four laps with a program of our own. For the 2,560 a program of cyj-hashtag proves that it goes on for ever, and Aether-254 used a program of this kind for the 1,592. A program of ours proves both again, without the others."
     },
     {
      "id": "outlines",
@@ -498,6 +498,14 @@
        "https://github.com/Aether-254/langtonsant/tree/16fa61424ab47da054113529a3523a26758ece2d/research/spiral-walls/data-walls-lean"
       ],
       [
+       "Walls with infinitely many pieces, on paper",
+       "https://github.com/Aether-254/langtonsant/blob/b0e90c75a06b73d81c0baca3e1a4f925250e32f7/research/spiral-walls/more-walls/PROOF.md"
+      ],
+      [
+       "Parts of that proof in Lean",
+       "https://github.com/Aether-254/langtonsant/blob/b0e90c75a06b73d81c0baca3e1a4f925250e32f7/research/spiral-walls/more-walls/InfiniteDataWalls.lean"
+      ],
+      [
        "The search",
        "https://github.com/Aether-254/langtonsant/tree/16fa61424ab47da054113529a3523a26758ece2d/research/spiral-walls/forward"
       ],
@@ -506,7 +514,7 @@
        "#open-walls"
       ]
      ],
-     "note": "The proof is about walls without end. No finite start is known whose spiral has one of these new walls. In one of the two families the pieces change places on every lap, so the order is back after two laps. Twelve walls look the same after every lap and have at most 48 steps in a period. Six of them are new. That there are no others is the result of a program, and a search of our own finds the same twelve. All twelve pass our check, and so does every order of up to twelve pieces. We have read the Lean statements, but not built the proof."
+     "note": "The proof is about walls without end. No finite start is known whose spiral has one of these new walls. In one of the two families the pieces change places on every lap, so the order is back after two laps. Twelve walls look the same after every lap and have at most 48 steps in a period. Six of them are new. That there are no others is the result of a program, and a search of our own finds the same twelve. All twelve pass our check, and so does every order of up to twelve pieces. We have read the Lean statements, but not built the proof. On paper Aether-254 has extended one of the two families from two pieces to infinitely many, again in any order. Parts of that proof are in Lean. A program of ours confirms it for 1,180 rows with pieces of up to 196 steps."
     },
     {
      "id": "memory",
