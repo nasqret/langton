@@ -1,6 +1,47 @@
 {
  "leads": [
   {
+   "url": "https://github.com/LiftoffLumberjack/langtons-ant-verification",
+   "title": "LiftoffLumberjack/langtons-ant-verification",
+   "source": "GitHub repositories",
+   "seen": "2026-12-30T23:09:25Z",
+   "status": "new",
+   "best": 9,
+   "changed": "2026-12-30T22:27:07Z"
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8236792858",
+   "title": "Answer by henriquebalieiro in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-30T23:09:25Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8236709795",
+   "title": "Answer by lcww1 in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-30T23:09:25Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8236678659",
+   "title": "Answer by lcww1 in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-30T23:09:25Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8236641070",
+   "title": "Answer by LiftoffLumberjack in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-30T23:09:25Z",
+   "status": "new",
+   "best": null
+  },
+  {
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8235579651",
    "title": "Answer by henriquebalieiro in our repository",
    "source": "GitHub issues and answers to us",
@@ -23,15 +64,6 @@
    "seen": "2026-12-30T21:57:29Z",
    "status": "new",
    "best": null
-  },
-  {
-   "url": "https://github.com/LiftoffLumberjack/langtons-ant-verification",
-   "title": "LiftoffLumberjack/langtons-ant-verification",
-   "source": "GitHub repositories",
-   "seen": "2026-12-30T19:52:18Z",
-   "status": "new",
-   "best": 9,
-   "changed": "2026-12-30T19:37:16Z"
   },
   {
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8232491904",
