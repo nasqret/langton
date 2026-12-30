@@ -1,6 +1,15 @@
 {
  "leads": [
   {
+   "url": "https://github.com/Aether-254/langtonsant",
+   "title": "Aether-254/langtonsant",
+   "source": "GitHub repositories",
+   "seen": "2026-12-30T10:15:59Z",
+   "status": "new",
+   "best": 12,
+   "changed": "2026-12-30T08:33:29Z"
+  },
+  {
    "url": "https://github.com/LiftoffLumberjack/langtons-ant-verification",
    "title": "LiftoffLumberjack/langtons-ant-verification",
    "source": "GitHub repositories",
@@ -566,15 +575,6 @@
    "seen": "2026-12-27T16:17:21Z",
    "status": "reviewed",
    "best": null
-  },
-  {
-   "url": "https://github.com/Aether-254/langtonsant",
-   "title": "Aether-254/langtonsant",
-   "source": "GitHub repositories",
-   "seen": "2026-12-27T15:15:42Z",
-   "status": "reviewed",
-   "best": 12,
-   "changed": "2026-12-27T14:39:30Z"
   },
   {
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8123535212",
