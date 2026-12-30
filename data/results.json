@@ -338,13 +338,14 @@
     },
     {
      "id": "double",
-     "says": "A spiral can need two laps to grow as much as the first one does in one. Its laps then cross each other for ever. Benjamin Gundersen found the first start that does this, with 8,318 black squares. blueprint202609 followed with 5,929, and cyj-hashtag has one with 2,560. The greatest distance from the start, divided by the square root of the number of steps, tends to 1/√32. For the spirals known before, this number is 1/4.",
+     "says": "A spiral can need two laps to grow as much as the first one does in one. Its laps then cross each other for ever. Benjamin Gundersen found the first start that does this, with 8,318 black squares. blueprint202609 followed with 5,929 and cyj-hashtag with 2,560. Aether-254 has brought that one down to 1,870. The greatest distance from the start, divided by the square root of the number of steps, tends to 1/√32. For the spirals known before, this number is 1/4.",
      "by": [
       "gundersen",
       "blueprint",
-      "cyj"
+      "cyj",
+      "aether"
      ],
-     "when": "2026-12-27",
+     "when": "2026-12-30",
      "how": "lean",
      "links": [
       [
@@ -358,6 +359,10 @@
       [
        "Lean statement",
        "https://github.com/404RubberDuck/langton-ant-research/blob/619c3193a6d0965a8d3f2414e0a1348cce75ced7/two-lap-spiral/lean/Twin.lean"
+      ],
+      [
+       "The one with 1,870 squares, by Aether-254",
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8209129108"
       ],
       [
        "The one with 2,560 squares, by cyj-hashtag",
@@ -380,7 +385,7 @@
        "https://github.com/nasqret/langton/issues/1#issuecomment-8114601453"
       ]
      ],
-     "note": "This refutes a conjecture of blueprint202609. The same draft had worked out how fast such a spiral would grow, but knew of none. cyj-hashtag and we have each confirmed the walk and the growth from the 8,318 squares, with programs of our own. We have read the Lean statements, but not built the proofs. The Lean proof is for the 8,318 squares. For the 5,929 there is an exact check by two programs of blueprint202609, and we have followed the walk for 28 rounds of four laps with a program of our own. For the 2,560 a program of cyj-hashtag proves that it goes on for ever, and one of ours proves it again, without the other program."
+     "note": "This refutes a conjecture of blueprint202609. The same draft had worked out how fast such a spiral would grow, but knew of none. cyj-hashtag and we have each confirmed the walk and the growth from the 8,318 squares, with programs of our own. We have read the Lean statements, but not built the proofs. The Lean proof is for the 8,318 squares. For the 5,929 there is an exact check by two programs of blueprint202609, and we have followed the walk for 28 rounds of four laps with a program of our own. For the 2,560 a program of cyj-hashtag proves that it goes on for ever, and Aether-254 used the same program for the 1,870. A program of ours proves both again, without the other one."
     },
     {
      "id": "outlines",
