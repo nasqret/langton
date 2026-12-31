@@ -368,7 +368,7 @@
    "short": "Boersma",
    "about": "oliverboersma on GitHub",
    "role": "lower",
-   "did": "Every start in a 4 × 4 square leads to the highway, within 152,597 steps, and every start in a 5 × 5 square, within 351,374 steps. Both are checked in Lean, and so is every start with up to four squares near the ant. Checked with a separate program that three squares anywhere always lead to the highway. Wrote down the common format for highways that Baris Ari had proposed. Proved in Lean that, from a finite start, no ant with a rule of turns gets away at a steady speed without a highway.",
+   "did": "Every start in a 4 × 4 square leads to the highway, within 152,597 steps, every start in a 5 × 5 square, within 351,374 steps, and every start in a 6 × 6 square, within 500,148 steps, as Kenichi Osaki had found by program. All three are checked in Lean, and so is every start with up to four squares near the ant. Checked with a separate program that three squares anywhere always lead to the highway. Wrote down the common format for highways that Baris Ari had proposed. Proved in Lean that, from a finite start, no ant with a rule of turns gets away at a steady speed without a highway.",
    "links": [
     [
      "Lean project",

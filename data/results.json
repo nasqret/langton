@@ -1120,12 +1120,21 @@
      "says": "Everything that fits into a 6 × 6 square together with the ant, after at most 500,148 steps. One pattern needs that many. With the four directions of the ant these are 9,895,604,649,984 starts.",
      "by": [
       "tomarigi",
+      "boersma",
       "whosedreams",
       "mira"
      ],
      "when": "2026-12-26",
-     "how": "program",
+     "how": "native",
      "links": [
+      [
+       "Lean proof",
+       "https://github.com/oliverboersma/langtons-ant-4x4/blob/7ff6889438c2b8fe6e27f7159eb1ab56242e7505/lean/Box6.lean"
+      ],
+      [
+       "The complete build",
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8244867221"
+      ],
       [
        "What was run",
        "https://github.com/nasqret/langton/issues/1#issuecomment-8105048313"
@@ -1141,17 +1150,9 @@
       [
        "Another, by Mira",
        "https://github.com/prestonericson7-lang/miras-ant"
-      ],
-      [
-       "The Lean proof that still needs its computation",
-       "https://github.com/oliverboersma/langtons-ant-4x4/tree/fc71d43caa52e8aeecf24ce58a554c67753505cc/lean#66-the-proof-is-written-the-computation-is-not-done"
-      ],
-      [
-       "Ask for a range of parts",
-       "https://github.com/nasqret/langton/issues/1#issuecomment-8107177293"
       ]
      ],
-     "note": "whosedreams ran the first place of the ant on 21 October, Mira the second on 26 November 2026. Kenichi Osaki ran all 36 and finds the same longest delays for these two. Our own program confirms the slowest start for each of the 36 places, and ran a million others, chosen at random. Nobody has repeated the whole count yet, and it has not been refereed. Help is wanted: Oliver Boersma has written a proof in Lean, but its computation has not been done. It has 1,536 independent parts of about 80 minutes each on one core. Whoever has cores to spare can ask for a range of parts in the thread.",
+     "note": "whosedreams ran the first place of the ant on 21 October, Mira the second on 26 November 2026. Kenichi Osaki ran all 36 and finds the same longest delays for these two. Our own program confirms the slowest start for each of the 36 places. Since 31 December 2026 it is a theorem in Lean, with the exact number of steps: Oliver Boersma wrote the proof, and its 1,536 parts were computed by Kenichi Osaki, Oliver Boersma and this project, together about 2,300 hours on one core. All parts were then put together on one computer. No person has refereed it yet.",
      "top": true
     },
     {

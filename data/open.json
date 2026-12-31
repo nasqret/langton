@@ -607,7 +607,7 @@
   {
    "question": "Do all starts in a 6 × 6 square lead to the highway?",
    "answer": "Yes.",
-   "text": "For every place of the ant in the square. Kenichi Osaki ran all of them by program, and the slowest needs 500,148 steps.",
+   "text": "For every place of the ant in the square. Kenichi Osaki ran all of them by program, and the slowest needs 500,148 steps. Oliver Boersma’s proof in Lean confirms it.",
    "when": "2026-12-26",
    "link": [
     "Result",
