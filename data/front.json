@@ -3,12 +3,12 @@
  "new": [
   {
    "when": "2026-12-31",
-   "says": "A third kind of spiral: it takes three laps to grow.",
+   "says": "A third kind of spiral takes three laps to grow. See it with the others in the new gallery.",
    "by": [
     "gundersen"
    ],
    "also": "with OpenAI’s Codex",
-   "link": "#proved-triple"
+   "link": "spirals/"
   },
   {
    "when": "2026-12-31",

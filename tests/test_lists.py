@@ -13,7 +13,7 @@ from ant import walk  # noqa: E402
 
 PEOPLE = {p["id"]: p for p in json.loads((ROOT / "data/people.json").read_text())["people"]}
 BOARDS = [b for b in json.loads((ROOT / "data/boards.json").read_text())["boards"] if b["visibility"] == "public"]
-LOCAL = re.compile(r"#[a-z]+|sizes/(proof/)?|lean/(#p=library,[a-z-]+)?|ask/")
+LOCAL = re.compile(r"#[a-z]+|sizes/(proof/)?|lean/(#p=library,[a-z-]+)?|ask/|spirals/")
 PLACES = ({"few-squares/four.pdf", "few-squares/four-short.pdf"} | {f"#proved-{r['id']}" for t in json.loads((ROOT / "data/results.json").read_text())["topics"] for r in t["results"]}
           | {f"#open-{q['id']}" for q in json.loads((ROOT / "data/open.json").read_text())["open"]})
 
@@ -61,7 +61,7 @@ class Lists(unittest.TestCase):
         for r in data["new"] + data["main"]:
             with self.subTest(r["says"]):
                 self.assertLessEqual(set(r["by"]), set(PEOPLE))
-                self.assertTrue(r["link"] in PLACES | {"#busy", "#first", "lean/", "ask/"} | {f"#{b['id']}" for b in BOARDS}, r["link"])
+                self.assertTrue(r["link"] in PLACES | {"#busy", "#first", "lean/", "ask/", "spirals/"} | {f"#{b['id']}" for b in BOARDS}, r["link"])
         self.assertTrue(all(rows[r["link"][8:]].get("top") for r in data["main"] if r["link"].startswith("#proved-")))
         shown = build.front(BOARDS, PEOPLE)
         self.assertEqual(shown["asked"].count("<li>"), len(build.asked(BOARDS)["open"]))

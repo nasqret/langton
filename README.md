@@ -109,6 +109,7 @@ corrections, questions.
 | `data/delay.json` | a start by eve-beta that holds off the highway for 113,334,332 steps, as a drawing |
 | `data/race.json`, `people.json`, `links.json` | the timeline, the people, further links |
 | `data/leads.json` | pages found by the web sweep |
+| `site/spirals/` | the [gallery of spirals](https://nasqret.github.io/langton/spirals/) that need two or three laps to grow: the starts, and a program that proves that they grow for ever |
 | `ask-lean/` | the proof in Lean for the page [The ant divides by three](https://nasqret.github.io/langton/ask/), Apache 2.0 |
 | `lean/` | the Lean library with its reading page, under the Apache 2.0 licence |
 | `few-squares/` | every start with at most four black squares ends on the highway: article, programs, tests |
@@ -130,6 +131,7 @@ python3 tests/test_fold.py       every start passes, damaged ones are refused
 python3 tests/test_firsts.py     the same for the start of every number
 python3 tests/test_highway.py    true certificates for highways pass, false ones are refused
 python3 tests/test_walls.py      the twelve walls are rebuilt in every lap
+python3 tests/test_spirals.py    the starts of the gallery are complete, and the smaller ones grow for ever
 node tests/agree.mjs             the browser program agrees with the Python program
 node tests/firsts.mjs            and does so for every number
 python3 tests/test_lists.py      the lists are complete, and the walk backwards meets every number

@@ -716,6 +716,15 @@ def write(out, private):
         for name, v in (("../site.css", version()), ("ask.css", mark), ("ask.js", mark)):
             text = text.replace(f'"{name}"', f'"{name}?v={v}"')
         (out / "ask" / f.name).write_text(text)
+    spirals, mark = SITE / "spirals", version()     # the gallery of spirals
+    (out / "spirals").mkdir(exist_ok=True)
+    mark = hashlib.sha256(b"".join(f.read_bytes() for f in sorted(spirals.iterdir()) if f.is_file()) + mark.encode()).hexdigest()[:10]
+    for f in spirals.iterdir():
+        if f.suffix in (*pages, ".txt"):
+            text = f.read_text().replace("fetch('spirals.json')", f"fetch('spirals.json?v={mark}')")
+            for name in ("../site.css", "spirals.css", "spirals.js"):
+                text = text.replace(f'"{name}"', f'"{name}?v={mark}"')
+            (out / "spirals" / f.name).write_text(text)
     for sub in ("data/boards", "data/certificates", "img", "media"):
         (out / sub).mkdir(parents=True, exist_ok=True)
     fields = ["id", "count", "ant", "heading", "black", "credit", "published", "where", "source", "tools", "story", "proofs", "links", "licence"]

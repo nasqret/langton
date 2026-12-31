@@ -1,0 +1,58 @@
+:root { --lap1: #0a72ad; --lap2: #e59a00; --lap3: #8a1f5c; }
+.opening p { margin-top: 16px; font-size: 1.1875rem; max-width: 62ch; }
+main > .opening { padding-top: 44px; }
+main > section + section, main > .beside + section { margin-top: 72px; }
+section > h2 + p { margin-top: 14px; }
+canvas { width: 100%; background: var(--board); border-radius: 6px; }
+.row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 34px; }
+.row figure { margin: 0; }
+.row canvas { aspect-ratio: 1; }
+.row figcaption { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 4px 16px; margin-top: 14px; }
+.row h2 { font-size: 1.5rem; color: var(--ink); }
+.row output { font-weight: 600; font-size: 1.125rem; color: var(--ink); }
+.row figcaption p { grid-column: 1 / -1; font-size: 1rem; margin: 2px 0 0; color: var(--muted); }
+figcaption .laps li { color: var(--ink); }
+.laps { grid-column: 1 / -1; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; padding: 0; }
+.laps li { border-bottom: 3px solid transparent; line-height: 1.5; }
+.laps li::before { content: ""; display: inline-block; width: 13px; height: 13px; margin-right: 7px; vertical-align: -1px; background: var(--lap1); }
+.laps .lap2::before { background: var(--lap2); }
+.laps .lap3::before { background: var(--lap3); }
+.laps .on { border-bottom-color: var(--ant); font-weight: 600; }
+#compare .deck { margin-top: 26px; }
+.deck .go { min-width: 96px; }
+.deck .time { min-width: 15.5em; font-weight: 600; text-align: right; }
+.opening .key { font-size: 0.9375rem; line-height: 1.45; color: var(--muted); max-width: 92ch; }
+.cards { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 40px 28px; }
+.card button { display: block; width: 100%; padding: 0; border: 0; border-radius: 6px; background: none; cursor: zoom-in; }
+.card button:hover canvas { outline: 3px solid var(--sign); outline-offset: 2px; }
+.card canvas { aspect-ratio: 1; }
+.card h3 { font-weight: 800; font-size: 1.25rem; margin-top: 14px; }
+.card p { margin-top: 5px; line-height: 1.45; }
+.starts { list-style: none; margin: 8px 0 0; padding: 0; }
+.starts li { line-height: 1.5; }
+.starts li + li { margin-top: 2px; }
+.beside { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 28px; margin-top: 72px; }
+.beside > section { display: flex; flex-direction: column; }
+.free { flex: 1; margin-top: 28px; border: 2px dashed var(--start); border-radius: 6px; padding: 26px 30px 30px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 16px; }
+.free p:first-child { font-weight: 600; font-size: 1.25rem; line-height: 1.35; }
+.end p { margin-top: 14px; }
+.end ul { margin: 16px 0 0; padding-left: 1.2em; max-width: 68ch; }
+.end li + li { margin-top: 8px; }
+#large { width: min(1240px, 96vw); max-width: none; max-height: 96vh; border: 0; border-radius: 6px; padding: 24px; background: var(--page); color: var(--ink); grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; }
+#large[open] { display: grid; }
+#large::backdrop { background: rgb(20 24 26 / 0.72); }
+#large canvas { height: min(78vh, 840px); }
+#large .words { display: flex; flex-direction: column; align-items: flex-start; }
+#large h2 { font-size: 1.6rem; margin-top: 22px; }
+#large .words p { margin-top: 10px; }
+#large .laps, #large .starts { margin-top: 16px; }
+#large .close { align-self: flex-end; }
+#large .deck .time { min-width: 9.5em; }
+@media (max-width: 860px) {
+  .row { grid-template-columns: minmax(0, 1fr); max-width: 460px; }
+  .beside { grid-template-columns: minmax(0, 1fr); gap: 56px; }
+  #compare .deck { position: sticky; bottom: 0; background: var(--page); padding: 10px 0; }
+  .deck { flex-wrap: wrap; } .deck input { order: -1; flex-basis: 100%; } .deck .time { min-width: 0; margin-left: auto; }
+  #large { grid-template-columns: minmax(0, 1fr); padding: 14px; } #large canvas { height: 56vh; } #large .words { order: -1; } #large h2 { margin-top: 0; }
+}
+@media (max-width: 480px) { .top nav { display: none; } .cards { grid-template-columns: minmax(0, 1fr); } }

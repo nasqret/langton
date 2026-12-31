@@ -1,0 +1,39 @@
+Where the lists of black squares in spirals.json come from, and their licences
+
+The page, its program and the pictures drawn from the lists are ours, under the
+BSD Zero Clause licence of https://github.com/nasqret/langton.
+
+741; 8,318; 25,568   Benjamin Gundersen
+    https://github.com/404RubberDuck/langton-ant
+    https://github.com/404RubberDuck/langton-ant-research
+    MIT licence, Copyright (c) 2026 Benjamin Gundersen
+
+6,229; 6,253; 6,297; 5,929   blueprint202609
+    https://github.com/blueprint202609/langton-ant-19
+    MIT licence. The notice in that repository reads: Copyright (c) 2026 offroad-ant.
+    The folder names the double spiral of Benjamin Gundersen as its origin (MIT).
+
+2,560   cyj-hashtag, posted in the open thread
+1,870; 1,592   Aether-254, posted in the open thread, shown with their permission
+1,580   blueprint202609, posted in the open thread
+    https://github.com/nasqret/langton/issues/1
+
+The text of the MIT licence:
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

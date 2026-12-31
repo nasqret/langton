@@ -349,6 +349,10 @@
      "how": "lean",
      "links": [
       [
+       "Watch them in the gallery",
+       "spirals/"
+      ],
+      [
        "The double spiral",
        "https://github.com/404RubberDuck/langton-ant-research/tree/619c3193a6d0965a8d3f2414e0a1348cce75ced7/two-lap-spiral"
       ],
@@ -400,6 +404,10 @@
      "when": "2026-12-31",
      "how": "lean",
      "links": [
+      [
+       "Watch it in the gallery",
+       "spirals/"
+      ],
       [
        "The triple spiral",
        "https://github.com/404RubberDuck/langton-ant-research/tree/8a7263887d03ba181848d70d5db5312a57de6476/three-lap-spiral"

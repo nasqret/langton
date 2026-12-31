@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spirals of Langton's ant with two and three laps</title>
+<meta name="description" content="A gallery of double and triple spirals of Langton's ant: starts from which the ant never builds a highway and needs several laps to grow.">
+<meta name="theme-color" content="#005b8c">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="canonical" href="https://nasqret.github.io/langton/spirals/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&amp;display=swap">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="spirals.css">
+<script>document.documentElement.className = 'js'</script>
+<script type="module" src="spirals.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../"><img src="../mark.svg" alt="" width="36" height="36">No highway</a>
+  <nav aria-label="On this page"><a href="#double">Two laps</a><a href="#triple">Three laps</a><a href="#more">Four laps</a><a href="#check">Check it yourself</a></nav>
+</header>
+<main>
+<section class="opening" id="compare">
+  <h1>Spirals that need more than one lap</h1>
+  <p>From some starts Langton's ant never builds a highway. It walks round and round in a spiral that grows for ever. In the first spirals one lap is enough to move every side out by two squares. In others it takes two laps, or three. Benjamin Gundersen found the first spiral of each kind.</p>
+  <div class="row">
+    <figure id="g741"><canvas role="img" aria-label="The ant walks the first spiral, one lap at a time"></canvas>
+      <figcaption><h2>One lap</h2><output></output><ul class="laps"><li class="lap1">every lap</li></ul><p><a href="https://github.com/404RubberDuck/langton-ant">741 black squares</a>, 16 December 2026</p></figcaption></figure>
+    <figure id="g8318"><canvas role="img" aria-label="The ant walks the first double spiral, two laps at a time"></canvas>
+      <figcaption><h2>Two laps</h2><output></output><ul class="laps"><li class="lap1">lap 1</li><li class="lap2">lap 2</li></ul><p><a href="https://github.com/404RubberDuck/langton-ant-research/tree/8a7263887d03ba181848d70d5db5312a57de6476/two-lap-spiral">8,318 black squares</a>, 27 December 2026</p></figcaption></figure>
+    <figure id="t25568"><canvas role="img" aria-label="The ant walks the first triple spiral, three laps at a time"></canvas>
+      <figcaption><h2>Three laps</h2><output></output><ul class="laps"><li class="lap1">lap 1</li><li class="lap2">lap 2</li><li class="lap3">lap 3</li></ul><p><a href="https://github.com/404RubberDuck/langton-ant-research/tree/8a7263887d03ba181848d70d5db5312a57de6476/three-lap-spiral">25,568 black squares</a>, 31 December 2026</p></figcaption></figure>
+  </div>
+  <div class="deck"><button class="go" aria-pressed="false">Play</button><input type="range" min="0" max="24" step="0.01" value="0" aria-label="Growth"><span class="time"></span></div>
+  <p class="key">The red dot is the ant. A new lap begins where the colour changes on the upper side. A square has the colour of the lap that visited it last, strong if it is black now, pale if it is white. Squares of the start that the ant has not visited are black. The three pictures have different scales. The idea of colouring the laps comes from Gundersen's own replay of the double spiral.</p>
+</section>
+
+<section id="double">
+  <h2>Two laps</h2>
+  <p>Six different double spirals. They differ in their corners and in the distance between the two laps. Where several starts lead to the same spiral, they stand together. Choose a picture to watch it grow.</p>
+  <ul class="cards" id="kind-two"></ul>
+</section>
+
+<div class="beside">
+<section id="triple">
+  <h2>Three laps</h2>
+  <ul class="cards" id="kind-three"></ul>
+</section>
+<section id="more">
+  <h2>Four laps or more</h2>
+  <div class="free">
+    <p>Nobody has found one, and nobody has shown that there is none.</p>
+    <p>On paper blueprint202609 has worked out how fast such a spiral would have to grow. With <i>r</i> laps, the greatest distance from the start divided by the square root of the number of steps tends to 1/(4√<i>r</i>). <a href="../#open-endings">More about the open question</a>.</p>
+    <p>Have you found one, or a new double or triple spiral?</p>
+    <p><a class="go" href="https://github.com/nasqret/langton/issues/1">Write in the open thread</a></p>
+  </div>
+</section>
+</div>
+
+<section id="check" class="end">
+  <h2>Check it yourself</h2>
+  <p>A program of ours has proved for ten starts on this page that they grow for ever: 741, 8,318, 6,229, 6,253, 6,297, 5,929, 2,560, 1,870, 1,592 and 25,568. It uses only the list of black squares. It takes two pieces of the walk, each with a whole number of laps, and checks that the second is the first one with longer straight stretches, and that no old square disturbs it. Then the same must happen again and again. For the 1,580 it has checked one start and every single change that blueprint202609 lists. A second program shows that these changes do not disturb each other. So all 983,040 starts grow for ever.</p>
+  <ul>
+    <li><a href="spirals.json">The starts as data</a> and <a href="spiral.py">the program</a>, in Python. Save both in one folder and type <code>python3 spiral.py 25568</code>. <a href="LICENCES.txt">Licences</a>.</li>
+    <li>Benjamin Gundersen has proved the 741, the 8,318 and the 25,568 in Lean, a system that checks proofs. We have not built the proofs for 8,318 and 25,568. Our program follows the idea of folding the plane, which is also Gundersen's.</li>
+    <li>Which starts lead to the same spiral, we have found by comparing the corners after many laps.</li>
+  </ul>
+</section>
+</main>
+
+<dialog id="large" aria-labelledby="large-title">
+  <div class="view"><canvas role="img" aria-label="The spiral as it grows"></canvas>
+  <div class="deck"><button class="go" aria-pressed="false">Play</button><input type="range" min="0" max="60" step="0.01" value="20" aria-label="Growth"><span class="time"></span></div></div>
+  <div class="words"><button class="close" autofocus>Close</button><h2 id="large-title"></h2><p class="about"></p><ul class="laps"></ul><ul class="starts"></ul><p class="shown-start"></p></div>
+</dialog>
+
+<footer>
+  <p>Kept by <a href="https://x.com/nasqret">Bartosz Naskręcki</a>, built with Claude Code and OpenAI Codex. The pictures are drawn from the lists of black squares by <a href="https://github.com/404RubberDuck">Benjamin Gundersen</a>, <a href="https://github.com/blueprint202609">blueprint202609</a>, <a href="https://github.com/cyj-hashtag">cyj-hashtag</a> and <a href="https://github.com/Aether-254">Aether-254</a>. <a href="../">Starts without a highway</a> and <a href="https://github.com/nasqret/langton/issues/1">the open thread</a>.</p>
+</footer>
+</body>
+</html>
