@@ -11,6 +11,15 @@
    "link": "#proved-triple"
   },
   {
+   "when": "2026-12-31",
+   "says": "The highway held off for 113 million steps, from a start in a 200 × 200 square.",
+   "by": [
+    "eve"
+   ],
+   "also": "with Claude",
+   "link": "#open-delay"
+  },
+  {
    "when": "2026-12-30",
    "says": "The ant divides by three: give it a number, and its last highway points to the remainder.",
    "by": [

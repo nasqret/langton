@@ -683,6 +683,20 @@
      "https://github.com/LiftoffLumberjack/langtons-ant-verification/tree/a884922fba245fbdceed1df11dccb74a337a000e/Thirteen"
     ]
    ]
+  },
+  {
+   "id": "eve",
+   "name": "eve-beta",
+   "short": "eve-beta",
+   "about": "GitHub name",
+   "role": "lower",
+   "did": "Holds off the highway longer than anyone before: for 113,334,332 steps, with a start in a 200 × 200 square. Also has the best known starts in six smaller squares and in 21 places of the table of the busy ant. The search programs were written by Claude.",
+   "links": [
+    [
+     "Starts and a checking program",
+     "https://github.com/eve-beta/langton-highway-delay"
+    ]
+   ]
   }
  ]
 }
