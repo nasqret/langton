@@ -725,6 +725,10 @@ def write(out, private):
             for name in ("../site.css", "spirals.css", "spirals.js"):
                 text = text.replace(f'"{name}"', f'"{name}?v={mark}"')
             (out / "spirals" / f.name).write_text(text)
+        elif f.suffix == ".png":
+            (out / "spirals" / f.name).write_bytes(f.read_bytes())
+    named = set(re.findall(r'(?:src|href)="([\w.-]+)"', (spirals / "index.html").read_text()))      # 31 December 2026: two pictures were missing online
+    assert all((out / "spirals" / n).is_file() for n in named), f"not in the built gallery: {[n for n in named if not (out / 'spirals' / n).is_file()]}"
     for sub in ("data/boards", "data/certificates", "img", "media"):
         (out / sub).mkdir(parents=True, exist_ok=True)
     fields = ["id", "count", "ant", "heading", "black", "credit", "published", "where", "source", "tools", "story", "proofs", "links", "licence"]
