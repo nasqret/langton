@@ -184,7 +184,7 @@
    "short": "blueprint202609",
    "about": "GitHub name",
    "role": "race",
-   "did": "Gave a 19-square start in another kind of spiral, with a Lean proof and an animation. Conjectured how every finite start ends, split the conjecture into four claims, and proved in Lean what follows if the laps become regular.",
+   "did": "Gave a 19-square start in another kind of spiral, with a Lean proof and an animation. Conjectured how every finite start ends, split the conjecture into four claims, and proved in Lean what follows if the laps become regular. Found double spirals with 1,580 squares, the fewest known.",
    "links": [
     [
      "19 squares",
@@ -193,6 +193,10 @@
     [
      "How every start may end",
      "https://github.com/blueprint202609/langton-ant-19/tree/main/classification"
+    ],
+    [
+     "The double spirals with 1,580 squares",
+     "https://github.com/nasqret/langton/issues/1#issuecomment-8238794195"
     ]
    ]
   },
