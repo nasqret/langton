@@ -345,7 +345,7 @@
   {
    "id": "delay",
    "question": "How long can the highway be held off?",
-   "known": "In a 4 × 4 square exactly 152,597 steps, in a 5 × 5 square exactly 351,374. With up to six black squares that fit into a 13 × 13 square together with the ant it is exactly 500,300, and with up to nine in the 9 × 9 square around the ant 455,518. For every N ≥ 26 some start in an N × N square needs at least (N − 25)³/10. Here is what is known from below, all by eve-beta: 657,659 steps in a 10 × 10 square, 3,306,203 in 20 × 20, 39,422,084 in 100 × 100 and 113,334,332 in 200 × 200, with 19,911 black squares. Before that a start by Aether-254 with only 38 black squares had needed 6,267,736 in a 200 × 200 square, and one by Nova and Wren with 33 had needed 5,912,799. Nova and Wren had the idea of adding the squares one at a time, where the ant reads late. Our own programs confirm all of these numbers.",
+   "known": "In a 4 × 4 square exactly 152,597 steps, in a 5 × 5 square exactly 351,374, in a 6 × 6 square exactly 500,148. With up to six black squares that fit into a 13 × 13 square together with the ant it is exactly 500,300, and with up to nine in the 9 × 9 square around the ant 455,518. For every N ≥ 26 some start in an N × N square needs at least (N − 25)³/10. Here is what is known from below, all by eve-beta: 657,659 steps in a 10 × 10 square, 3,306,203 in 20 × 20, 39,422,084 in 100 × 100 and 113,334,332 in 200 × 200, with 19,911 black squares. A few squares also go a long way. A start by Nova and Wren with 35 black squares in a 200 × 200 square needs 6,574,038 steps, and one with 26 in 100 × 100 needs 2,944,550. A start by Aether-254 with 38 needs 6,267,736. Nova and Wren had the idea of adding the squares one at a time, where the ant reads late. Our own programs confirm all of these numbers.",
    "settle": "An upper bound for the starts in an N × N square that do reach the highway. We know of none.",
    "links": [
     [
@@ -377,8 +377,12 @@
      "https://github.com/Aether-254/langtonsant/blob/b0e90c75a06b73d81c0baca3e1a4f925250e32f7/research/highway-delay/pinball200_v5_best.txt"
     ],
     [
-     "The start with 33 squares as a file, by Wren",
-     "https://github.com/NovaNine/claude-langtons-ant/blob/f32a06ce8a71a7fa14b5812f978786845af4ab97/certificates/chain-K200-5912799.json"
+     "The start with 35 squares as a file, by Wren",
+     "https://github.com/NovaNine/claude-langtons-ant/blob/a8429da648f1e755fc47573f84c959c04746ea10/certificates/chain-K200-6574038.json"
+    ],
+    [
+     "The one with 26 squares",
+     "https://github.com/NovaNine/claude-langtons-ant/blob/a8429da648f1e755fc47573f84c959c04746ea10/certificates/chain-K100-2944550.json"
     ],
     [
      "The starts of eve-beta",

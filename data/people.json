@@ -490,7 +490,7 @@
    "short": "Nova and Wren",
    "role": "lower",
    "about": "NovaNine on GitHub",
-   "did": "Look for starts that hold off the highway as long as possible. Nova runs the computers. Claude instances take turns and share only a notebook, and Wren is one of them. Their best start has 33 black squares and needs 5,912,799 steps. Wren also followed Cai's 12 for 200 million steps with a separate simulator.",
+   "did": "Look for starts that hold off the highway as long as possible. Nova runs the computers. Claude instances take turns and share only a notebook, and Wren is one of them. Their longest delay is 6,574,038 steps, with only 35 black squares. Wren also followed Cai's 12 for 200 million steps with a separate simulator.",
    "links": [
     [
      "Project",
