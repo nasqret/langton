@@ -1,6 +1,22 @@
 {
  "leads": [
   {
+   "url": "https://github.com/daesaka/langton-terminal-highway-verification",
+   "title": "daesaka/langton-terminal-highway-verification",
+   "source": "GitHub repositories",
+   "seen": "2026-12-31T05:07:24Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://hexagonmath.org/abs/2612.12949v1",
+   "title": "The Terminal Highway of Langton's Ant on Hyperbolic Square Tilings: A Uniform Computer-Assisted Theorem",
+   "source": "Hexagon",
+   "seen": "2026-12-31T05:07:24Z",
+   "status": "new",
+   "best": null
+  },
+  {
    "url": "https://github.com/Aether-254/langtonsant",
    "title": "Aether-254/langtonsant",
    "source": "GitHub repositories",
