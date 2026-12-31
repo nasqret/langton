@@ -4,7 +4,7 @@ main > .opening { padding-top: 44px; }
 main > section + section, main > .beside + section { margin-top: 72px; }
 section > h2 + p { margin-top: 14px; }
 canvas { width: 100%; background: var(--board); border-radius: 6px; }
-.row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 34px; }
+.row { display: grid; align-items: start; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 34px; }
 .row figure { margin: 0; }
 .row canvas { aspect-ratio: 1; }
 .row figcaption { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 4px 16px; margin-top: 14px; }
@@ -21,7 +21,7 @@ figcaption .laps li { color: var(--ink); }
 #compare .deck { margin-top: 26px; }
 .deck .go { min-width: 96px; }
 .deck .time { min-width: 15.5em; font-weight: 600; text-align: right; }
-.opening .key { font-size: 0.9375rem; line-height: 1.45; color: var(--muted); max-width: 92ch; }
+.opening .explain { margin-top: 22px; font-size: 1rem; line-height: 1.5; color: var(--muted); max-width: 78ch; }
 .cards { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 40px 28px; }
 .card button { display: block; width: 100%; padding: 0; border: 0; border-radius: 6px; background: none; cursor: zoom-in; }
 .card button:hover canvas { outline: 3px solid var(--sign); outline-offset: 2px; }
