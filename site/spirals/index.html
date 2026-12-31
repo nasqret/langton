@@ -55,8 +55,8 @@
     <figure><a href="four-crossing.png"><img src="four-crossing.png" width="900" height="900" loading="lazy" alt="Two laps run up side by side. The green one turns to the right and goes straight through the orange one."></a><figcaption>Two laps change places. The green one turns to the right, straight through the orange one, and is the outer lap from there on.</figcaption></figure>
   </div>
   <h3>The first spiral with four laps</h3>
-  <ul class="starts"><li><b>208,649</b> squares, <a href="https://github.com/404RubberDuck/langton-ant-research/tree/2d3283b1dbff050d3784381c18f35a6c7dffd5ef/four-lap-spiral">Benjamin Gundersen</a>, 31 December</li></ul>
-  <p>It is too large to walk on this page. <a href="https://404rubberduck.github.io/langton-ant-research/four-lap-spiral/watch.html">Watch it in Benjamin Gundersen's replay</a>.</p>
+  <ul class="starts"><li><b>208,649</b> squares, <a href="https://github.com/404RubberDuck/langton-ant-research/tree/2d3283b1dbff050d3784381c18f35a6c7dffd5ef/four-lap-spiral">Benjamin Gundersen</a>, 31 December</li><li><b>189,381</b> squares, <a href="https://github.com/nasqret/langton/issues/1#issuecomment-8260668839">Aether-254</a>, 31 December</li></ul>
+  <p>Aether-254 took Benjamin Gundersen's spiral and made its straight walls shorter. The pictures show the first one. It is too large to walk on this page. <a href="https://404rubberduck.github.io/langton-ant-research/four-lap-spiral/watch.html">Watch it in Benjamin Gundersen's replay</a>.</p>
 </section>
 </div>
 <section id="more">
@@ -71,9 +71,9 @@
 
 <section id="check" class="end">
   <h2>Check it yourself</h2>
-  <p>A program of ours has proved for twelve starts on this page that they grow for ever: 741, 8,318, 6,229, 6,253, 6,297, 5,929, 2,560, 1,870, 1,592, 25,568, 17,262 and 208,649. It uses only the list of black squares. It takes two pieces of the walk, each with a whole number of laps, and checks that the second is the first one with longer straight stretches, and that no old square disturbs it. Then the same must happen again and again. For the 1,580 it has checked one start and every single change that blueprint202609 lists. A second program shows that these changes do not disturb each other. So all 983,040 starts grow for ever.</p>
+  <p>A program of ours has proved for thirteen starts on this page that they grow for ever: 741, 8,318, 6,229, 6,253, 6,297, 5,929, 2,560, 1,870, 1,592, 25,568, 17,262, 208,649 and 189,381. It uses only the list of black squares. It takes two pieces of the walk, each with a whole number of laps, and checks that the second is the first one with longer straight stretches, and that no old square disturbs it. Then the same must happen again and again. For the 1,580 it has checked one start and every single change that blueprint202609 lists. A second program shows that these changes do not disturb each other. So all 983,040 starts grow for ever.</p>
   <ul>
-    <li><a href="spirals.json">The starts as data</a> and <a href="spiral.py">the program</a>, in Python. Save both in one folder and type <code>python3 spiral.py 25568</code>. The 208,649 squares take a few minutes. <a href="LICENCES.txt">Licences</a>.</li>
+    <li><a href="spirals.json">The starts as data</a> and <a href="spiral.py">the program</a>, in Python. Save both in one folder and type <code>python3 spiral.py 25568</code>. The two starts with four laps take a few minutes each. <a href="LICENCES.txt">Licences</a>.</li>
     <li>Benjamin Gundersen has proved the 741, the 8,318, the 25,568 and the 208,649 in Lean, a system that checks proofs. We have not built the last three of these proofs. Our program follows the idea of folding the plane, which is also Gundersen's.</li>
     <li>Which starts lead to the same spiral, we have found by comparing the corners after many laps.</li>
   </ul>

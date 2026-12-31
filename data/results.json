@@ -430,7 +430,7 @@
     },
     {
      "id": "quadruple",
-     "says": "There is a spiral with four laps, too. After four rounds all four sides have moved out by two squares, and so on for ever. Benjamin Gundersen found the first start that does this, with 208,649 black squares. Its laps cross each other for ever. The greatest distance from the start, divided by the square root of the number of steps, tends to 1/8.",
+     "says": "There is a spiral with four laps, too. After four rounds all four sides have moved out by two squares, and so on for ever. Benjamin Gundersen found the first start that does this, with 208,649 black squares. Aether-254 has shortened its walls, and 189,381 squares are enough. The laps cross each other for ever. The greatest distance from the start, divided by the square root of the number of steps, tends to 1/8.",
      "by": [
       "gundersen"
      ],
@@ -451,11 +451,15 @@
        "https://404rubberduck.github.io/langton-ant-research/four-lap-spiral/watch.html"
       ],
       [
+       "189,381 squares, by Aether-254",
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8260668839"
+      ],
+      [
        "In the open thread",
        "https://github.com/nasqret/langton/issues/1#issuecomment-8246672749"
       ]
      ],
-     "note": "A program of ours proves that this start grows for ever, and a second one counts exactly four rounds for every step of the growth. Both are our own and use only the list of black squares. We have not built the Lean proof."
+     "note": "A program of ours proves that both starts grow for ever, and a second one counts exactly four rounds for every step of the growth. Both are our own and use only the list of black squares. We have not built the Lean proof, which is for the 208,649 squares."
     },
     {
      "id": "outlines",
