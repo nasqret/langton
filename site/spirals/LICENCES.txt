@@ -3,7 +3,7 @@ Where the lists of black squares in spirals.json come from, and their licences
 The page, its program and the pictures drawn from the lists are ours, under the
 BSD Zero Clause licence of https://github.com/nasqret/langton.
 
-741; 8,318; 25,568   Benjamin Gundersen
+741; 8,318; 25,568; 208,649   Benjamin Gundersen
     https://github.com/404RubberDuck/langton-ant
     https://github.com/404RubberDuck/langton-ant-research
     MIT licence, Copyright (c) 2026 Benjamin Gundersen

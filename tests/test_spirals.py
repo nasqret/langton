@@ -13,6 +13,7 @@ class Spirals(unittest.TestCase):
         data = json.loads((HERE / "spirals.json").read_text())
         for d in data:
             self.assertEqual([s["squares"] for s in d["starts"]], [p["squares"] for p in d["proofs"]])
+            if d.get("picture"): continue      # shown as a picture, not walked in the page
             self.assertGreaterEqual(len(d["begins"]), d["offset"] + 60 * d["laps"] + 1)
             self.assertEqual(sorted(d["begins"]), d["begins"])
             self.assertTrue(all(s["link"].startswith("https://github.com/") for s in d["starts"]))

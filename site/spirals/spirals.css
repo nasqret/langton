@@ -33,6 +33,12 @@ figcaption .laps li { color: var(--ink); }
 .starts li + li { margin-top: 2px; }
 .beside { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 28px; margin-top: 72px; }
 .beside > section { display: flex; flex-direction: column; }
+.views { display: grid; align-items: start; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 28px; margin-top: 28px; }
+.views figure { margin: 0; }
+.views img { display: block; width: 100%; height: auto; border-radius: 6px; background: #fff; }
+.views figcaption { margin-top: 10px; font-size: 1rem; line-height: 1.4; color: var(--muted); }
+#four h3 { font-weight: 800; font-size: 1.25rem; margin-top: 20px; }
+#four > p { margin-top: 8px; }
 .free { flex: 1; margin-top: 28px; border: 2px dashed var(--start); border-radius: 6px; padding: 26px 30px 30px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 16px; }
 .free p:first-child { font-weight: 600; font-size: 1.25rem; line-height: 1.35; }
 .end p { margin-top: 14px; }

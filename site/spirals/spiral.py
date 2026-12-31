@@ -7,10 +7,10 @@ Two blocks A and B of the walk are recorded. Each has a whole number of laps. Th
 Then the block after B arises from B in the same way as B from A, and so on without end: the walk never repeats and there is no highway. As a control one square of the board is changed. Then the check must fail.
 The idea of folding the plane is Benjamin Gundersen's. The program is by Bartosz Naskręcki with Claude Code.
 Free to use under the licence of our repository, BSD Zero Clause. For the lists of squares see LICENCES.txt."""
-import base64, json, pathlib, sys
+import base64, json, pathlib, sys, zlib
 BOARDS = json.loads((pathlib.Path(__file__).parent / 'spirals.json').read_text()); PROOFS = {str(p['squares']): p for d in BOARDS for p in d['proofs']}
 def squares(p):
-    bits = base64.b64decode(p['bits']); (x0, y0), (w, h) = p['corner'], p['size']
+    bits = base64.b64decode(p['bits']) if 'bits' in p else zlib.decompress(base64.b64decode(p['zip'])); (x0, y0), (w, h) = p['corner'], p['size']
     return {(x0 + n % w, y0 + n // w) for n in range(w * h) if bits[n >> 3] >> (n & 7) & 1}
 def check(p):
     global board, at
@@ -64,7 +64,7 @@ def attempt(k, LAP, GROW):
             v, m, n = f[axis], f[2][axis], f[3]; e = v + m * (n - 1)
             if (not m and not sig(v, c)) or (m and not (min(v, e) < c and max(v, e) >= c + 4)): return False
         return True
-    xs = [c for c in range(-1500, 1500) if fits(0, c)]; ys = [c for c in range(-1500, 1500) if fits(1, c)]; xs = xs[::max(1, len(xs) // 6)]; ys = ys[::max(1, len(ys) // 6)]; assert xs and ys, 'no bands'; good = None
+    xs, ys = ([c for c in range(min(-1500, min(p[k] for p in P)), max(1500, max(p[k] for p in P))) if fits(k, c)] for k in (0, 1)); xs = xs[::max(1, len(xs) // 6)]; ys = ys[::max(1, len(ys) // 6)]; assert xs and ys, 'no bands'; good = None
     V = {p[:2] for p in P[:-1]}
     def closed(cx, cy, one):
         F = lambda p: (p[0] - 4 * sig(p[0], cx), p[1] - 4 * sig(p[1], cy)); back = lambda t, c: (t + 4 * sig(t, c),) if sig(t, c) else (t - 4, t, t + 4)

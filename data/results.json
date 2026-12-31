@@ -429,6 +429,35 @@
      "note": "An earlier search by blueprint202609, in a few shapes, had found none. The value 1/√48 is the one that blueprint202609 had worked out for three laps. A program of ours proves that both starts grow for ever, and a second one counts exactly three rounds for every step of the growth. Both are our own and use only the list of black squares. We have not built the Lean proof, which is for the 25,568 squares."
     },
     {
+     "id": "quadruple",
+     "says": "There is a spiral with four laps, too. After four rounds all four sides have moved out by two squares, and so on for ever. Benjamin Gundersen found the first start that does this, with 208,649 black squares. Its laps cross each other for ever. The greatest distance from the start, divided by the square root of the number of steps, tends to 1/8.",
+     "by": [
+      "gundersen"
+     ],
+     "when": "2026-12-31",
+     "how": "lean",
+     "also": "with OpenAI’s Codex",
+     "links": [
+      [
+       "See it in the gallery",
+       "spirals/"
+      ],
+      [
+       "The four-lap spiral",
+       "https://github.com/404RubberDuck/langton-ant-research/tree/2d3283b1dbff050d3784381c18f35a6c7dffd5ef/four-lap-spiral"
+      ],
+      [
+       "Watch it, in the browser",
+       "https://404rubberduck.github.io/langton-ant-research/four-lap-spiral/watch.html"
+      ],
+      [
+       "In the open thread",
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8246672749"
+      ]
+     ],
+     "note": "A program of ours proves that this start grows for ever, and a second one counts exactly four rounds for every step of the growth. Both are our own and use only the list of black squares. We have not built the Lean proof."
+    },
+    {
      "id": "outlines",
      "says": "The spiral need not be a plain square. It can look like an L, a T, a plus or a staircase.",
      "by": [

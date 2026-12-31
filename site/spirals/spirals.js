@@ -167,7 +167,7 @@ const day = (d) => new Date(`${d}T12:00Z`).toLocaleDateString('en-GB', { day: 'n
 const starts = (d) => d.starts.map((s) => { const li = document.createElement('li'); li.innerHTML = `<b>${number(s.squares)}</b> squares, <a href="${s.link}">${s.by}</a>, ${day(s.when)}`; return li; });
 const near = new IntersectionObserver((list) => { for (const e of list) if (e.isIntersecting) { near.unobserve(e.target); const p = make(e.target.dataset.id); draw(e.target, p.to(p.when(20)), 20, false); } }, { rootMargin: '300px' });
 for (const d of all) {
-  if (d.laps < 2) continue;
+  if (d.laps < 2 || d.picture) continue;      // the first spiral with four laps stands in the page as a picture
   const li = document.createElement('li'); li.className = 'card';
   li.innerHTML = `<button aria-label="Open: ${d.title}"><canvas data-id="${d.id}"></canvas></button><h3>${d.title}</h3><p>${d.look}</p><ul class="starts"></ul>`;
   $('.starts', li).append(...starts(d)); $('button', li).onclick = () => open(d.id);
