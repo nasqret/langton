@@ -1,6 +1,47 @@
 {
  "leads": [
   {
+   "url": "https://github.com/Aussiemini/langton-spirals",
+   "title": "Aussiemini/langton-spirals",
+   "source": "GitHub repositories",
+   "seen": "2026-12-31T09:38:35Z",
+   "status": "new",
+   "best": 11,
+   "changed": "2026-12-31T09:25:56Z"
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8250292229",
+   "title": "Answer by lcww1 in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-31T09:38:35Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8250076605",
+   "title": "Answer by Aussiemini in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-31T09:38:35Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8248965596",
+   "title": "Answer by Aussiemini in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-31T09:38:35Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8248720224",
+   "title": "Answer by Aussiemini in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-31T09:38:35Z",
+   "status": "new",
+   "best": null
+  },
+  {
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8246672749",
    "title": "Answer by 404RubberDuck in our repository",
    "source": "GitHub issues and answers to us",
@@ -342,15 +383,6 @@
    "seen": "2026-12-29T23:45:14Z",
    "status": "reviewed",
    "best": null
-  },
-  {
-   "url": "https://github.com/Aussiemini/langton-spirals",
-   "title": "Aussiemini/langton-spirals",
-   "source": "GitHub repositories",
-   "seen": "2026-12-29T21:25:03Z",
-   "status": "reviewed",
-   "best": 11,
-   "changed": "2026-12-29T21:00:58Z"
   },
   {
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8199864293",
