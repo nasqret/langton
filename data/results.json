@@ -392,6 +392,30 @@
      "note": "This refutes a conjecture of blueprint202609. The same draft had worked out how fast such a spiral would grow, but knew of none. cyj-hashtag and we have each confirmed the walk and the growth from the 8,318 squares, with programs of our own. We have read the Lean statements, but not built the proofs. The Lean proof is for the 8,318 squares. For the 5,929 there is an exact check by two programs of blueprint202609, and we have followed the walk for 28 rounds of four laps with a program of our own. For the 2,560 a program of cyj-hashtag proves that it goes on for ever, and Aether-254 used a program of this kind for the 1,592. A program of ours proves both again, without the others. It also proves one start with 1,580 squares and every single change to it that blueprint202609 lists. A second program of ours shows that these changes do not disturb each other, so all 983,040 grow for ever."
     },
     {
+     "id": "triple",
+     "says": "A spiral can also need three laps to grow. After three rounds all four sides have moved out by two squares, and so on for ever. Benjamin Gundersen found the first start that does this, with 25,568 black squares. The greatest distance from the start, divided by the square root of the number of steps, tends to 1/√48.",
+     "by": [
+      "gundersen"
+     ],
+     "when": "2026-12-31",
+     "how": "lean",
+     "links": [
+      [
+       "The triple spiral",
+       "https://github.com/404RubberDuck/langton-ant-research/tree/8a7263887d03ba181848d70d5db5312a57de6476/three-lap-spiral"
+      ],
+      [
+       "Watch it, in the browser",
+       "https://404rubberduck.github.io/langton-ant-research/three-lap-spiral/watch.html"
+      ],
+      [
+       "In the open thread",
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8240766514"
+      ]
+     ],
+     "note": "An earlier search by blueprint202609, in a few shapes, had found none. The value 1/√48 is the one that blueprint202609 had worked out for three laps. A program of ours proves that the start grows for ever, and a second one counts exactly three rounds for every step of the growth. Both are our own and use only the list of black squares. We have not built the Lean proof."
+    },
+    {
      "id": "outlines",
      "says": "The spiral need not be a plain square. It can look like an L, a T, a plus or a staircase.",
      "by": [

@@ -6,7 +6,7 @@
    "short": "Gundersen",
    "about": "University of Zurich",
    "role": "first",
-   "did": "Found the first finite start that never builds a highway, with 741 black squares, and the folding proof that every later result builds on. Also found the double spiral, whose laps cross each other for ever.",
+   "did": "Found the first finite start that never builds a highway, with 741 black squares, and the folding proof that every later result builds on. Also found the double spiral, whose laps cross each other for ever, and the triple spiral, which needs three laps to grow.",
    "links": [
     [
      "Paper",
