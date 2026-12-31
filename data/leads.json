@@ -1,6 +1,23 @@
 {
  "leads": [
   {
+   "url": "https://github.com/blueprint202609/langton-ant-19",
+   "title": "blueprint202609/langton-ant-19",
+   "source": "GitHub repositories",
+   "seen": "2026-12-31T00:17:31Z",
+   "status": "new",
+   "best": 11,
+   "changed": "2026-12-31T00:12:38Z"
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8238794195",
+   "title": "Answer by blueprint202609 in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-31T00:17:31Z",
+   "status": "new",
+   "best": null
+  },
+  {
    "url": "https://github.com/LiftoffLumberjack/langtons-ant-verification",
    "title": "LiftoffLumberjack/langtons-ant-verification",
    "source": "GitHub repositories",
@@ -187,15 +204,6 @@
    "seen": "2026-12-30T14:28:19Z",
    "status": "reviewed",
    "best": null
-  },
-  {
-   "url": "https://github.com/blueprint202609/langton-ant-19",
-   "title": "blueprint202609/langton-ant-19",
-   "source": "GitHub repositories",
-   "seen": "2026-12-30T13:22:09Z",
-   "status": "new",
-   "best": 11,
-   "changed": "2026-12-30T12:37:39Z"
   },
   {
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8221181148",
