@@ -22,6 +22,13 @@ class Spirals(unittest.TestCase):
         self.assertEqual(said.count("PROVED. The ant never builds a highway."), 3, said)
         self.assertNotIn("NOT PROVED", said)
 
+    def test_no_borrowed_classes(self):
+        """The page loads site.css too: a class with a rule there changes the page unless it is meant to (31 December 2026: `.key` made a paragraph one word wide)."""
+        import re
+        root = HERE.parent; css = re.sub(r'/\*.*?\*/', '', (root / 'site.css').read_text(), flags=re.S)
+        used = {c for f in ('index.html', 'spirals.js') for m in re.findall(r'class="([^"$]*)"', (root / 'spirals' / f).read_text()) for c in m.split()}
+        shared = {c for c in used if re.search(r'\.' + re.escape(c) + r'(?![\w-])', css)}
+        self.assertLessEqual(shared, {'top', 'brand', 'go', 'deck', 'row', 'close', 'foot'})
 
 if __name__ == "__main__":
     unittest.main()

@@ -397,9 +397,10 @@
     },
     {
      "id": "triple",
-     "says": "A spiral can also need three laps to grow. After three rounds all four sides have moved out by two squares, and so on for ever. Benjamin Gundersen found the first start that does this, with 25,568 black squares. The greatest distance from the start, divided by the square root of the number of steps, tends to 1/√48.",
+     "says": "A spiral can also need three laps to grow. After three rounds all four sides have moved out by two squares, and so on for ever. Benjamin Gundersen found the first start that does this, with 25,568 black squares. Aether-254 has shortened its straight sides and needs only 17,262. The greatest distance from the start, divided by the square root of the number of steps, tends to 1/√48.",
      "by": [
-      "gundersen"
+      "gundersen",
+      "aether"
      ],
      "when": "2026-12-31",
      "how": "lean",
@@ -417,11 +418,15 @@
        "https://404rubberduck.github.io/langton-ant-research/three-lap-spiral/watch.html"
       ],
       [
+       "17,262 squares, by Aether-254",
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8242991781"
+      ],
+      [
        "In the open thread",
        "https://github.com/nasqret/langton/issues/1#issuecomment-8240766514"
       ]
      ],
-     "note": "An earlier search by blueprint202609, in a few shapes, had found none. The value 1/√48 is the one that blueprint202609 had worked out for three laps. A program of ours proves that the start grows for ever, and a second one counts exactly three rounds for every step of the growth. Both are our own and use only the list of black squares. We have not built the Lean proof."
+     "note": "An earlier search by blueprint202609, in a few shapes, had found none. The value 1/√48 is the one that blueprint202609 had worked out for three laps. A program of ours proves that both starts grow for ever, and a second one counts exactly three rounds for every step of the growth. Both are our own and use only the list of black squares. We have not built the Lean proof, which is for the 25,568 squares."
     },
     {
      "id": "outlines",
