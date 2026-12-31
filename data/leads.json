@@ -1,6 +1,14 @@
 {
  "leads": [
   {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8246672749",
+   "title": "Answer by 404RubberDuck in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-31T07:18:28Z",
+   "status": "new",
+   "best": null
+  },
+  {
    "url": "https://github.com/daesaka/langton-terminal-highway-verification",
    "title": "daesaka/langton-terminal-highway-verification",
    "source": "GitHub repositories",
