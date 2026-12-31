@@ -497,7 +497,7 @@
   {
    "id": "related",
    "question": "Do the ants LLRRL, LLRRR, LRRLL and LRRRL ever build a highway?",
-   "known": "On the empty grid, RRRLL and its mirror image LLLRR never do. These four are the same ant, up to a mirror, but every square starts one to four visits later. Liam Welsh ran each for 100 billion steps and found no highway. Josh Miller went on to 1,000 billion, and all four still come back to where they began. A program of our own agrees. After 100 billion steps their boxes are 65 to 79 squares wide, and that of RRRLL 64, as T. S. McNamara measured. After 1,000 billion they are 72 to 90 squares wide, and that of RRRLL 70. Josh Miller proved that they get at least as far as the logarithm of the number of steps. Whether they also stay that close, as RRRLL does, is open.",
+   "known": "On the empty grid, RRRLL and its mirror image LLLRR never do. These four are the same ant, up to a mirror, but every square starts one to four visits later. Liam Welsh ran each for 100 billion steps and found no highway. Josh Miller went on to 1,000 billion, and all four still come back to where they began. A program of our own agrees. After 100 billion steps their boxes are 65 to 79 squares wide, and that of RRRLL 64, as T. S. McNamara measured. After 1,000 billion they are 72 to 90 squares wide, and that of RRRLL 70. On 30 December 2026 Liam Welsh reported much longer runs of two of them, 24,000 billion steps for LLRRL and 48,000 billion for LRRLL, and still no highway. Josh Miller proved that they get at least as far as the logarithm of the number of steps. Whether they also stay that close, as RRRLL does, is open.",
    "settle": "A proof for one of the four, or a highway.",
    "links": [
     [
@@ -511,6 +511,10 @@
     [
      "The four ants, by Liam Welsh",
      "https://lcww1.github.io/turmite-highway-atlas/open-problems.html#OP-01"
+    ],
+    [
+     "The longer runs of LLRRL and LRRLL, by Liam Welsh",
+     "https://github.com/lcww1/turmite-lean/tree/031e0adfe74ab3852f39f6e265264e25cd15580e/studies/before-read"
     ],
     [
      "Pictures after 1,000 billion steps, by Josh Miller",
