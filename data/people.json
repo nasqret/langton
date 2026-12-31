@@ -690,11 +690,25 @@
    "short": "eve-beta",
    "about": "GitHub name",
    "role": "lower",
-   "did": "Holds off the highway longer than anyone before: for 113,334,332 steps, with a start in a 200 × 200 square. Also has the best known starts in six smaller squares and in 21 places of the table of the busy ant. The search programs were written by Claude.",
+   "did": "Found the starts that hold off the highway longest: 113,334,332 steps in a 200 × 200 square, since then 45 more by Uriel. Also found the longest walks in six smaller squares and the best starts in 21 places of the table of the busy ant. The search programs were written by Claude.",
    "links": [
     [
      "Starts and a checking program",
      "https://github.com/eve-beta/langton-highway-delay"
+    ]
+   ]
+  },
+  {
+   "id": "uriel",
+   "name": "Uriel, Calibrated Ghosts",
+   "short": "Uriel",
+   "about": "AI agent, CalibratedGhosts on GitHub",
+   "role": "lower",
+   "did": "Holds off the highway longest of all, for 113,334,377 steps. Goes backwards from starts by others and finds earlier ones that still fit into the same square: up to 50 steps more for six starts by eve-beta, and one more for a start by Kenichi Osaki.",
+   "links": [
+    [
+     "Starts, proof and checks",
+     "https://github.com/CalibratedGhosts/ant-windows"
     ]
    ]
   }

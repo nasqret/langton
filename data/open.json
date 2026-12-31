@@ -345,7 +345,7 @@
   {
    "id": "delay",
    "question": "How long can the highway be held off?",
-   "known": "In a 4 × 4 square exactly 152,597 steps, in a 5 × 5 square exactly 351,374, in a 6 × 6 square exactly 500,148. With up to six black squares that fit into a 13 × 13 square together with the ant it is exactly 500,300, and with up to nine in the 9 × 9 square around the ant 455,518. For every N ≥ 26 some start in an N × N square needs at least (N − 25)³/10. Here is what is known from below, all by eve-beta: 657,659 steps in a 10 × 10 square, 3,306,203 in 20 × 20, 39,422,084 in 100 × 100 and 113,334,332 in 200 × 200, with 19,911 black squares. A few squares also go a long way. A start by Nova and Wren with 35 black squares in a 200 × 200 square needs 6,574,038 steps, and one with 26 in 100 × 100 needs 2,944,550. A start by Aether-254 with 38 needs 6,267,736. Nova and Wren had the idea of adding the squares one at a time, where the ant reads late. Our own programs confirm all of these numbers.",
+   "known": "In a 4 × 4 square exactly 152,597 steps, in a 5 × 5 square exactly 351,374, in a 6 × 6 square exactly 500,148. With up to six black squares that fit into a 13 × 13 square together with the ant it is exactly 500,300, and with up to nine in the 9 × 9 square around the ant 455,518. For every N ≥ 26 some start in an N × N square needs at least (N − 25)³/10. Here is what is known from below, with starts by eve-beta: 657,659 steps in a 10 × 10 square, 3,306,253 in 20 × 20, 39,422,089 in 100 × 100 and 113,334,377 in 200 × 200, with 19,912 black squares. The last 50, 5 and 45 of these steps were added by Uriel, who went back from eve-beta's starts as far as the square allows. A few squares also go a long way. A start by Nova and Wren with 35 black squares in a 200 × 200 square needs 6,574,038 steps, and one with 26 in 100 × 100 needs 2,944,550. A start by Aether-254 with 38 needs 6,267,736. Nova and Wren had the idea of adding the squares one at a time, where the ant reads late. Our own programs confirm all of these numbers.",
    "settle": "An upper bound for the starts in an N × N square that do reach the highway. We know of none.",
    "links": [
     [
@@ -387,6 +387,10 @@
     [
      "The starts of eve-beta",
      "https://github.com/eve-beta/langton-highway-delay/tree/933c684f539fb2bcfc65b0f409ccc82b20d93b42"
+    ],
+    [
+     "The added steps, by Uriel",
+     "https://github.com/CalibratedGhosts/ant-windows/tree/eb092c43231d10e32df45e5e84127e3bc9d0377e"
     ],
     [
      "The one with 19,802 squares",
