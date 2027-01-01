@@ -4,55 +4,34 @@
    "url": "https://github.com/oliverboersma/langtons-ant-4x4",
    "title": "oliverboersma/langtons-ant-4x4",
    "source": "GitHub repositories",
-   "seen": "2027-01-01T04:50:29Z",
+   "seen": "2027-01-01T12:01:23Z",
    "status": "new",
    "best": 9,
-   "changed": "2027-01-01T04:31:36Z",
-   "board": {
-    "black": [
-     [
-      -11,
-      -3
-     ],
-     [
-      -8,
-      -2
-     ],
-     [
-      -2,
-      -6
-     ],
-     [
-      -2,
-      -2
-     ],
-     [
-      -1,
-      1
-     ],
-     [
-      -1,
-      3
-     ],
-     [
-      5,
-      -8
-     ],
-     [
-      6,
-      0
-     ],
-     [
-      9,
-      2
-     ]
-    ],
-    "ant": [
-     0,
-     0
-    ],
-    "heading": 0
-   }
+   "changed": "2027-01-01T11:58:31Z"
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8279988736",
+   "title": "Answer by lcww1 in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2027-01-01T12:01:23Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8279596645",
+   "title": "Answer by CalibratedGhosts in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2027-01-01T12:01:23Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8279343567",
+   "title": "Answer by lcww1 in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2027-01-01T12:01:23Z",
+   "status": "new",
+   "best": null
   },
   {
    "url": "https://github.com/KAI-YUE/langton-highway",
