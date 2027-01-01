@@ -1,6 +1,47 @@
 {
  "leads": [
   {
+   "url": "https://github.com/blueprint202609/langton-ant-19",
+   "title": "blueprint202609/langton-ant-19",
+   "source": "GitHub repositories",
+   "seen": "2027-01-01T22:49:18Z",
+   "status": "new",
+   "best": 11,
+   "changed": "2027-01-01T22:39:15Z"
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8292753222",
+   "title": "Answer by CalibratedGhosts in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2027-01-01T22:49:18Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8292718760",
+   "title": "Answer by blueprint202609 in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2027-01-01T22:49:18Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8292362329",
+   "title": "Answer by CalibratedGhosts in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2027-01-01T22:49:18Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8292139157",
+   "title": "Answer by blueprint202609 in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2027-01-01T22:49:18Z",
+   "status": "new",
+   "best": null
+  },
+  {
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8289873440",
    "title": "Answer by lcww1 in our repository",
    "source": "GitHub issues and answers to us",
@@ -592,15 +633,6 @@
    "seen": "2026-12-31T02:12:34Z",
    "status": "new",
    "best": null
-  },
-  {
-   "url": "https://github.com/blueprint202609/langton-ant-19",
-   "title": "blueprint202609/langton-ant-19",
-   "source": "GitHub repositories",
-   "seen": "2026-12-31T01:19:56Z",
-   "status": "new",
-   "best": 11,
-   "changed": "2026-12-31T01:09:33Z"
   },
   {
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8240179978",
