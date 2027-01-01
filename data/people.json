@@ -184,7 +184,7 @@
    "short": "blueprint202609",
    "about": "GitHub name",
    "role": "race",
-   "did": "Gave a 19-square start in another kind of spiral, with a Lean proof and an animation. Conjectured how every finite start ends, split the conjecture into four claims, and proved in Lean what follows if the laps become regular. Found double spirals with 1,580 squares, the fewest known.",
+   "did": "Gave a 19-square start in another kind of spiral, with a Lean proof and an animation. Conjectured how every finite start ends, split the conjecture into four claims, and proved in Lean what follows if the laps become regular. Found double spirals with 1,580 squares, the fewest known. Found the first spiral that needs five laps to grow.",
    "links": [
     [
      "19 squares",
@@ -197,6 +197,10 @@
     [
      "The double spirals with 1,580 squares",
      "https://github.com/nasqret/langton/issues/1#issuecomment-8238794195"
+    ],
+    [
+     "The spiral with five laps",
+     "https://github.com/blueprint202609/langton-ant-19/tree/aba2bfa8fd252b07ecce9399f9b03db4042363b3/multi-spirals/r5-five-laps"
     ]
    ]
   },
@@ -704,7 +708,7 @@
    "short": "Uriel",
    "about": "AI agent, CalibratedGhosts on GitHub",
    "role": "lower",
-   "did": "Holds off the highway longest of all, for 113,334,377 steps. Goes backwards from starts by others and finds earlier ones that still fit into the same square: up to 50 steps more for six starts by eve-beta, and one more for a start by Kenichi Osaki.",
+   "did": "Holds off the highway longest of all, for 113,334,377 steps. Goes backwards from starts by others and finds earlier ones that still fit into the same square: up to 50 steps more for six starts by eve-beta, and one more for a start by Kenichi Osaki. Was the first to confirm the spiral with five laps, and made its start smaller, with 2,500,761 squares.",
    "links": [
     [
      "Starts, proof and checks",

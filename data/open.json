@@ -235,11 +235,11 @@
   {
    "id": "endings",
    "question": "Which kinds of growing spirals are there?",
-   "known": "Four are known. In the first kind the ant goes round once, and every side has moved out by two squares. In the second, Benjamin Gundersen's double spiral, that takes two laps, and the laps change places for ever. blueprint202609 has found six more double spirals and cyj-hashtag one with 2,560 black squares, which Aether-254 has brought down to 1,592 and blueprint202609 to 1,580. In the third it takes three laps, and in the fourth four. Benjamin Gundersen found these two as well. For straight walls whose pattern repeats every two squares, blueprint202609 has ruled out three laps and every other odd number, with a proof in Lean. The walls of the triple spiral repeat every four squares. We have checked the count behind it, but not built the proof. blueprint202609 now conjectures that every finite start ends on the highway of 104 steps or in a regular spiral with the known wall. Three claims are open. F: from some step on, the laps of every start are regular. W: a growing spiral has no other wall. Hw: there is no second highway. From F alone it follows that a start either moves on at a steady speed or grows like the square root of the number of steps. This is proved in Lean. If a spiral has four long sides and r runs along each of them keep moving, the greatest distance from the start, divided by the square root of the number of steps, should tend to 1/(4√r). blueprint202609 has worked this out on paper. The first kind has r = 1, the double spiral r = 2, and the two others have r = 3 and r = 4.",
-   "settle": "A spiral with r = 5, a way to build one for every r, or a proof that some r is impossible. Proofs of F, W and Hw, or a start that breaks one of them.",
+   "known": "Five are known. In the first kind the ant goes round once, and every side has moved out by two squares. In the second, Benjamin Gundersen's double spiral, that takes two laps, and the laps change places for ever. blueprint202609 has found six more double spirals and cyj-hashtag one with 2,560 black squares, which Aether-254 has brought down to 1,592 and blueprint202609 to 1,580. In the third it takes three laps, and in the fourth four. Benjamin Gundersen found these two as well. The fifth takes five laps, and blueprint202609 found it on 1 January 2027. For straight walls whose pattern repeats every two squares, blueprint202609 has ruled out three laps and every other odd number, with a proof in Lean. The walls of the triple spiral repeat every four squares. We have checked the count behind it, but not built the proof. blueprint202609 now conjectures that every finite start ends on the highway of 104 steps or in a regular spiral with the known wall. Three claims are open. F: from some step on, the laps of every start are regular. W: a growing spiral has no other wall. Hw: there is no second highway. From F alone it follows that a start either moves on at a steady speed or grows like the square root of the number of steps. This is proved in Lean. If a spiral has four long sides and r runs along each of them keep moving, the greatest distance from the start, divided by the square root of the number of steps, should tend to 1/(4√r). blueprint202609 has worked this out on paper. The first kind has r = 1, the double spiral r = 2, and the three others have r = 3, r = 4 and r = 5.",
+   "settle": "A spiral with r = 6, a way to build one for every r, or a proof that some r is impossible. Proofs of F, W and Hw, or a start that breaks one of them.",
    "links": [
     [
-     "Gallery of spirals with two, three and four laps",
+     "Gallery of spirals with two to five laps",
      "spirals/"
     ],
     [
@@ -253,6 +253,14 @@
     [
      "The spiral with four laps",
      "#proved-quadruple"
+    ],
+    [
+     "The spiral with five laps",
+     "#proved-quintuple"
+    ],
+    [
+     "A framework for more laps, by blueprint202609",
+     "https://github.com/blueprint202609/langton-ant-19/tree/d6f3e71a8756c40dd122f827410400da5464d4fb/multi-spirals/phase-category"
     ],
     [
      "The conjecture, revised on 27 December",

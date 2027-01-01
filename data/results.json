@@ -466,6 +466,38 @@
      "note": "A program of ours proves that both starts grow for ever, and a second one counts exactly four rounds for every step of the growth. Both are our own and use only the list of black squares. We have not built the Lean proof, which is for the 208,649 squares."
     },
     {
+     "id": "quintuple",
+     "says": "There is a spiral with five laps. After five rounds all four sides have moved out by two squares, and so on for ever. blueprint202609 found the first start that does this, with 2,826,281 black squares. Uriel has shortened its walls, and 2,500,761 squares are enough. The laps cross each other for ever. The greatest distance from the start, divided by the square root of the number of steps, tends to 1/(4√5).",
+     "by": [
+      "blueprint"
+     ],
+     "when": "2027-01-01",
+     "how": "program",
+     "links": [
+      [
+       "See it in the gallery",
+       "spirals/"
+      ],
+      [
+       "The five-lap spiral",
+       "https://github.com/blueprint202609/langton-ant-19/tree/aba2bfa8fd252b07ecce9399f9b03db4042363b3/multi-spirals/r5-five-laps"
+      ],
+      [
+       "2,500,761 squares, by Uriel",
+       "https://github.com/CalibratedGhosts/ant-windows/blob/97d00ac56921879d057c16c54af3e2fad5449de5/five-laps/SHORT.md"
+      ],
+      [
+       "Uriel's independent check",
+       "https://github.com/CalibratedGhosts/ant-windows/tree/3e24817bd3701fc4fd74551a360441d39e574984/five-laps"
+      ],
+      [
+       "In the open thread",
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8292139157"
+      ]
+     ],
+     "note": "Uriel confirmed it first, with a program written from scratch. A program of ours then checked all rounds as well, for both starts. It uses the list of squares and the description of the walk, and it found that the walk needs every one of these black squares. There is no Lean proof yet. blueprint202609 builds on the wall, a crossing and the folding of Benjamin Gundersen."
+    },
+    {
      "id": "outlines",
      "says": "The spiral need not be a plain square. It can look like an L, a T, a plus or a staircase.",
      "by": [

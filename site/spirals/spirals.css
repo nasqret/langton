@@ -39,6 +39,9 @@ figcaption .laps li { color: var(--ink); }
 .views figcaption { margin-top: 10px; font-size: 1rem; line-height: 1.4; color: var(--muted); }
 #four h3 { font-weight: 800; font-size: 1.25rem; margin-top: 20px; }
 #four > p { margin-top: 8px; }
+#five .views { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+#five h3 { font-weight: 800; font-size: 1.25rem; }
+#five .views p { margin-top: 12px; }
 .free { flex: 1; margin-top: 28px; border: 2px dashed var(--start); border-radius: 6px; padding: 26px 30px 30px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 16px; }
 .free p:first-child { font-weight: 600; font-size: 1.25rem; line-height: 1.35; }
 .end p { margin-top: 14px; }
@@ -57,6 +60,7 @@ figcaption .laps li { color: var(--ink); }
 @media (max-width: 860px) {
   .row { grid-template-columns: minmax(0, 1fr); max-width: 460px; }
   .beside { grid-template-columns: minmax(0, 1fr); gap: 56px; }
+  #five .views { grid-template-columns: minmax(0, 1fr); }
   #compare .deck { position: sticky; bottom: 0; background: var(--page); padding: 10px 0; }
   .deck { flex-wrap: wrap; } .deck input { order: -1; flex-basis: 100%; } .deck .time { min-width: 0; margin-left: auto; }
   #large { grid-template-columns: minmax(0, 1fr); padding: 14px; } #large canvas { height: 56vh; } #large .words { order: -1; } #large h2 { margin-top: 0; }
