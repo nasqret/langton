@@ -20,6 +20,10 @@
       [
        "Lean proof",
        "https://github.com/404RubberDuck/langton-ant"
+      ],
+      [
+       "Lean, in the definitions of Formal Conjectures, by KAI-YUE",
+       "https://github.com/KAI-YUE/langton-highway"
       ]
      ],
      "note": "The first one has 741 black squares.",
