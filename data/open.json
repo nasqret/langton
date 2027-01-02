@@ -609,8 +609,8 @@
    "id": "home",
    "topic": "others",
    "question": "Does the ant RRRLL settle to 22.24% of its time at home?",
-   "short": "Proved: between 2.58% and 46.42% in the long run",
-   "known": "Home is the first point that this ant circles, a corner where four squares meet. In 10,000 billion steps on the empty grid Josh Miller counts 22.241% of the time there, and we count 22.242% in 30 billion. A count of boards gives this number, too: on a large grid with even sides that wraps around, take all boards and ants that fit the empty start as equally likely. The study slow-ants proved on paper that this leads exactly to the Ising model of physics, and Josh Miller proved it in Lean. But the count is about all boards together, and on small grids a single ant can differ from it. Josh Miller first proved that on the empty grid the share stays above 2%. Liam Welsh has proved in Lean that it stays between 2.58% and 46.42% in the long run. We have read these statements, but not built the proofs. In our own run both bounds hold after every one of the 30 billion steps. Nobody has proved that the share settles at all.",
+   "short": "Proved: between 2.66% and 46.42% in the long run",
+   "known": "Home is the first point that this ant circles, a corner where four squares meet. In 10,000 billion steps on the empty grid Josh Miller counts 22.241% of the time there, and we count 22.242% in 30 billion. A count of boards gives this number, too: on a large grid with even sides that wraps around, take all boards and ants that fit the empty start as equally likely. The study slow-ants proved on paper that this leads exactly to the Ising model of physics, and Josh Miller proved it in Lean. But the count is about all boards together, and on small grids a single ant can differ from it. Josh Miller first proved that on the empty grid the share stays above 2%. Liam Welsh has proved in Lean that it stays between 2.66% and 46.42% in the long run. We have read these statements, but not built the proofs. In our own run both bounds hold after every one of the 30 billion steps. From other starts the ant can settle to a very different number. In our runs from 20 of them, with one changed square or a 6 × 6 patch of random states, the count gave each of these numbers, too, within 0.02 percentage points. Nobody has proved that the share settles at all.",
    "settle": "A proof that the share has a limit, or a run that drifts away from this number.",
    "links": [
     [
@@ -630,12 +630,16 @@
      "https://github.com/nasqret/langton/issues/1#issuecomment-8042210142"
     ],
     [
-     "Between 2.58% and 46.42%, by Liam Welsh",
-     "https://github.com/lcww1/turmite-lean/tree/05a58ec02acb7163fb55f7012f9ee6a93a7bdc24/studies/rrrll-home"
+     "Between 2.66% and 46.42%, by Liam Welsh",
+     "https://github.com/lcww1/turmite-lean/tree/3d1cb5dbd31f93f19fd8318142727edadea05573/studies/rrrll-home"
     ],
     [
      "10,000 billion steps, by Josh Miller",
      "https://github.com/josh150/ant-counts/tree/1197e58b51238b1e837591adbd1ed84c16ba0e58"
+    ],
+    [
+     "Other starts, and how the count fits them",
+     "https://github.com/nasqret/langton/issues/1#issuecomment-8314214312"
     ]
    ],
    "asked": "rayhan",
