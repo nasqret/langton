@@ -541,8 +541,8 @@
    "topic": "time",
    "question": "How long can the ant stay inside an N × N square?",
    "short": "At least like N³, at most like 1.781 to the power N",
-   "known": "Some starts hold it for at least 5(N − 8)³/16 steps. The best upper bound grows like 1.781 to the power N. For small squares Kossi Roland Etse has computed the exact numbers. For N = 2 to 9 they are 6, 17, 46, 85, 164, 262, 488 and 679 steps, if the ant may begin anywhere in the square. A small program of ours agrees up to N = 6.",
-   "settle": "An upper bound that grows like N³, or starts that hold the ant longer. The exact number for N = 10 would help, too.",
+   "known": "Some starts hold it for at least 5(N − 8)³/16 steps. The best upper bound grows like 1.781 to the power N. For small squares Kossi Roland Etse has computed the exact numbers. For N = 2 to 9 they are 6, 17, 46, 85, 164, 262, 488 and 679 steps, if the ant may begin anywhere in the square. A small program of ours agrees up to N = 7. In four rows the exact number is known for every length, by Hao Ke.",
+   "settle": "An upper bound that grows like N³, or starts that hold the ant longer. The exact number for N = 10 would help, too. It needs a better idea than trying all walks, because there are more than ten billion billion of them by our estimate.",
    "links": [
     [
      "Both bounds",
@@ -551,6 +551,10 @@
     [
      "The exact numbers, by Kossi Roland Etse",
      "https://arxiv.org/abs/2606.26677"
+    ],
+    [
+     "Four rows, by Hao Ke",
+     "#proved-fourrows"
     ]
    ],
    "asked": "imfinn"

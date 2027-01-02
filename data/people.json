@@ -250,7 +250,7 @@
    "short": "Ke",
    "about": "",
    "role": "lower",
-   "did": "One black square always leads to the highway. Four more squares can send every finite start there.",
+   "did": "Proved that one black square always leads to the highway, that four more squares can send every finite start there, and exactly how long the ant can stay in four rows. Eleven papers on ants.",
    "links": [
     [
      "Zenodo",

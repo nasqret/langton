@@ -1420,7 +1420,7 @@
      "also": "with OpenAI Codex",
      "when": "2026-12-27",
      "how": "lean",
-     "note": "Before it came the known start with 15 squares and three starts with 14, made from offroad-ant's with 11, all with Lean proofs. Every number from 15 up has such a start, too. The Lean proof for the 13 needs no compiled code and uses the ant of our library. We have read the main statements, but not built the files. A program of our own, written from scratch, confirms the 13 for the whole plane. Aussiemini found a second start with 13 squares, and Oliver Boersma five more. A program of our own confirms all six for the whole plane. A start with 12 squares that visits every square would keep at most nine of the 13 squares of either of the first two, as a program of Oliver Boersma's shows. Payden Miller proved that every start whose turns agree from some step on with those of the first 13 from turn 325 on has at least 13 squares itself, and we confirm it with a program and a written proof of our own.",
+     "note": "Before it came the known start with 15 squares and three starts with 14, made from offroad-ant's with 11, all with Lean proofs. Every number from 15 up has such a start, too. And for every number k there is a start from which the ant misses exactly k squares. The Lean proof for the 13 needs no compiled code and uses the ant of our library. We have read the main statements, but not built the files. A program of our own, written from scratch, confirms the 13 for the whole plane. Aussiemini found a second start with 13 squares, and Oliver Boersma five more. A program of our own confirms all six for the whole plane. A start with 12 squares that visits every square would keep at most nine of the 13 squares of either of the first two, as a program of Oliver Boersma's shows. Payden Miller proved that every start whose turns agree from some step on with those of the first 13 from turn 325 on has at least 13 squares itself, and we confirm it with a program and a written proof of our own.",
      "links": [
       [
        "13 squares: Lean proof with the library’s visit schedules",
@@ -1532,7 +1532,7 @@
      "also": "with OpenAI Codex",
      "when": "2026-12-27",
      "how": "native",
-     "note": "Choose the new square among the white ones in the square of radius R around the ant. As R grows, the chance of the highway tends to 1, and from R = 1,000,000 on it is above 99.84 percent. The exceptions lie in strips along the axes and the diagonals, and their number grows only in proportion to R. Which squares they are exactly is open. We ran the whole Lean proof again on a second machine, and it passes.",
+     "note": "Choose the new square among the white ones in the square of radius R around the ant. As R grows, the chance of the highway tends to 1, and from R = 1,000,000 on it is above 99.84 percent. The exceptions lie in strips along the axes and the diagonals, and their number grows only in proportion to R. Which squares they are exactly is open. We ran the whole Lean proof again on a second machine, and it passes. A chosen square can also steer. For each of the four directions there are squares, as far away as you like, that send the ant from the start with 15 onto a highway in that direction. This is proved in Lean, too. We have read the statement, but not built the file. A program of our own confirms 13 squares for each direction.",
      "links": [
       [
        "Paper",
@@ -1545,6 +1545,10 @@
       [
        "Lean proof and programs",
        "https://github.com/LiftoffLumberjack/langtons-ant-verification/tree/d5c4aa2460c195c5568581a67160a85c38af0cb0/DensityOne"
+      ],
+      [
+       "One square steers: table and Lean statements",
+       "https://github.com/LiftoffLumberjack/langtons-ant-verification/blob/0fa40981f132a683b465a10cf1723b7c35cc2732/Reproduction/formal/README.md"
       ],
       [
        "Without the extra square",
@@ -1654,7 +1658,33 @@
        "Second proof",
        "https://github.com/iasonS/langtons-ant/tree/main/highway-104"
       ]
-     ]
+     ],
+     "more": "how to recognise it from ten turns"
+    },
+    {
+     "id": "tenturns",
+     "says": "Ten turns at a time are enough to recognise the highway. If from some step on every ten turns in a row also occur on the known highway, the ant is on it at most 12m + 212 steps later. Here m is the number of black squares at that step.",
+     "by": [
+      "ke"
+     ],
+     "when": "2026-10-15",
+     "how": "program",
+     "note": "So a spiral has to break the pattern of the highway again and again. The number 12 cannot be made smaller. Hao Ke also proved that an ant that breaks the pattern only rarely must make new black squares almost as fast as the highway does. The proof is a written argument with exact checks by program. We tested both statements on 3,010 walks with a program of our own.",
+     "links": [
+      [
+       "Paper page",
+       "https://www.kehao.me/papers/langtons-ant-factors/"
+      ],
+      [
+       "Zenodo",
+       "https://doi.org/10.5281/zenodo.23844669"
+      ],
+      [
+       "Proof",
+       "https://github.com/kehao95/langtons-ant-core/blob/b3429c25c33519c14f58f0a7171a857092bbd4cc/factor_language/PROOF.md"
+      ]
+     ],
+     "under": "shortest"
     },
     {
      "id": "138",
@@ -1900,7 +1930,41 @@
        "Earlier upper bound by Hao Ke",
        "https://doi.org/10.5281/zenodo.23844652"
       ]
-     ]
+     ],
+     "more": "exact numbers for four rows, and what changes with five"
+    },
+    {
+     "id": "fourrows",
+     "says": "In four rows of n squares the ant stays at most 34n − 150 steps, for every n from 13 on, and some starts stay that long.",
+     "by": [
+      "ke"
+     ],
+     "when": "2026-10-21",
+     "how": "program",
+     "note": "Kossi Roland Etse had found such starts and conjectured that 34n is a bound. Hao Ke proved it, with the exact number for every n, by a written argument and two programs. Five rows are different. There some starts stay in 4k + 9 columns for 8k² + 60k + 16 steps, so the time grows like the square of the length. A complete count of our own gives the same numbers for four rows up to n = 14. In five rows we have checked the starts up to k = 40.",
+     "links": [
+      [
+       "Paper page",
+       "https://www.kehao.me/papers/langtons-ant-four-row-escape/"
+      ],
+      [
+       "Zenodo",
+       "https://doi.org/10.5281/zenodo.23844660"
+      ],
+      [
+       "Proof",
+       "https://github.com/kehao95/langtons-ant-core/blob/b3429c25c33519c14f58f0a7171a857092bbd4cc/four_row_escape/PROOF.md"
+      ],
+      [
+       "The conjecture, by Kossi Roland Etse",
+       "https://arxiv.org/abs/2606.26677"
+      ],
+      [
+       "The open question",
+       "#open-stay"
+      ]
+     ],
+     "under": "stay"
     }
    ]
   },
