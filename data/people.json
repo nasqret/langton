@@ -466,7 +466,7 @@
    "short": "Liam Welsh",
    "about": "lcww1 on GitHub",
    "role": "lower",
-   "did": "Wrote a Lean library about ants with other rules and an atlas of their highways. First to prove in Lean that an ant whose rule is made of equal pairs always comes back. Proved with a computer that LRRRL visits infinitely many squares at least thirteen times each, from every finite start.",
+   "did": "Wrote a Lean library about ants with other rules and an atlas of their highways. First to prove in Lean that an ant whose rule is made of equal pairs always comes back. Proved with a computer that LRRRL visits infinitely many squares at least sixteen times each, from every finite start.",
    "links": [
     [
      "Lean library",

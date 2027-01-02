@@ -537,7 +537,7 @@
   {
    "id": "related",
    "question": "Do the ants LLRRL, LLRRR, LRRLL and LRRRL ever build a highway?",
-   "known": "On the empty grid, RRRLL and its mirror image LLLRR never do. These four are the same ant, up to a mirror, but every square starts one to four visits later. Liam Welsh ran each for 100 billion steps and found no highway. Josh Miller went on to 1,000 billion, and all four still come back to where they began. A program of our own agrees. After 100 billion steps their boxes are 65 to 79 squares wide, and that of RRRLL 64, as T. S. McNamara measured. After 1,000 billion they are 72 to 90 squares wide, and that of RRRLL 70. On 30 December 2026 Liam Welsh reported much longer runs of two of them, 24,000 billion steps for LLRRL and 48,000 billion for LRRLL, and still no highway. On 1 January 2027 Josh Miller proved that an LRRRL highway would have to visit some squares at least five times. Liam Welsh built on this with a computer: from every finite start LRRRL visits infinitely many squares at least thirteen times each. Josh Miller also proved that the four ants get at least as far as the logarithm of the number of steps. Whether they also stay that close, as RRRLL does, is open.",
+   "known": "On the empty grid, RRRLL and its mirror image LLLRR never do. These four are the same ant, up to a mirror, but every square starts one to four visits later. Liam Welsh ran each for 100 billion steps and found no highway. Josh Miller went on to 1,000 billion, and all four still come back to where they began. A program of our own agrees. After 100 billion steps their boxes are 65 to 79 squares wide, and that of RRRLL 64, as T. S. McNamara measured. After 1,000 billion they are 72 to 90 squares wide, and that of RRRLL 70. On 30 December 2026 Liam Welsh reported much longer runs of two of them, 24,000 billion steps for LLRRL and 48,000 billion for LRRLL, and still no highway. On 1 January 2027 Josh Miller proved that an LRRRL highway would have to visit some squares at least five times. Liam Welsh built on this with a computer: from every finite start LRRRL visits infinitely many squares at least sixteen times each. Josh Miller also proved that the four ants get at least as far as the logarithm of the number of steps. Whether they also stay that close, as RRRLL does, is open.",
    "settle": "A proof for one of the four, or a highway.",
    "links": [
     [
@@ -553,8 +553,8 @@
      "https://github.com/josh150/lrrrl-five-reads/tree/28d265528260ea2092ca2b55e0786ddf8e9dc49e"
     ],
     [
-     "At least thirteen visits, by Liam Welsh",
-     "https://github.com/lcww1/turmite-lean/tree/ae95d1b3a4de4d6aa7e6fc4e439d8a7c4aab9617/studies/lrrrl-thirteen-reads"
+     "At least sixteen visits, by Liam Welsh",
+     "https://github.com/lcww1/turmite-lean/tree/c4576dc52e2c539e402f042bcf4e0b8353c9204b/studies/lrrrl-sixteen-reads"
     ],
     [
      "The four ants, by Liam Welsh",
