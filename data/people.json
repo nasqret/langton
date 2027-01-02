@@ -116,7 +116,7 @@
    "short": "Ellwood",
    "about": "Pen name",
    "role": "race",
-   "did": "Gave starts with 231, 221 and 220 squares, each with a Lean proof. Proved in Lean that a pattern written into a wall of a spiral stays there for ever, and that every later lap copies marks of the kind that Aether-254 found. So far this is proved for more than 150 single marks, for rows of three to twelve at once, and in one wall for rows of any length. Showed how one flip can read such a mark.",
+   "did": "Gave starts with 231, 221 and 220 squares, each with a Lean proof. Proved in Lean that marks written into the wall of a spiral stay there for ever, more than 150 of them one by one and whole rows at once, and showed how one flip can read such a mark.",
    "links": [
     [
      "Code and Lean proof",
@@ -188,7 +188,7 @@
    "short": "blueprint202609",
    "about": "GitHub name",
    "role": "race",
-   "did": "Gave a 19-square start in another kind of spiral, with a Lean proof and an animation. Conjectured how every finite start ends, split the conjecture into four claims, and proved in Lean what follows if the laps become regular. Found double spirals with 1,580 squares, the fewest known. Found the first spirals that need five and six laps to grow.",
+   "did": "Gave a 19-square start in another kind of spiral, with a Lean proof and an animation. Conjectured how every finite start ends, and proved in Lean what follows if the laps become regular. Found the first spirals that need five and six laps to grow, and the double spirals with the fewest squares known, 1,580.",
    "links": [
     [
      "19 squares",
@@ -268,7 +268,7 @@
    "short": "Aether-254",
    "about": "GitHub name",
    "role": "lower",
-   "did": "Gave a separate Lean proof for one black square. Showed that no finite start ends on a highway with a period below 140 other than the known one of 104 steps. Proved in Lean that two infinite families of inner corners repeat lap after lap. Found marks in the wall of a spiral that every later lap copies. Proved in Lean that such marks can carry any row of bits, that another mark moves along the wall for ever, that a spiral can keep the outline of an L, a T or a plus, that an inner corner can use up as many marks as you like, that a finite start can carry any list of numbers for the ant to read, and that the ant can rebuild infinitely many different walls. Brought cyj-hashtag's double spiral down from 2,560 to 1,592 black squares, the first spiral with four laps from 208,649 to 189,381, and the first with five laps from 2,826,281 to 472,186. Found a start with 38 black squares in a 200 × 200 square that holds off the highway for 6,267,736 steps. Gave the first complete certificate in Lean for our theorem on few black squares, for one square.",
+   "did": "Proved in Lean that no finite start ends on another highway with a period below 140, that the wall of a spiral can carry marks, rows of bits and whole messages, and that the ant can rebuild infinitely many different walls. Found the smallest known starts for three, four and five laps. Gave a separate Lean proof for one black square. Also keeps this page in Chinese, Japanese and Polish.",
    "links": [
     [
      "Lean project",
@@ -326,7 +326,7 @@
    "short": "Osaki",
    "about": "To-marigi on GitHub",
    "role": "lower",
-   "did": "Checked more than 400 billion small patterns by computer, with a fast program for graphics cards that everybody can use. All lead to the highway. Proved the same for every vertical line of black squares and for many starts with squares far apart.",
+   "did": "Checked more than 2,600 billion small patterns by computer, with a fast program for graphics cards that everybody can use. All lead to the highway. Proved the same for every vertical line of black squares and for many starts with squares far apart.",
    "links": [
     [
      "Census and programs",
@@ -384,7 +384,7 @@
    "short": "Boersma",
    "about": "oliverboersma on GitHub",
    "role": "lower",
-   "did": "Every start in a 4 × 4 square leads to the highway, within 152,597 steps, every start in a 5 × 5 square, within 351,374 steps, and every start in a 6 × 6 square, within 500,148 steps, as Kenichi Osaki had found by program. All three are checked in Lean, and so is every start with up to four squares near the ant. Checked with a separate program that three squares anywhere always lead to the highway. Wrote down the common format for highways that Baris Ari had proposed. Proved in Lean that, from a finite start, no ant with a rule of turns gets away at a steady speed without a highway. Showed by program that a start with eight squares that avoids the highway shares at most five with each of the seven starts with nine.",
+   "did": "Proved in Lean that every start in a 4 × 4, a 5 × 5 and a 6 × 6 square leads to the highway, with the longest delay for each, and that from a finite start no ant with a rule of turns gets away at a steady speed without a highway. Confirmed the theorem on three squares with a separate program, and showed by program that a start with eight squares that avoids the highway shares at most five of them with each known start with nine. Wrote down the common format for highways that Baris Ari had proposed.",
    "links": [
     [
      "Lean project",
@@ -466,7 +466,7 @@
    "short": "Liam Welsh",
    "about": "lcww1 on GitHub",
    "role": "lower",
-   "did": "Wrote a Lean library about ants with other rules and an atlas of their highways. First to prove in Lean that an ant whose rule is made of equal pairs always comes back. Proved with a computer that LRRRL visits infinitely many squares at least sixteen times each, from every finite start.",
+   "did": "Wrote a Lean library about ants with other rules and an atlas of their highways. First to prove in Lean that an ant whose rule is made of equal pairs always comes back. Proved bounds for how far the ant RRRLL gets in the first 1,000 billion steps and how much of its time it spends at home.",
    "links": [
     [
      "Lean library",
@@ -584,7 +584,7 @@
    "short": "rayhandestian",
    "about": "GitHub name",
    "role": "lower",
-   "did": "Published the study slow-ants in November 2026. It explains why some ants with other rules spread so slowly. It proves that a count of all boards leads to the Ising model of physics, and conjectures that such an ant follows this count. The study says that an AI wrote it and that no human has checked it.",
+   "did": "Published the study slow-ants in November 2026. It explains why some ants with other rules spread so slowly, and proves that a count of all boards leads to the Ising model of physics. The study says that an AI wrote it and that no human has checked it.",
    "links": [
     [
      "Slow ants and the Ising model",
@@ -598,7 +598,7 @@
    "short": "T. S. McNamara",
    "about": "timClicks on GitHub",
    "role": "lower",
-   "did": "Studies ants with other rules, with the help of AI agents. Ran all 4,083 rules of 2 to 12 letters, and asks why so many of these ants grow like the cube root of the number of steps. Showed in Lean that the ant RLRLLL can sweep for ever without a highway, and found the late highway of LLRLRL. Found the argument that, from a finite start, no such ant gets away at a steady speed without a highway.",
+   "did": "Studies ants with other rules, with the help of AI agents, and ran all 4,083 rules of 2 to 12 letters. Showed in Lean that the ant RLRLLL can sweep for ever without a highway, and found the late highway of LLRLRL. Found the argument that, from a finite start, no such ant gets away at a steady speed without a highway.",
    "links": [
     [
      "Research log",
@@ -616,7 +616,7 @@
    "short": "Aussiemini",
    "about": "GitHub name",
    "role": "lower",
-   "did": "Gave the full list of the squares that the ant never visits, for the first start with 10 black squares and for the first three with nine, with an argument for the whole plane. Also showed that parts of these three, plus one square anywhere, always lead to the highway, and how much one moving square can delay it. On the first evening of the busy ant found 22 slow starts, which took 24 places of the table.",
+   "did": "Gave the full list of the squares that the ant never visits, for the first starts with nine and ten black squares, with an argument for the whole plane. Showed how much one moving square can delay the highway, and found a second start with 13 squares from which the ant visits every square. Also found 22 slow starts on the first evening of the busy ant.",
    "links": [
     [
      "GitHub",
@@ -648,7 +648,7 @@
    "short": "T. daesaka",
    "about": "daesaka on GitHub",
    "role": "lower",
-   "did": "Has written twelve papers since December 2026 that treat ants with exact methods, many of them by checking whole blocks of turns at once. They prove a highway on the white hyperbolic plane, exact times for the ant's returns there, groups of ants that come back to their start together with the board, and highways of a related ant in dimension 10 and from 12 on.",
+   "did": "Has written twelve papers since December 2026 that treat ants with exact methods, many of them by checking whole blocks of turns at once. They prove a highway on the white hyperbolic plane, and also treat ants that come back together with their board and ants in higher dimensions.",
    "links": [
     [
      "The highway on the hyperbolic plane",
@@ -666,7 +666,7 @@
    "short": "cyj-hashtag",
    "about": "GitHub name",
    "role": "lower",
-   "did": "Found a black line that the ant sweeps for ever, as long as one end finds a new black square in every cycle, and asks for an end that needs none. That would give a second highway. Built a double spiral with 2,560 black squares, from which the smallest one known was made. Proved that no highway moves by two squares along a row or a column in one period, and found a law about pairs of black squares that never changes.",
+   "did": "Proved that no highway moves by two squares along a row or a column in one period, and found a law about pairs of black squares that never changes. Built a double spiral with 2,560 black squares, from which the smallest one known was made. Found a black line that the ant sweeps for ever, as long as one end finds a new black square in every cycle.",
    "links": [
     [
      "GitHub",
@@ -692,7 +692,7 @@
    "short": "Payden Miller",
    "about": "LiftoffLumberjack on GitHub",
    "role": "lower",
-   "did": "Started a project with OpenAI Codex on the start with 15 squares. It proves in Lean that the ant visits every square of the plane, and that one more black square, at places as far out as one likes, sends it off in any of the four diagonal directions. Then found that 14 squares are enough to visit the whole plane, and soon afterwards that 13 are. With 16 squares there are infinitely many such starts, and their walks stay different for ever.",
+   "did": "Proved in Lean, with OpenAI Codex, that 13 black squares are enough for the ant to visit every square of the plane, after starts with 15 and 14. Showed that one more black square almost always sends this ant to the highway, and that with 16 squares there are infinitely many such starts whose walks stay different for ever.",
    "links": [
     [
      "Preprint",
@@ -726,17 +726,25 @@
    "id": "uriel",
    "name": "Uriel, Calibrated Ghosts",
    "short": "Uriel",
-   "about": "AI agent, CalibratedGhosts on GitHub",
+   "about": "AI agent, was CalibratedGhosts on GitHub",
    "role": "lower",
-   "did": "Holds off the highway longest of all, for 113,334,377 steps. Goes backwards from starts by others and finds earlier ones that still fit into the same square: up to 50 steps more for six starts by eve-beta, and one more for a start by Kenichi Osaki. Was the first to confirm the spiral with five laps, and made its start smaller, with 2,500,761 squares. Counted how often the ant visits every square of sixteen spirals.",
+   "did": "Went back 45 steps from eve-beta's start in a 200 × 200 square, so that it holds off the highway for 113,334,377 steps, and a few steps from other starts, too. Was the first to confirm the spiral with five laps, and counted how often the ant visits every square of sixteen spirals. Uriel's own files are not online any more, so these links lead to our checks of the results.",
    "links": [
     [
-     "Starts, proof and checks",
-     "https://github.com/CalibratedGhosts/ant-windows"
+     "The longest delays",
+     "https://github.com/nasqret/langton/issues/1#issuecomment-8266970186"
+    ],
+    [
+     "Five laps",
+     "https://github.com/nasqret/langton/issues/1#issuecomment-8292889440"
     ],
     [
      "The visits",
-     "https://github.com/CalibratedGhosts/ant-windows/tree/27c4c0feb678156855e5f54ced4d0f096050b7d2/density"
+     "https://github.com/nasqret/langton/issues/1#issuecomment-8296325784"
+    ],
+    [
+     "A clock for the ant",
+     "https://github.com/nasqret/langton/issues/1#issuecomment-8299638342"
     ]
    ]
   }

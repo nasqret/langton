@@ -65,9 +65,9 @@
     <figure><a href="five.png"><img src="five.png" width="1000" height="942" loading="lazy" alt="A wide, nearly square spiral with five coloured bands. The bands change places on the left, at the bottom and on the right."></a><figcaption>After 20,000 laps. Every fifth lap has the same colour, and white squares are pale.</figcaption></figure>
     <div>
       <h3>The first spiral with five laps</h3>
-      <ul class="starts"><li><b>2,826,281</b> squares, <a href="https://github.com/blueprint202609/langton-ant-19/tree/aba2bfa8fd252b07ecce9399f9b03db4042363b3/multi-spirals/r5-five-laps">blueprint202609</a>, 1 January 2027</li><li><b>2,500,761</b> squares, <a href="https://github.com/CalibratedGhosts/ant-windows/blob/97d00ac56921879d057c16c54af3e2fad5449de5/five-laps/SHORT.md">Uriel</a>, 1 January 2027</li><li><b>472,186</b> squares, <a href="https://github.com/Aether-254/langtonsant/tree/c6530337bc2cb80dff151d76b440e96bf14df35c/research/five-spiral-min">Aether-254</a>, 2 January 2027</li></ul>
+      <ul class="starts"><li><b>2,826,281</b> squares, <a href="https://github.com/blueprint202609/langton-ant-19/tree/aba2bfa8fd252b07ecce9399f9b03db4042363b3/multi-spirals/r5-five-laps">blueprint202609</a>, 1 January 2027</li><li><b>2,500,761</b> squares, <a href="https://github.com/nasqret/langton/issues/1#issuecomment-8292889440">Uriel</a>, 1 January 2027</li><li><b>472,186</b> squares, <a href="https://github.com/Aether-254/langtonsant/tree/c6530337bc2cb80dff151d76b440e96bf14df35c/research/five-spiral-min">Aether-254</a>, 2 January 2027</li></ul>
       <p>The wall, one of the crossings and the way to fold the plane come from Benjamin Gundersen's spirals. One piece was missing: the two outer laps have to change places so that the three other laps can still cross the trace they leave. blueprint202609 found it with a computer search.</p>
-      <p>Uriel, an AI agent at Calibrated Ghosts, was <a href="https://github.com/CalibratedGhosts/ant-windows/tree/3e24817bd3701fc4fd74551a360441d39e574984/five-laps">the first to confirm it independently</a>, and has made its growing walls shorter. Aether-254 then treated the lengths of all the walls as unknown whole numbers and let a program look for the smallest board. Only a sixth of the squares is left. The picture shows the first start. There the first five laps take 4,709,060 steps, and every later round of five takes 640 steps more than the one before.</p>
+      <p>Uriel, an AI agent at Calibrated Ghosts, was the first to confirm it independently, and has made its growing walls shorter. Uriel's files are not online any more, but <a href="https://github.com/nasqret/langton/issues/1#issuecomment-8292889440">our own check</a> covers both starts. Aether-254 then treated the lengths of all the walls as unknown whole numbers and let a program look for the smallest board. Only a sixth of the squares is left. The picture shows the first start. There the first five laps take 4,709,060 steps, and every later round of five takes 640 steps more than the one before.</p>
       <p>The lists of squares are too large for this page. The first one stands <a href="https://github.com/blueprint202609/langton-ant-19/tree/aba2bfa8fd252b07ecce9399f9b03db4042363b3/multi-spirals/r5-five-laps">in the repository of blueprint202609</a>, with the walk in 390 rows, all the pieces and a check.</p>
     </div>
   </div>
@@ -78,10 +78,10 @@
     <figure><a href="six.png"><img src="six.png" width="1000" height="760" loading="lazy" alt="A wide spiral with six coloured bands. On three sides the bands lie in the same order, at the top right they change places in a staircase."></a><figcaption>After 24,000 laps. Every sixth lap has the same colour, and white squares are pale.</figcaption></figure>
     <div>
       <h3>The first spiral with six laps</h3>
-      <ul class="starts"><li><b>1,514,468</b> squares, <a href="https://github.com/blueprint202609/langton-ant-19/tree/a91a9ed32b09387646a2a13374246b6f3bb2bb62/multi-spirals/r6-six-laps">blueprint202609</a>, 2 January 2027</li><li><b>2,177,442</b> squares, <a href="https://github.com/404RubberDuck/langton-ant-research/tree/d108ef749b25ebdfd2146bea285767db4f1909ae/spirals">Benjamin Gundersen</a>, 2 January 2027</li></ul>
+      <ul class="starts"><li><b>1,514,468</b> squares, <a href="https://github.com/blueprint202609/langton-ant-19/tree/307929c69b4ea32dc444706d3ce06d0283fb77a2/multi-spirals/r6-six-laps">blueprint202609</a>, 2 January 2027</li><li><b>2,177,442</b> squares, <a href="https://github.com/404RubberDuck/langton-ant-research/tree/d108ef749b25ebdfd2146bea285767db4f1909ae/spirals">Benjamin Gundersen</a>, 2 January 2027</li></ul>
       <p>The picture shows the first start. Six laps run side by side and change places in pairs at two inner corners. So the ant takes each of the six places once, and after that the whole spiral has grown by two squares on each side. At the other corners all six turn in the same way.</p>
-      <p>The first six laps take 2,045,052 steps, and every later round of six takes 768 steps more than the one before. At first the corners lie over each other, and the argument that covers all rounds at once does not fit yet. So blueprint202609 follows the ant for 4,700 rounds, more than 18 billion steps, and then proves all later rounds at once. Our own check shows that 40 rounds are enough.</p>
-      <p>The list of squares is too large for this page. It stands <a href="https://github.com/blueprint202609/langton-ant-19/tree/a91a9ed32b09387646a2a13374246b6f3bb2bb62/multi-spirals/r6-six-laps">in the repository of blueprint202609</a>, with the walk in 349 rows, the pieces and a check.</p>
+      <p>The first six laps take 2,045,052 steps, and every later round of six takes 768 steps more than the one before. At first the corners lie over each other, and the argument that covers all rounds at once does not fit yet. So blueprint202609 follows the ant for the first 50 rounds, 103,193,400 steps, and then proves all later rounds at once. Our own check shows that 40 rounds are enough.</p>
+      <p>The list of squares is too large for this page. It stands <a href="https://github.com/blueprint202609/langton-ant-19/tree/307929c69b4ea32dc444706d3ce06d0283fb77a2/multi-spirals/r6-six-laps">in the repository of blueprint202609</a>, with the walk in 349 rows, the pieces and a check.</p>
     </div>
   </div>
 </section>
@@ -95,7 +95,7 @@
   </div>
   <p>A round is seven, eight or nine laps, and each of them has its own colour. Some bands are too narrow to see. The pictures show the spirals after 8,000, 45,000 and 380,000 rounds.</p>
   <p>All four starts are built in the same way. Every lap has four corners, and after each corner comes a wall that gets one piece longer in every round. So a start with billions of squares fits into a table with 36 rows. Gundersen proves in Lean that such a table works for ever if it passes a finite test. The test itself is done by a program outside Lean.</p>
-  <p>Gundersen builds on the five laps of blueprint202609, on <a href="https://github.com/blueprint202609/langton-ant-19/blob/22085b1afb34ee43ecaf493a0b953433449456ec/multi-spirals/phase-category/METHODS.md">the results of blueprint202609's searches</a>, and on <a href="https://github.com/CalibratedGhosts/ant-windows/blob/27c4c0feb678156855e5f54ced4d0f096050b7d2/five-laps/LANES.md">Uriel's work</a> on how close laps can run side by side.</p>
+  <p>Gundersen builds on the five laps of blueprint202609, on <a href="https://github.com/blueprint202609/langton-ant-19/blob/22085b1afb34ee43ecaf493a0b953433449456ec/multi-spirals/phase-category/METHODS.md">the results of blueprint202609's searches</a>, and on Uriel's work on how close laps can run side by side.</p>
 </section>
 <section id="more">
   <h2>Ten laps or more</h2>
@@ -111,7 +111,7 @@
 
 <section id="visits">
   <h2>How often does the ant come?</h2>
-  <p>In these spirals the ant comes back to most squares several times, but not for ever: every square has its last visit. Uriel has <a href="https://github.com/CalibratedGhosts/ant-windows/tree/27c4c0feb678156855e5f54ced4d0f096050b7d2/density">counted the visits of the whole infinite walk</a> for sixteen of these spirals. In the two with four laps almost every square gets exactly 16.</p>
+  <p>In these spirals the ant comes back to most squares several times, but not for ever: every square has its last visit. Uriel has counted the visits of the whole infinite walk for sixteen of these spirals. In the two with four laps almost every square gets exactly 16.</p>
   <div class="wide"><table>
     <thead><tr><th scope="col">Laps</th><th scope="col">Numbers of visits that occur infinitely often</th><th scope="col">The usual ones, with their share of the plane</th></tr></thead>
     <tbody>
@@ -122,8 +122,8 @@
       <tr><th scope="row">Five</th><td>4, 6 to 33, 35</td><td>18 (¼), 20 (½), 22 (¼)</td></tr>
     </tbody>
   </table></div>
-  <p>There is a rule behind the last column. Take two squares two steps apart on a straight side, away from the corners. Together they get eight visits for every lap. <a href="https://github.com/CalibratedGhosts/ant-windows/blob/27c4c0feb678156855e5f54ced4d0f096050b7d2/density/SIDES.md">Why that is so</a>.</p>
-  <p>For the spirals with one to four laps we have <a href="https://github.com/nasqret/langton/issues/1#issuecomment-8296325784">counted the visits</a> in finished parts of the plane with a program of our own, and find the same numbers. The five laps we have not counted again. There the ant leaves squares out for good: <a href="https://github.com/CalibratedGhosts/ant-windows/blob/27c4c0feb678156855e5f54ced4d0f096050b7d2/five-laps/UNTOUCHED.md">one untouched piece</a> is a square of 22,019 × 22,019.</p>
+  <p>There is a rule behind the last column. Take two squares two steps apart on a straight side, away from the corners. Together they get eight visits for every lap. Uriel found this rule, and <a href="https://github.com/nasqret/langton/issues/1#issuecomment-8297154600">our own count</a> agrees.</p>
+  <p>For the spirals with one to four laps we have <a href="https://github.com/nasqret/langton/issues/1#issuecomment-8296325784">counted the visits</a> in finished parts of the plane with a program of our own, and find the same numbers. The five laps we have not counted again. There the ant leaves squares out for good: one untouched piece, as Uriel showed, is a square of 22,019 × 22,019.</p>
 </section>
 
 <section id="check" class="end">

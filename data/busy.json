@@ -1,5 +1,5 @@
 {
- "about": "The busy ant, after a question by Malo Tarpin. J(n, R) is the largest number of steps before the highway begins, over all starts with at most n black squares, none of them more than R rows or columns away from the ant, that reach the highway. The ant starts on 0,0 and faces north, and its own square may be black. x grows to the east, y to the north. A place (n, R) in the list 'exact' is final. For all others the best start in the list gives a lower bound. The list 'counting' says who is making a complete count now. 'after' names the person whose start was the beginning of the search.",
+ "about": "The busy ant, after a question by Malo Tarpin. J(n, R) is the largest number of steps before the highway begins, over all starts with at most n black squares, none of them more than R rows or columns away from the ant, that reach the highway. The ant starts on 0,0 and faces north, and its own square may be black. x grows to the east, y to the north. A place (n, R) in the list 'exact' is final. For all others the best start in the list gives a lower bound. The list 'counting' says who is making a complete count now. 'after' names the person whose start was the beginning of the search. The list 'boxes' is about something else: the longest known delay if all black squares and the ant fit into an N × N square, however many squares there are; 'squares' is their number.",
  "asked": "https://mathstodon.xyz/@MaloTarpin/117853395367565293",
  "columns": [4, 5, 6, 10, 20, 50, 100, 200],
  "rows": 9,
@@ -19,6 +19,18 @@
   {"n": [4], "R": [20], "by": "naskrecki", "when": "2026-12-26", "how": "All starts counted by program", "source": "https://github.com/nasqret/langton/tree/main/tools/busy-count"},
   {"n": [5], "R": [10], "by": "naskrecki", "when": "2026-12-26", "how": "All starts counted by program", "source": "https://github.com/nasqret/langton/tree/main/tools/busy-count"},
   {"n": [8], "R": [5], "by": "tomarigi", "when": "2026-12-26", "how": "All starts counted by program", "source": "https://github.com/To-marigi/langtons-ant-highway/tree/main/box11_k8"}
+ ],
+ "boxes": [
+  {"N": 4, "steps": 152597, "squares": 7, "final": true, "by": ["boersma"], "link": "#proved-4x4"},
+  {"N": 5, "steps": 351374, "squares": 16, "final": true, "by": ["boersma"], "link": "#proved-five"},
+  {"N": 6, "steps": 500148, "squares": 14, "final": true, "by": ["tomarigi", "boersma"], "link": "#proved-box6"},
+  {"N": 10, "steps": 657659, "squares": 49, "by": ["eve"], "link": "https://github.com/eve-beta/langton-highway-delay/tree/933c684f539fb2bcfc65b0f409ccc82b20d93b42"},
+  {"N": 20, "steps": 3306253, "squares": 192, "by": ["eve", "uriel"], "link": "https://github.com/nasqret/langton/issues/1#issuecomment-8266970186"},
+  {"N": 30, "steps": 8195738, "squares": 488, "by": ["eve", "uriel"], "link": "https://github.com/nasqret/langton/issues/1#issuecomment-8266970186"},
+  {"N": 40, "steps": 15789237, "squares": 803, "by": ["eve", "uriel"], "link": "https://github.com/nasqret/langton/issues/1#issuecomment-8266970186"},
+  {"N": 60, "steps": 25365513, "squares": 1813, "by": ["eve", "uriel"], "link": "https://github.com/nasqret/langton/issues/1#issuecomment-8266970186"},
+  {"N": 100, "steps": 39422089, "squares": 5078, "by": ["eve", "uriel"], "link": "https://github.com/nasqret/langton/issues/1#issuecomment-8266970186"},
+  {"N": 200, "steps": 113334377, "squares": 19912, "by": ["eve", "uriel"], "link": "https://github.com/nasqret/langton/issues/1#issuecomment-8266970186"}
  ],
  "counting": [],
  "starts": [
@@ -64,7 +76,7 @@
   {"black": [[-92, 25], [-85, -14], [-61, -42], [-46, -36], [63, 13]], "steps": 879816, "by": "nova", "after": "aussiemini", "when": "2026-12-27", "source": "https://github.com/NovaNine/claude-langtons-ant/blob/85b472eaeaa37721182be2b46eb1cc7fed14941e/certificates/busy-n5-R100-879816.json"},
   {"black": [[-149, -130], [-151, -141], [-178, -119], [-43, -182], [-43, -154]], "steps": 1339326, "by": "aussiemini", "when": "2026-12-26", "source": "https://github.com/Aussiemini/langton-spirals/tree/183aef3fcb382adbf678a51b478069df507b952c/BusyAnt"},
   {"black": [[-8, -5], [-7, -1], [-4, -10], [-4, -9], [-2, -2], [2, 0]], "steps": 500300, "by": "tomarigi", "when": "2026-12-27", "source": "https://github.com/To-marigi/langtons-ant-highway/tree/fb924ffcd544f6f453389240863386f4f696abe0/box13_k6_places"},
-  {"black": [[-1, 2], [0, -7], [0, 0], [1, -2], [4, -8], [8, -4], [9, -4]], "steps": 500301, "by": "uriel", "after": "tomarigi", "when": "2026-12-31", "source": "https://github.com/nasqret/langton/issues/1#issuecomment-8265152725"},
+  {"black": [[-1, 2], [0, -7], [0, 0], [1, -2], [4, -8], [8, -4], [9, -4]], "steps": 500301, "by": "uriel", "after": "tomarigi", "when": "2026-12-31", "source": "https://github.com/nasqret/langton/issues/1#issuecomment-8266970186"},
   {"black": [[-29, -9], [-38, 14], [-40, 21], [39, 21], [23, 46], [42, 26]], "steps": 751793, "by": "aussiemini", "when": "2026-12-26", "source": "https://github.com/Aussiemini/langton-spirals/tree/183aef3fcb382adbf678a51b478069df507b952c/BusyAnt"},
   {"black": [[-61, -42], [-46, -36], [-85, -14], [-95, 22], [75, 14], [-91, 37]], "steps": 1025814, "by": "aussiemini", "when": "2026-12-26", "source": "https://github.com/Aussiemini/langton-spirals/tree/183aef3fcb382adbf678a51b478069df507b952c/BusyAnt"},
   {"black": [[-149, -130], [-151, -141], [-178, -119], [-43, -182], [-43, -154], [-178, -192]], "steps": 1586662, "by": "aussiemini", "when": "2026-12-26", "source": "https://github.com/Aussiemini/langton-spirals/tree/183aef3fcb382adbf678a51b478069df507b952c/BusyAnt"},

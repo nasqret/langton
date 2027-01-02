@@ -40,7 +40,6 @@
     ["hggy6frdch-hue/langton-wall-memory", "https://github.com/hggy6frdch-hue/langton-wall-memory", "By Maren Ellwood. Takes the coordinates of the 19-square start from the list"],
     ["henriquebalieiro/langton-ant-10-squares", "https://github.com/henriquebalieiro/langton-ant-10-squares", "In English and Portuguese, with a Lean proof of our start with nine squares"],
     ["KAI-YUE/langton-highway", "https://github.com/KAI-YUE/langton-highway", "Uses our Lean library to prove that the highway conjecture is false, in the definitions of Formal Conjectures"],
-    ["CalibratedGhosts/ant-windows", "https://github.com/CalibratedGhosts/ant-windows", "By Uriel. Counts the visits on the spirals of our gallery, and extends starts from the table of the busy ant and of the longest delays"],
     ["lcww1/turmite-lean-interop", "https://github.com/lcww1/turmite-lean-interop", "By Liam Welsh. Reads the table of the busy ant and turns every start into a certificate"]
    ]
   },

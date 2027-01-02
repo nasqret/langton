@@ -24,7 +24,7 @@ BSD Zero Clause licence of https://github.com/nasqret/langton.
     MIT licence, Copyright (c) 2026 Benjamin Gundersen. Two of the turn sequences are by blueprint202609 (MIT).
 
 2,826,281; 1,514,468   blueprint202609, only the pictures five.png and six.png are here, not the lists
-            (the 2,500,761 by Uriel, CalibratedGhosts on GitHub, and the 472,186 by Aether-254 are only linked)
+            (the 472,186 by Aether-254 are only linked; the files of the 2,500,761 by Uriel are not online any more)
     https://github.com/blueprint202609/langton-ant-19
     MIT licence. The notice in that repository reads: Copyright (c) 2026 offroad-ant.
     The folder names Benjamin Gundersen (MIT) for the wall, a crossing and the folding.

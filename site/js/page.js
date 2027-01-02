@@ -49,7 +49,12 @@ function visit(id) {
   if (!place) return false;
   const part = place.closest('[data-room]:not(html)');
   enter(part?.dataset.room ?? 'home');
-  if (place.closest('.results tr')?.matches(':not([data-top])')) show('');
+  const line = place.closest('.results tr');
+  if (line) {
+    if (line.hidden || line.parentElement.hidden) { sought.value = ''; sift(''); }
+    if (line.dataset.how) unfold(line.parentElement.rows[0], true);
+    unfold(line, true);
+  }
   for (let d = place.matches('section') ? place.querySelector(':scope > .fold') : place.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
   if (part && place !== part.parentElement.querySelector(`[data-room="${room}"]`)) place.scrollIntoView({ block: 'start', behavior: 'instant' });
   else scrollTo({ top: 0, behavior: 'instant' });
@@ -360,15 +365,47 @@ connect(boards.get('12'), (board, n, steps) => {
 
 // --- what is proved ------------------------------------------------------------------
 
-/** The main results, all of them, or those checked in one way. */
-function show(how) {
-  for (const b of $$('.choose button')) b.setAttribute('aria-pressed', b.dataset.how === how);
-  $('.results').dataset.show = how;
-  for (const row of $$('.results tr[data-how]')) row.hidden = how === 'top' ? !('top' in row.dataset) : Boolean(how) && row.dataset.how !== how;
-  for (const body of $$('.results tbody')) body.hidden = ![...body.rows].some((r) => r.dataset.how && !r.hidden);
+const table = $('.results'), sought = $('#find'), found = $('#found');
+let checked = '';   // how the proofs have to be checked, or nothing
+
+/** Open or close the story of a result, and with a main result also those that belong to it. */
+function unfold(row, open) {
+  const button = $('.more', row);
+  if (!button) return;
+  row.classList.toggle('open', open);
+  if (!row.matches('.part')) row.parentElement.classList.toggle('open', open);
+  button.setAttribute('aria-expanded', open);
 }
-for (const button of $$('.choose button')) button.onclick = () => show(button.dataset.how);
-show('top');
+table.addEventListener('click', (e) => {
+  const button = e.target.closest('.more');
+  if (button) unfold(button.closest('tr'), button.getAttribute('aria-expanded') === 'false');
+});
+
+const plain = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/(\d)[,\s](?=\d{3})/g, '$1').replace(/[’]/g, "'").replace(/−/g, '-');
+
+/** Only the results that hold all the words of the field and were checked in the chosen way. */
+function sift(how = checked) {
+  checked = how;
+  for (const b of $$('.choose [data-how]')) b.setAttribute('aria-pressed', b.dataset.how === how);
+  const words = plain(sought.value).split(/\s+/).filter(Boolean), all = !words.length && !how;
+  let count = 0;
+  for (const row of $$('tr[data-how]', table)) {
+    const note = plain($('.note', row)?.textContent ?? ''), text = plain(`${row.textContent} ${$$('a[title]', row).map((a) => a.title).join(' ')}`);
+    const fits = (!how || row.dataset.how === how) && words.every((w) => text.includes(w));
+    row.hidden = !fits;
+    count += fits;
+    unfold(row, fits && words.some((w) => note.includes(w) && !text.replace(note, '').includes(w)));   // the word stands only in the story: show it
+  }
+  table.classList.toggle('flat', !all);
+  for (const body of $$('tbody', table)) body.hidden = body.matches('.chapter')
+    ? !$(`tbody[data-topic="${body.dataset.topic}"]:not(.chapter) > tr:not([hidden])`, table) : ![...body.rows].some((r) => !r.hidden);
+  found.hidden = all;
+  $('span', found).textContent = count ? `${count} ${count === 1 ? 'result' : 'results'}` : 'No result. Try another word, or a part of it.';
+}
+sought.oninput = () => sift();
+for (const button of $$('.choose [data-how]')) button.onclick = () => sift(button.dataset.how);
+$('button', found).onclick = () => { sought.value = ''; sift(''); sought.focus(); };
+for (const a of $$('a[data-find]')) a.addEventListener('click', () => { sought.value = a.dataset.find; sift(''); });   // from a name to its results
 
 // --- all starts with 10, 11 and 12 squares -------------------------------------------
 

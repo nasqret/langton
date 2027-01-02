@@ -38,34 +38,78 @@ class Lists(unittest.TestCase):
                 self.assertTrue(r["says"].endswith("."))
                 self.links(r["links"])
         page = build.results(BOARDS, PEOPLE)
+        for r in rows:
+            self.assertEqual(page.count(f'id="proved-{r["id"]}"'), 1)
         for old in [w for r in rows for w in r.get("was", [])]:   # merged entries: old links from the thread must still arrive
             self.assertNotIn(old, {r["id"] for r in rows})
             self.assertEqual(page.count(f'id="proved-{old}"'), 1)
 
+    def test_chapters(self):
+        topics = build.proved(BOARDS)["topics"]
+        self.assertEqual(len({t["id"] for t in topics}), len(topics))
+        for t in topics:
+            self.assertTrue(t["title"] and t["about"].endswith("."))
+            for _, url in t.get("links", []):
+                self.assertTrue(url.startswith("https://") or LOCAL.fullmatch(url), url)
+            lead = None
+            for r in t["results"]:                      # a result folded under another one stands right behind it
+                with self.subTest(r["id"]):
+                    if "under" in r:
+                        self.assertEqual(r["under"], lead["id"])
+                        self.assertNotIn("more", r)
+                    else:
+                        self.assertTrue(lead is None or ("more" in lead) == parts, "the label tells what is folded")
+                        lead = r
+                    parts = "under" in r
+            self.assertEqual("more" in lead, parts)
+        page = build.results(BOARDS, PEOPLE)
+        rows = [r for t in topics for r in t["results"]]
+        self.assertEqual(page.count("<tbody data-topic"), sum("under" not in r for r in rows))
+        self.assertEqual(page.count('class="part"') + page.count("class=part"), sum("under" in r for r in rows))
+        self.assertEqual(page.count("<tbody"), page.count("</tbody>"))
+        for how in build.CHECKED.values():              # the numbers on the buttons
+            self.assertIn(f' {sum(build.CHECKED[r["how"]] == how for r in rows)}</button>', page.split(f'data-how="{how}"')[1][:90])
+
+    def test_from_a_name_to_its_results(self):
+        rows = [r for t in build.proved(BOARDS)["topics"] for r in t["results"]]
+        page = build.people_list(PEOPLE)
+        for p in PEOPLE.values():
+            name = build.called(p)
+            self.assertEqual(f'data-find="{name}"' in page, any(p["id"] in r["by"] or name in r["says"] + " " + r.get("note", "") for r in rows), name)
+            self.assertTrue(all(w in p["name"] for w in name.split()), "the search looks for every word in the full name")
+
     def test_questions(self):
         data = build.asked(BOARDS)
+        topics = {t["id"] for t in build.proved(BOARDS)["topics"]}
         self.assertNotIn("{", json.dumps(data).replace('{"', "").replace("{}", ""))
         self.assertEqual(len({q["id"] for q in data["open"]}), len(data["open"]))
         for q in data["open"]:
             with self.subTest(q["id"]):
                 self.assertTrue(q["question"].endswith("?") and q["known"] and q["settle"])
+                self.assertTrue(q["short"] and not q["short"].endswith("."))
+                self.assertIn(q["topic"], topics)
                 self.assertIn(q.get("asked", "cai"), PEOPLE)
                 self.assertLessEqual(set(q.get("working", [])), set(PEOPLE))
                 self.links(q["links"])
         for q in data["settled"]:
             self.links([q["link"]])
+        page = build.questions(BOARDS, PEOPLE)
+        for q in data["open"]:
+            self.assertEqual(page.count(f'id="open-{q["id"]}"'), 1)
 
     def test_front_page(self):
         data, rows = json.loads((ROOT / "data/front.json").read_text()), {r["id"]: r for t in build.proved(BOARDS)["topics"] for r in t["results"]}
         self.assertEqual(data["record"], min(b["count"] for b in BOARDS))
         self.assertEqual([r["when"] for r in data["new"]], sorted((r["when"] for r in data["new"]), reverse=True))
-        for r in data["new"] + data["main"]:
+        for r in data["show"]:
+            self.assertTrue((ROOT / "site/tiles" / r["image"]).read_bytes().startswith(b"\x89PNG") and r["alt"])
+        for r in data["new"] + data["main"] + data["show"]:
             with self.subTest(r["says"]):
                 self.assertLessEqual(set(r["by"]), set(PEOPLE))
                 self.assertTrue(r["link"] in PLACES | {"#busy", "#first", "lean/", "ask/", "spirals/"} | {f"#{b['id']}" for b in BOARDS}, r["link"])
-        self.assertTrue(all(rows[r["link"][8:]].get("top") for r in data["main"] if r["link"].startswith("#proved-")))
+        self.assertTrue(all("under" not in rows[r["link"][8:]] for r in data["main"] if r["link"].startswith("#proved-")))
         shown = build.front(BOARDS, PEOPLE)
-        self.assertEqual(shown["asked"].count("<li>"), len(build.asked(BOARDS)["open"]))
+        self.assertEqual(shown["asked"].count("<li>"), sum("front" in q for q in build.asked(BOARDS)["open"]))
         low = data["record"] - 1
         new = next(b for b in BOARDS if b["count"] == low + 1) | {"id": str(low), "count": low, "credit": "Somebody", "published": "2027-01-01T00:00:00Z"}
         self.assertIn(f"{build.words(low)} black squares are enough: a new record.", build.front([*BOARDS, new], PEOPLE)["new"])

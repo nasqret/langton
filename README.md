@@ -65,13 +65,13 @@ after a thorough review ([what it looks at](lean/CONTRIBUTING.md)).
 ## What is proved, what is open
 
 * [What is proved](https://nasqret.github.io/langton/#proved) lists the results of
-  everybody who works on the ant, with sources, and says how each proof was
-  checked: in Lean, by a program, or on paper.
+  everybody who works on the ant, chapter by chapter, with sources, and says how
+  each proof was checked: in Lean, by a program, or on paper.
 * [What is open](https://nasqret.github.io/langton/#open) lists the open questions,
   what is known about each and what would settle it.
 
-Both lists are plain files, `data/results.json` and `data/open.json`. If your result
-or your question is missing, please write in the
+Both lists are plain files, `data/results.json` and `data/open.json`. An entry with
+`under` belongs to the main result with that `id`. If your result or your question is missing, please write in the
 [open thread](https://github.com/nasqret/langton/issues/1).
 
 ## A start for every number

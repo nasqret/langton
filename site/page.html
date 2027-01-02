@@ -28,13 +28,13 @@
   <nav aria-label="Rooms of this page">
     <a href="#top" data-door="home">Overview</a>
     <a href="#first" data-door="starts">Starts</a>
+    <a href="spirals/">Spirals</a>
     <a href="#proved" data-door="results">Results</a>
-    {{library_door}}
     <a href="#open" data-door="open">Open questions</a>
     <a href="#busy" data-door="busy">Busy ant</a>
     <a href="#check" data-door="check">Check a start</a>
+    {{library_door}}
     <a href="#people" data-door="people">People</a>
-    <a href="#archive" data-door="archive">Archive</a>
   </nav>
 </header>
 {{private_notice}}
@@ -127,23 +127,27 @@
   {{road}}
 </section>
 
-<section data-room="home" class="pairs">
+<section data-room="home" id="latest">
+  <h2>Latest discoveries</h2>
+  {{show}}
   <div id="new">
-    <h2>New</h2>
+    <h3>New</h3>
     {{new}}
     <p class="note"><a href="#archive">Everything by date</a>. Last sweep of the web: <span class="swept">loading</span>.</p>
   </div>
+</section>
+
+<section data-room="home" class="pairs">
   <div id="main">
     <h2>What we know</h2>
     {{main}}
-    <p class="note"><a href="#proved">All {{results_count}} results, with how each proof was checked</a></p>
+    <p class="note"><a href="#proved">All {{results_count}} results in {{chapters}} chapters</a>, with their sources and how each proof was checked</p>
   </div>
-</section>
-
-<section data-room="home" id="asked">
-  <h2>What nobody knows yet</h2>
-  {{asked}}
-  <p class="note">Pick one and make it yours. <a href="{{thread}}">The open thread on GitHub</a> is where everybody meets.</p>
+  <div id="asked">
+    <h2>What nobody knows yet</h2>
+    {{asked}}
+    <p class="note"><a href="#open">All {{open_count}} open questions</a>. Pick one and make it yours. <a href="{{thread}}">The open thread on GitHub</a> is where everybody meets.</p>
+  </div>
 </section>
 
 <section data-room="home" id="tools">
@@ -187,27 +191,19 @@
 </details>
 </section>
 
-<section data-room="starts" id="ten">
-<details class="fold"><summary><h2>{{ten_title}}</h2><span>click a picture to watch it</span></summary>
-  <p>The first two are by offroad-ant. The next seventeen are by Henrique Balieiro, who had found fourteen of them before those two came out. In all nineteen the ant meets the same three squares first, and they end in spirals of a few different kinds. The last two are by blueprint202609 and begin in another way. We proved for each one that the highway never comes. Click a picture to watch it.</p>
+<section data-room="starts" id="small">
+<details class="fold"><summary><h2>All {{few}} published starts with 10, 11 and 12 squares</h2><span>click a picture to watch it</span></summary>
+  <p>We proved for each one that the highway never comes.</p>
+  <h3 id="ten">{{ten_title}}</h3>
+  <p>The first two are by offroad-ant. The next seventeen are by Henrique Balieiro, who had found fourteen of them before those two came out. In all nineteen the ant meets the same three squares first, and they end in spirals of a few different kinds. The last two are by blueprint202609 and begin in another way.</p>
   <div class="thumbs" data-starts="data/ten.json">{{ten}}</div>
-  <p class="note"><a href="data/ten.json">All coordinates as JSON</a></p>
-</details>
-</section>
-
-<section data-room="starts" id="eleven">
-<details class="fold"><summary><h2>{{eleven_title}}</h2><span>click a picture to watch it</span></summary>
-  <p>All of them are by offroad-ant. The first eleven share eight squares with the first two starts with 10. The last four begin differently, and three of these four end in spirals that leave fewer black squares behind. We proved for each one that the highway never comes. Click a picture to watch it.</p>
+  <h3 id="eleven">{{eleven_title}}</h3>
+  <p>All of them are by offroad-ant. The first eleven share eight squares with the first two starts with 10. The last four begin differently, and three of these four end in spirals that leave fewer black squares behind.</p>
   <div class="thumbs" data-starts="data/eleven.json">{{eleven}}</div>
-  <p class="note"><a href="data/eleven.json">All coordinates as JSON</a></p>
-</details>
-</section>
-
-<section data-room="starts" id="twelve">
-<details class="fold"><summary><h2>{{twelve_title}}</h2><span>click a picture to watch it</span></summary>
-  <p>Peiyuan Cai found the first one. The other 52, by offroad-ant, share its first six squares. They end in spirals of a few different kinds. We proved for each one that the highway never comes. Click a picture to watch it.</p>
+  <h3 id="twelve">{{twelve_title}}</h3>
+  <p>Peiyuan Cai found the first one. The other 52, by offroad-ant, share its first six squares. They end in spirals of a few different kinds.</p>
   <div class="thumbs" data-starts="data/twelve.json">{{twelve}}</div>
-  <p class="note"><a href="data/twelve.json">All coordinates as JSON</a></p>
+  <p class="note">All coordinates as JSON: <a href="data/ten.json">10 squares</a>, <a href="data/eleven.json">11</a>, <a href="data/twelve.json">12</a></p>
 </details>
 </section>
 
@@ -247,16 +243,16 @@
 
 <section data-room="results" id="proved">
   <h2>What is proved</h2>
-  <p>Results about the ant by everyone in this community, with their sources. The mark tells how each proof was checked. As far as we know, none of the results from 2026 has been refereed yet.</p>
-  {{library_note}}
+  <p>Results about the ant by everyone in this community, in {{chapters}} chapters. The main ones stand in front. Open one for its story, all its sources and the results that belong to it. The mark tells how each proof was checked. As far as we know, none of the results from 2026 has been refereed yet.</p>
   {{results}}
   <p class="note"><b>Lean</b> is a proof assistant: it checked every step of the whole proof. “With compiled code” means that long computations ran outside its small trusted core. <b>Program</b> means an argument written for people, with a finite part that a program checks, <a href="#proof">for example like this</a>. <b>On paper</b> means an argument written for people. Dates are those of the paper, post or commit.</p>
+  {{library_note}}
   <p class="note">A result gets an entry here if it answers an open question, brings a new method or beats a listed number, and not if it follows directly from what is already listed. Is your result missing, or is something wrong? <a href="{{thread}}">Tell us in the open thread</a>. <a href="data/results.json">The list as JSON</a></p>
 </section>
 
 <section data-room="open" id="open">
   <h2>What is open</h2>
-  <p>For decades the big question was the highway conjecture: from every finite start, the ant ends up on the highway. It is false. These questions are open, as far as we know. Pick one and make it yours.</p>
+  <p>For decades the big question was the highway conjecture: from every finite start, the ant ends up on the highway. It is false. These questions are open, as far as we know, and the line beside each one says how far we are. Pick one and make it yours.</p>
   {{open}}
   <p class="note"><a href="data/open.json">The questions as JSON</a></p>
 </section>
@@ -267,8 +263,14 @@
   <p class="theorem">J(n, R) is the largest number of steps before the highway begins, over all starts that reach the highway and have at most n black squares, none of them more than R rows or columns away from the ant.</p>
   <p>So the squares lie in a box of 2R + 1 rows and columns with the ant in the middle, and the ant’s own square may be black, too. From the empty grid the highway begins at step 9,977.</p>
   {{busy}}
-  <p>Qunxing has classified all starts with up to three squares, and far out these numbers grow like clockwork. With one square it is 208 steps for every two rows, from R = 375 on: the ant runs out on the highway, meets the square and has to come back. With two squares it is 520 steps for every two rows, from R = 1,843 on, and with three 33,580 steps for every 46 rows, from R = 1,089 on. For four squares nobody knows the law.</p>
-  <p>Would you like to take a place? Post your squares in the open thread, the ant on 0,0 facing north, for example <code>4: 2,2 -3,1 -3,0 -2,-4</code>. Your browser can <a href="#check">check it first</a>. We then prove the number with <a href="{{repo}}/blob/main/tools/highway.py">this program</a>, and the place goes to its finder. Complete counts are as welcome as slow starts, because only they make a number final. From nine squares on, some starts never reach the highway and spiral for ever. Those do not count here. At which step does such a spiral begin? A good definition is welcome, too.</p>
+  <h3 id="boxes">From a whole square</h3>
+  <p>Here any number of squares may be black, as long as all of them and the ant fit into the same square. Up to 6 × 6 every pattern has been counted, and these numbers are final.</p>
+  {{boxes}}
+  <p>A few squares go a long way in a large box, too. Nova and Wren hold off the highway for 2,944,550 steps with 26 black squares in a 100 × 100 square and for 6,574,038 with 35 in a 200 × 200 square, Aether-254 for 6,267,736 with 38. <a href="#open-delay">How long can it be held off? The open question</a></p>
+  <h3>Far out</h3>
+  <p>Qunxing has classified all starts with up to three squares, and far out these numbers grow like clockwork. With one square it is 208 steps for every two rows, from R&nbsp;=&nbsp;375 on: the ant runs out on the highway, meets the square and has to come back. With two squares it is 520 steps for every two rows, from R&nbsp;=&nbsp;1,843 on, and with three 33,580 steps for every 46 rows, from R&nbsp;=&nbsp;1,089 on. For four squares nobody knows the law.</p>
+  <h3>Take a place</h3>
+  <p>Post your squares in the open thread, the ant on 0,0 facing north, for example <code>4: 2,2 -3,1 -3,0 -2,-4</code>. Your browser can <a href="#check">check it first</a>. We then prove the number with <a href="{{repo}}/blob/main/tools/highway.py">this program</a>, and the place goes to its finder. Complete counts are as welcome as slow starts, because only they make a number final. From nine squares on, some starts never reach the highway and spiral for ever. Those do not count here. At which step does such a spiral begin? A good definition is welcome, too.</p>
   <p class="row"><a class="go" href="{{thread}}">Open thread on GitHub</a></p>
   <p class="note"><a href="data/busy.json">All starts and counts as JSON</a>, <a href="{{repo}}/blob/main/tools/busy.cpp">a small program that counts</a>, <a href="{{repo}}/tree/main/tools/busy-count">a fast one for graphics cards, with its tables and checks</a></p>
 </section>
@@ -369,7 +371,7 @@
 
 <footer>
   <p>Kept by <a href="https://x.com/nasqret">Bartosz Naskręcki</a>, built with Claude Code. Every start belongs to its finders, named above. All pictures are drawn from the coordinates.</p>
-  <p>{{footer_links}}</p>
+  <p><a href="#archive">Archive, updates and links</a> {{footer_links}}</p>
 </footer>
 <script type="application/json" id="boards">{{boards_json}}</script>
 </body>

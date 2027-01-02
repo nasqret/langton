@@ -1,16 +1,54 @@
 {
- "about": "What stands on the front page: the newest results, newest first, and the main ones. By hand: only what answers an open question, brings a new method or beats a listed number. A new record joins by itself.",
- "new": [
+ "about": "What stands on the front page: discoveries with a picture, the newest results, newest first, and the main ones. By hand: only what answers an open question, brings a new method or beats a listed number. A new record joins by itself.",
+ "show": [
   {
-   "when": "2027-01-02",
-   "says": "Spirals can take up to nine laps to grow. The start with nine laps has more than two billion black squares. See them all in the gallery.",
+   "image": "laps.png",
+   "title": "Spirals with up to nine laps",
+   "says": "In the first spiral one lap is enough to grow. Now there are some that need up to nine, and the one in the picture starts from more than two billion black squares.",
    "by": [
     "gundersen",
     "blueprint",
     "aether"
    ],
-   "link": "spirals/"
+   "link": "spirals/",
+   "alt": "A spiral with nine coloured bands, seen from its inner end to the upper rim"
   },
+  {
+   "image": "visits.png",
+   "title": "An ant that visits every square",
+   "says": "13 black squares are enough, and no square is visited more than 12 times. The darker a square, the more visits.",
+   "by": [
+    "payden"
+   ],
+   "also": "with OpenAI Codex",
+   "link": "#proved-coverthirteen",
+   "alt": "Map of visits around the start: an even blue pattern with four dark diagonals that meet in the middle"
+  },
+  {
+   "image": "divide.png",
+   "title": "The ant divides by three",
+   "says": "Give it a number, and its last highway points to the remainder. In the picture it has read the number 5 and leaves to the right: remainder 2.",
+   "by": [
+    "naskrecki"
+   ],
+   "also": "with Claude Code and OpenAI’s Codex",
+   "link": "ask/",
+   "alt": "The track of the ant climbs in three stages and then turns off to the lower right, where it is blue"
+  },
+  {
+   "image": "delay.png",
+   "title": "113 million steps before the highway",
+   "says": "No start in a 200 × 200 square is known that reaches the highway later. In the end the ant leaves, at the lower left.",
+   "by": [
+    "eve",
+    "uriel"
+   ],
+   "also": "with Claude",
+   "link": "#open-delay",
+   "alt": "A large blue cloud, darkest around its middle, and a thin straight highway that leaves it at the lower left"
+  }
+ ],
+ "new": [
   {
    "when": "2027-01-02",
    "says": "In the spirals with four laps almost every square gets exactly 16 visits.",
@@ -20,8 +58,16 @@
    "link": "#proved-visits"
   },
   {
+   "when": "2027-01-02",
+   "says": "The ant RRRLL spends between 2.53 and 46.43 percent of its time at home in the long run, proved in Lean.",
+   "by": [
+    "welsh"
+   ],
+   "link": "#open-home"
+  },
+  {
    "when": "2027-01-01",
-   "says": "Many ants with other rules never get far from home, and so never build a highway.",
+   "says": "Many ants with other rules get away from home only very slowly, and so never build a highway.",
    "by": [
     "josh"
    ],
@@ -30,7 +76,7 @@
   },
   {
    "when": "2027-01-01",
-   "says": "A start with eight squares would have to share at most five with each known start with nine.",
+   "says": "To avoid the highway, a start with eight squares may share at most five of them with each known start with nine.",
    "by": [
     "boersma"
    ],
@@ -45,24 +91,6 @@
    ],
    "also": "with ChatGPT",
    "link": "#proved-hyperbolic"
-  },
-  {
-   "when": "2026-12-31",
-   "says": "The highway held off for 113 million steps, from a start in a 200 × 200 square.",
-   "by": [
-    "eve"
-   ],
-   "also": "with Claude",
-   "link": "#open-delay"
-  },
-  {
-   "when": "2026-12-30",
-   "says": "The ant divides by three: give it a number, and its last highway points to the remainder.",
-   "by": [
-    "naskrecki"
-   ],
-   "also": "with Claude Code and OpenAI’s Codex",
-   "link": "ask/"
   },
   {
    "when": "2026-12-28",
@@ -98,47 +126,6 @@
     "naskrecki"
    ],
    "link": "#proved-upfour"
-  },
-  {
-   "when": "2026-12-27",
-   "says": "A new kind of spiral: it takes two laps to grow, and its laps cross each other for ever.",
-   "by": [
-    "gundersen"
-   ],
-   "link": "#proved-double"
-  },
-  {
-   "when": "2026-12-27",
-   "says": "An ant that visits every square of the plane needs only 13 black squares.",
-   "by": [
-    "payden"
-   ],
-   "link": "#proved-coverthirteen"
-  },
-  {
-   "when": "2026-12-27",
-   "says": "3,362,328,530 more starts with eight squares, and all of them reach the highway.",
-   "by": [
-    "cyj"
-   ],
-   "link": "#open-smallest"
-  },
-  {
-   "when": "2026-12-26",
-   "says": "A new contest: how long can few squares hold off the highway?",
-   "by": [
-    "tarpin"
-   ],
-   "link": "#busy"
-  },
-  {
-   "when": "2026-12-26",
-   "says": "The first starts with nine black squares, and with them the record.",
-   "by": [
-    "naskrecki",
-    "balieiro"
-   ],
-   "link": "#9"
   }
  ],
  "main": [
@@ -165,6 +152,14 @@
     "naskrecki"
    ],
    "link": "#proved-upfour"
+  },
+  {
+   "says": "Everything that fits into a 6 × 6 square together with the ant reaches the highway.",
+   "by": [
+    "tomarigi",
+    "boersma"
+   ],
+   "link": "#proved-box6"
   },
   {
    "says": "No highway repeats in fewer than 104 steps, and only the known one in exactly 104.",

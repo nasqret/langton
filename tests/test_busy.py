@@ -55,6 +55,18 @@ class Busy(unittest.TestCase):
         for n in range(1, DATA["rows"] + 1):
             self.assertTrue(any(len(s["black"]) <= n and far(s) <= DATA["columns"][0] for s in DATA["starts"]))
 
+    def test_whole_squares(self):
+        rows = DATA["boxes"]
+        self.assertEqual([b["N"] for b in rows], sorted({b["N"] for b in rows}))
+        self.assertEqual([b["steps"] for b in rows], sorted({b["steps"] for b in rows}))
+        for b in rows:
+            self.assertLessEqual(set(b["by"]), set(PEOPLE))
+            self.assertTrue(0 < b["squares"] <= b["N"] ** 2 and b["link"])
+            for s in DATA["starts"]:                    # no start of the other table that fits into this square takes longer
+                xs, ys = zip((0, 0), *s["black"])
+                if max(max(xs) - min(xs), max(ys) - min(ys)) < b["N"]:
+                    self.assertLessEqual(s["steps"], b["steps"], s["black"])
+
     def test_table(self):
         table, asked = build.busy(PEOPLE)
         self.assertEqual(table.count("data-slow="), DATA["rows"] * len(DATA["columns"]))

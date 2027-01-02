@@ -3,17 +3,15 @@
  "open": [
   {
    "id": "smallest",
+   "topic": "few",
    "question": "How few black squares can avoid the highway?",
-   "known": "The smallest known start has {best}. Every number from {best} up works. With up to four black squares the ant always reaches the highway. So the answer is between 5 and {best}. If five or six squares are enough, one of them lies more than six squares away from the ant, along a row or a column. With seven or eight squares one lies more than five away. The searches below found no start with eight squares, but they are not a proof.",
+   "short": "Between 5 and {best}",
+   "known": "The smallest known start has {best}, and every number from {best} up works. Up to four never do, so the answer is between 5 and {best}. If five or six squares are enough, one of them lies more than six squares away from the ant, along a row or a column. With seven or eight squares one lies more than five away. The searches below found no start with eight squares, but they are not a proof.",
    "tried": [
-    "Kenichi Osaki ran all starts closer to the ant than that, and all starts with up to six black squares that fit into a 13 × 13 square together with the ant.",
-    "Cai's 12 cannot be shortened by taking two squares away and adding one. Oliver Boersma's program shows the same for three away and two added, wherever the two new squares lie.",
-    "For 51 starts with 12 squares, Aether-254 took two squares away and added one on the way of the ant, and always came to the highway. Our own program confirms it. The starts with 11 and 10 squares are not near these, they share at most three squares with any of them.",
-    "A start with eight squares shares at most five with each of the seven starts with nine, if the ant starts in the same place. Oliver Boersma's program showed this on 1 January 2027. Aussiemini had shown six for the first three.",
-    "Payden Miller, with OpenAI Codex: if a start with eight squares ever makes the turns of one of the seven starts with nine, from turn 400 or an earlier one on for ever, then at that moment the two boards differ in at least four squares. For 9f and 9g at least one of these lies at most 23 columns and 23 rows away from the place where the ant of the start with nine squares begins. And no start with eight squares makes all turns of 9f or 9g from turn 92 or an earlier one on, however long its beginning is. Programs of ours agree with all three. Whether four differences are enough later on is open.",
-    "Henrique Balieiro took the first four squares of 164 known starts, thirteen different sets, and added four others in 65.7 billion ways, within limits that are named there.",
-    "cyj-hashtag did the same with the first four squares of 9d to 9g, which are not among the thirteen. All 3,362,328,530 starts with eight squares that the ant reads by step 5,100, inside a square of 64 × 64, reach the highway.",
-    "cyj-hashtag also tried about 1.57 trillion other starts with eight squares and found none. They went through a filter that can miss one."
+    "Close to the known starts: one with eight squares that avoids the highway shares at most five of them with each of the seven starts with nine, if the ant starts in the same place. And Cai's 12 cannot be shortened by taking three squares away and adding up to two, wherever they lie. Both are by programs of Oliver Boersma. For 51 starts with 12 squares Aether-254 took two away and added one on the way of the ant, and always came to the highway.",
+    "On the walk of a known start: if a start with eight squares ever makes the turns of one of the seven with nine, from turn 400 or an earlier one on for ever, then the two boards differ in at least four squares at that moment. Payden Miller showed this with OpenAI Codex, and programs of ours agree. Whether four differences are enough later on is open.",
+    "Four known squares and four new ones: Henrique Balieiro took the first four squares of 164 known starts and added four others in 65.7 billion ways, within limits that are named there. cyj-hashtag did the same for the starts 9d to 9g, in 3,362,328,530 ways. All of them reach the highway.",
+    "Through a filter: cyj-hashtag tried about 1.57 trillion other starts with eight squares and found none. The filter can miss one."
    ],
    "settle": "A start with {below} or fewer, or a proof that there is none.",
    "links": [
@@ -83,110 +81,52 @@
     "barislabs",
     "tomarigi",
     "balieiro"
+   ],
+   "front": true
+  },
+  {
+   "id": "rare",
+   "topic": "few",
+   "question": "How rare are starts that avoid the highway?",
+   "short": "All of 100 million random patterns built the highway",
+   "known": "At least 100 million random 11 × 11 patterns were run, and all of them built the highway. After flipping three or more random squares near the first spiral, it came back in all 1,200 trials.",
+   "settle": "Paint every square of a large box black or white at random. Does the chance of avoiding the highway go to zero as the box grows?",
+   "links": [
+    [
+     "The trials, section 8.3",
+     "https://hexagonmath.org/abs/2612.05791v1"
+    ],
+    [
+     "The random patterns",
+     "https://arxiv.org/abs/2409.10124"
+    ],
+    [
+     "Sparse random starts",
+     "https://github.com/Mutsu-Saki-841/Langton-Highway/blob/main/README.en.md"
+    ]
    ]
   },
   {
-   "id": "cover",
-   "question": "How few black squares make the ant visit every square of the plane?",
-   "known": "13 are enough, as Payden Miller has proved with OpenAI Codex. On the highway the ant leaves most of the plane unvisited, so a start that ends there does not count, and up to four squares are too few. A growing spiral is not enough either: in our simulations the ant misses whole diagonal rows from almost every start with 9 to 12 black squares on this page. Payden Miller found the three exceptions, all among offroad-ant’s starts with 11 squares. From them the ant misses only the squares (−10, −2), (−3, 3) and (−2, 9). For the whole plane this is proved in Lean with compiled code, and our own program agrees in a square of 801 × 801. Aussiemini has found a second start with 13 squares, and searched near both for one with 12. Oliver Boersma’s program goes further. A cover with 12 squares keeps at most nine of Aussiemini’s 13, wherever its other squares are. The same holds for Payden Miller’s 13. The hardest case there was a known start with 11 squares that misses only two squares of the plane, plus one more square. It never covers the plane, wherever the extra square is, and Payden Miller has checked this part with other programs. A cover with 12 squares cannot keep all nine squares that the two starts share, either. In 2.7 billion cases near the ant, our own count agrees. Aussiemini also tried 7,064,719 starts with 12 squares, taken from 68 places. All of them reach the highway, and our own program agrees. A search backwards from 1,080,569,236 boards near one of the starts with 14 found none with 12 or fewer either, in a program by Aussiemini and in one of ours.",
-   "settle": "A start with 12 or fewer black squares and a proof that the ant visits every square, or a proof that 12 are too few.",
+   "id": "lean3",
+   "topic": "few",
+   "question": "Can the theorem on three squares be proved in Lean?",
+   "short": "Done for one and two squares",
+   "known": "One and two squares are done. For three there are programs that share no code, by Qunxing and by Oliver Boersma, and they agree. The proof combines a written argument with large computations.",
+   "settle": "A complete proof in Lean.",
    "links": [
     [
-     "The starts with 13, 14 and 15",
-     "#proved-coverthirteen"
-    ],
-    [
-     "What the first start with 10 misses",
-     "#proved-unvisited"
-    ],
-    [
-     "Only three squares missed, by Payden Miller",
-     "https://github.com/nasqret/langton/issues/1#issuecomment-8111844503"
-    ],
-    [
-     "Backwards from boards near a start with 14, by Aussiemini",
-     "https://github.com/nasqret/langton/issues/1#issuecomment-8124160083"
-    ],
-    [
-     "12 squares near the 13, by Aussiemini",
-     "https://github.com/nasqret/langton/issues/1#issuecomment-8114009133"
-    ],
-    [
-     "A second start with 13, by Aussiemini",
-     "https://github.com/nasqret/langton/issues/1#issuecomment-8151464096"
-    ],
-    [
-     "Nine or ten squares kept, the others anywhere, by Oliver Boersma",
-     "https://github.com/oliverboersma/langtons-ant-4x4/tree/f9b8181e66ed08a1b155b75a2d9f9c27ffa6ac29/twelve"
-    ],
-    [
-     "7,064,719 starts with 12 squares, by Aussiemini",
-     "https://github.com/nasqret/langton/issues/1#issuecomment-8252220924"
+     "The proof",
+     "https://github.com/Mutsu-Saki-841/Langton-Highway/blob/main/README.en.md"
     ]
    ],
-   "asked": "naskrecki",
-   "working": [
-    "payden",
-    "aussiemini",
-    "boersma"
-   ]
-  },
-  {
-   "id": "second",
-   "question": "Is there a second highway?",
-   "known": "It would repeat after an even number of steps, at least 140, and gain a multiple of four black squares each time. Aether-254 finds none below 162 steps. From 140 on this rests on programs that are not verified, and some of the cases from 156 on were run with only one of them. It cannot move by two squares along a row or a column, or by one square along a diagonal, in one period. It also needs room. Qunxing proves by computer that an ant from a finite start cannot stay in ten neighbouring rows or columns, and that one that stays in 13 neighbouring diagonals ends on the known highway. So another diagonal highway takes at least 15 diagonals. The known one takes 11, and Atharva Jillhewar shows that none is narrower. We have read these results but have not run the programs. cyj-hashtag found a black line that the ant sweeps for ever, but one of its ends needs a new black square in every cycle. An end that needs none, on a line that keeps its length, would give a second highway. cyj-hashtag searched for one and found none, and neither did a program of our own within the same limits. cyj-hashtag also tried ends that move outwards. blueprint202609 conjectures that there is no second highway.",
-   "settle": "A finite start that ends in another repeating pattern, or a proof that the known highway is the only one.",
-   "links": [
-    [
-     "The conjecture that there is none",
-     "#open-endings"
-    ],
-    [
-     "A black line that the ant sweeps",
-     "#proved-line"
-    ],
-    [
-     "The search for an end, by cyj-hashtag",
-     "https://github.com/nasqret/langton/issues/1#issuecomment-8109217338"
-    ],
-    [
-     "Steps that are too small",
-     "#proved-drift"
-    ],
-    [
-     "Periods below 140",
-     "#proved-138"
-    ],
-    [
-     "Ten rows or columns, by Qunxing (in Chinese)",
-     "https://github.com/Mutsu-Saki-841/Langton-Highway/blob/0912c96467d1c3bc94b8e6fadd888d92b23f0edd/volume-ii/periods/TEN.md"
-    ],
-    [
-     "Thirteen diagonals, by Qunxing (in Chinese)",
-     "https://github.com/Mutsu-Saki-841/Langton-Highway/blob/0912c96467d1c3bc94b8e6fadd888d92b23f0edd/volume-ii/periods/TWELVE.md"
-    ],
-    [
-     "The least width, by Atharva Jillhewar",
-     "https://github.com/Atharva12456/langtons-ant-supplementary-materials/blob/01fed099682f55ac2c857807621f426468ed519a/01_Report/report.tex"
-    ],
-    [
-     "The search below 162 steps, by Aether-254",
-     "https://github.com/Aether-254/langtonsant/tree/main/research/period-138"
-    ],
-    [
-     "The shortest highway",
-     "https://imfinn.github.io/langton-ant/shortest-highway/"
-    ]
-   ],
-   "asked": "aether",
-   "working": [
-    "aether"
-   ]
+   "asked": "qunxing"
   },
   {
    "id": "third",
+   "topic": "spirals",
    "question": "Highway, growing spiral, or something else?",
-   "known": "Every finite start whose fate is known ends in one of these two ways. The wall of a spiral can carry marks that every lap copies, and even a mark that moves along the wall for ever. Aether-254 has proved both in Lean, and Maren Ellwood the first one for marks made during a run in another spiral. All these spirals are still regular. When a moving mark ran into another mark, or a mark ran into an inner corner, the ant ended on the highway in every trial, as long as no other squares had been changed. With a few extra squares, laid out in advance, an inner corner can use up as many marks as you like, as Aether-254 has proved too. But a finite start holds only finitely many, and after the last one the spiral is regular. To go on like this for ever, the ant would have to make new marks and new squares by itself, and nobody knows how. A black line that the ant sweeps and that gets longer every time would be another way. For that, too, an end is missing that needs no new squares. blueprint202609 conjectures that there is no third ending. Another ant, RRRLL, always ends in neither, as Josh Miller has proved.",
+   "short": "Every start whose fate is known ends in one of the first two",
+   "known": "Every finite start whose fate is known ends in one of these two ways. The wall of a spiral can carry marks that every lap copies, and even a mark that moves along the wall for ever, but all these spirals are still regular. When a moving mark ran into another mark, or a mark into an inner corner, the ant ended on the highway in every trial, as long as no other squares had been changed. With extra squares, laid out in advance, an inner corner can use up as many marks as you like. But a finite start holds only finitely many, and after the last one the spiral is regular. To go on like this for ever, the ant would have to make new marks and new squares by itself, and nobody knows how. A black line that the ant sweeps and that gets longer every time would be another way, but for that an end is missing that needs no new squares. blueprint202609 conjectures that there is no third ending. Another ant, RRRLL, always ends in neither, as Josh Miller has proved.",
    "settle": "A finite start that provably ends in neither, or a proof that there is none.",
    "links": [
     [
@@ -238,13 +178,16 @@
    "working": [
     "aether",
     "ellwood"
-   ]
+   ],
+   "front": true
   },
   {
    "id": "endings",
+   "topic": "spirals",
    "question": "Which kinds of growing spirals are there?",
-   "known": "Nine are known. In the first kind the ant goes round once, and every side has moved out by two squares. In the second, Benjamin Gundersen's double spiral, that takes two laps, and the laps change places for ever. blueprint202609 has found six more double spirals and cyj-hashtag one with 2,560 black squares, which Aether-254 has brought down to 1,592 and blueprint202609 to 1,580. In the third it takes three laps, and in the fourth four. Benjamin Gundersen found these two as well. The fifth takes five laps and the sixth takes six. blueprint202609 found them on 1 and 2 January 2027. On 2 January Benjamin Gundersen added seven, eight and nine laps, with one proof for all. For straight walls whose pattern repeats every two squares, blueprint202609 has ruled out three laps and every other odd number, with a proof in Lean. The walls of the triple spiral repeat every four squares. We have checked the count behind it, but not built the proof. blueprint202609 now conjectures that every finite start ends on the highway of 104 steps or in a regular spiral with the known wall. Three claims are open. F: from some step on, the laps of every start are regular. W: a growing spiral has no other wall. Hw: there is no second highway. From F alone it follows that a start either moves on at a steady speed or grows like the square root of the number of steps. This is proved in Lean. If a spiral has four long sides and r runs along each of them keep moving, the greatest distance from the start, divided by the square root of the number of steps, should tend to 1/(4√r). blueprint202609 has worked this out on paper. The first kind has r = 1, the double spiral r = 2, and the others have r = 3 to 9.",
-   "settle": "A spiral with r = 10, a way to build one for every r, or a proof that some r is impossible. Proofs of F, W and Hw, or a start that breaks one of them.",
+   "short": "One to nine laps are known. Is there one for every number?",
+   "known": "Nine kinds are known. They need one, two, three and so on up to nine laps to move all four sides out by two squares. Benjamin Gundersen found the first ones with one to four laps and with seven to nine, blueprint202609 those with five and six. For straight walls whose pattern repeats every two squares, blueprint202609 has ruled out three laps and every other odd number, with a proof in Lean. We have checked the count behind it, but not built the proof. The walls of the triple spiral repeat every four squares. blueprint202609 now conjectures that every finite start ends on the highway of 104 steps or in a regular spiral with the known wall. Three claims are open. F: from some step on, the laps of every start are regular. W: a growing spiral has no other wall. Hw: there is no second highway. From F alone it follows that a start either moves on at a steady speed or grows like the square root of the number of steps. This is proved in Lean.",
+   "settle": "A spiral with ten laps, a way to build one for every number of laps, or a proof that some number is impossible. Proofs of F, W and Hw, or a start that breaks one of them.",
    "links": [
     [
      "Gallery of spirals with two to nine laps",
@@ -277,10 +220,6 @@
     [
      "A framework for more laps, by blueprint202609",
      "https://github.com/blueprint202609/langton-ant-19/tree/22085b1afb34ee43ecaf493a0b953433449456ec/multi-spirals/phase-category"
-    ],
-    [
-     "How close two laps can run side by side, by Uriel",
-     "https://github.com/CalibratedGhosts/ant-windows/blob/27c4c0feb678156855e5f54ced4d0f096050b7d2/five-laps/LANES.md"
     ],
     [
      "The conjecture, revised on 27 December",
@@ -323,32 +262,192 @@
      "https://github.com/nasqret/langton/issues/1#issuecomment-8114601453"
     ]
    ],
-   "asked": "blueprint"
+   "asked": "blueprint",
+   "front": true
   },
   {
-   "id": "rare",
-   "question": "How rare are starts that avoid the highway?",
-   "known": "At least 100 million random 11 × 11 patterns were run, and all of them built the highway. After flipping three or more random squares near the first spiral, it came back in all 1,200 trials.",
-   "settle": "Paint every square of a large box black or white at random. Does the chance of avoiding the highway go to zero as the box grows?",
+   "id": "walls",
+   "topic": "spirals",
+   "question": "Is there a spiral with another kind of wall?",
+   "short": "Every known spiral has the same one",
+   "known": "In every known spiral the ant runs along the wall on a highway of its own: 4 squares in 32 steps, 4.6 times as fast as the highway of 104 steps. But the ant can rebuild infinitely many other walls lap after lap. The simplest is a single black line. Most of them run along a row or a column. Four run at a slant, one from SyntaxDavi's paper and three by Kenichi Osaki. A computer search finds no others with at most 64 steps in one period, if every lap makes the same turns, moved by the same amount, on a white plane. From 57 steps on this rests on one program. A spiral also needs corners that are rebuilt, and for none of these other walls is a corner known that points outwards. blueprint202609 conjectures that no spiral has another wall.",
+   "settle": "A finite start whose spiral has another wall.",
    "links": [
     [
-     "The trials, section 8.3",
-     "https://hexagonmath.org/abs/2612.05791v1"
+     "The conjecture that there is none",
+     "#open-endings"
     ],
     [
-     "The random patterns",
-     "https://arxiv.org/abs/2409.10124"
+     "Infinitely many walls, by Aether-254",
+     "#proved-walls"
     ],
     [
-     "Sparse random starts",
-     "https://github.com/Mutsu-Saki-841/Langton-Highway/blob/main/README.en.md"
+     "The search for corners, by Aether-254",
+     "https://github.com/Aether-254/langtonsant/tree/main/research/spiral-walls"
+    ],
+    [
+     "Slanted walls, by Kenichi Osaki",
+     "https://github.com/To-marigi/langton-slanted-walls/tree/bb772689860d22cda87522fae003d0fe4ca2c6a5"
+    ],
+    [
+     "Twelve walls, with a check",
+     "https://github.com/nasqret/langton/blob/main/tools/walls.py"
+    ],
+    [
+     "The open thread",
+     "https://github.com/nasqret/langton/issues/1"
+    ]
+   ],
+   "asked": "naskrecki"
+  },
+  {
+   "id": "shapes",
+   "topic": "spirals",
+   "question": "Which shapes can a spiral take?",
+   "short": "All known ones look more and more like a square",
+   "known": "Squares, rectangles, an L, a T, a plus, a staircase. As they grow, all of these look more and more like a square. blueprint202609 gives a reason, on paper: if the walls are the known ones, a lap goes round once and every corner moves out two squares per lap, then exactly four sides keep growing, one in each direction and all at the same pace. A triangle would need corners sharper than a right angle, and none is known. Kenichi Osaki tried 8.8 billion starts for four such corners, and none reached the goal of 40 laps, but the search may have stopped a good start too early. In 2022 T. Kato and Y. Horihata saw a slanted spiral for an ant with an extra rule, and wanted to know if the ordinary ant can do it too.",
+   "settle": "A spiral that keeps another shape, or a proof that every one tends to a square.",
+   "links": [
+    [
+     "Outlines by Muller",
+     "https://syntaxdavi.github.io/langtons-ant-spirals/"
+    ],
+    [
+     "The search for sharp corners, by Kenichi Osaki",
+     "https://github.com/To-marigi/langton-slanted-walls/tree/bb772689860d22cda87522fae003d0fe4ca2c6a5"
+    ],
+    [
+     "An L, a T and a plus, in Lean",
+     "#proved-notch"
+    ],
+    [
+     "Inner corners by Aether-254",
+     "#proved-corners"
+    ],
+    [
+     "Rectangles by Cai",
+     "https://github.com/Peiyuan-Cai/langton-ant-spiral/blob/main/rectangles/README.md"
+    ],
+    [
+     "Kato and Horihata, in Japanese",
+     "https://kosen-sympo.org/entry/files/upload/2022/221309.pdf"
+    ],
+    [
+     "Why they look like a square, section 3.5, in Japanese",
+     "https://github.com/blueprint202609/langton-ant-19/blob/86a0d70e4d39507433d5c80e7520f1a9f6d7a588/classification/CLASSIFICATION.ja.md"
     ]
    ]
   },
   {
+   "id": "cover",
+   "topic": "visits",
+   "question": "How few black squares make the ant visit every square of the plane?",
+   "short": "Between 5 and 13",
+   "known": "13 are enough, as Payden Miller has proved with OpenAI Codex. Up to four are too few, because on the highway the ant leaves most of the plane unvisited. A growing spiral alone is not enough either: in our simulations the ant misses whole diagonal rows from almost every start with 9 to 12 black squares on this page. Payden Miller found the three exceptions, all among offroad-ant’s starts with 11 squares. From them the ant misses only the squares (−10, −2), (−3, 3) and (−2, 9). A start with 12 squares that covers the plane would keep at most nine of the 13 squares of either of the first two covers, wherever its other squares are, as a program of Oliver Boersma's shows. Aussiemini tried 7,064,719 starts with 12 squares, taken from 68 places, and searched backwards from 1,080,569,236 boards near one of the starts with 14. Neither search found one, and our own programs agree.",
+   "settle": "A start with 12 or fewer black squares and a proof that the ant visits every square, or a proof that 12 are too few.",
+   "links": [
+    [
+     "The starts with 13, 14 and 15",
+     "#proved-coverthirteen"
+    ],
+    [
+     "What the first start with 10 misses",
+     "#proved-unvisited"
+    ],
+    [
+     "Only three squares missed, by Payden Miller",
+     "https://github.com/nasqret/langton/issues/1#issuecomment-8111844503"
+    ],
+    [
+     "Backwards from boards near a start with 14, by Aussiemini",
+     "https://github.com/nasqret/langton/issues/1#issuecomment-8124160083"
+    ],
+    [
+     "12 squares near the 13, by Aussiemini",
+     "https://github.com/nasqret/langton/issues/1#issuecomment-8114009133"
+    ],
+    [
+     "A second start with 13, by Aussiemini",
+     "https://github.com/nasqret/langton/issues/1#issuecomment-8151464096"
+    ],
+    [
+     "Nine or ten squares kept, the others anywhere, by Oliver Boersma",
+     "https://github.com/oliverboersma/langtons-ant-4x4/tree/f9b8181e66ed08a1b155b75a2d9f9c27ffa6ac29/twelve"
+    ],
+    [
+     "7,064,719 starts with 12 squares, by Aussiemini",
+     "https://github.com/nasqret/langton/issues/1#issuecomment-8252220924"
+    ]
+   ],
+   "asked": "naskrecki",
+   "working": [
+    "payden",
+    "aussiemini",
+    "boersma"
+   ],
+   "front": true
+  },
+  {
+   "id": "second",
+   "topic": "highways",
+   "question": "Is there a second highway?",
+   "short": "None is known. It would need at least 140 steps",
+   "known": "From a finite start it would repeat after an even number of steps, at least 140, and gain a multiple of four black squares each time. Aether-254 finds none below 162 steps. From 140 on this rests on programs that are not verified, and some of the cases from 156 on were run with only one of them. It cannot move by two squares along a row or a column, or by one square along a diagonal, in one period. It also needs room. Qunxing proves by computer that an ant from a finite start cannot stay in ten neighbouring rows or columns, and that one that stays in 13 neighbouring diagonals ends on the known highway. Atharva Jillhewar shows that no highway is narrower than the known one, which takes 11 diagonals. We have read these results but have not run the programs. cyj-hashtag found a black line that the ant sweeps for ever, but one of its ends needs a new black square in every cycle. An end that needs none, on a line that keeps its length, would give a second highway. Neither cyj-hashtag's search nor ours found one. blueprint202609 conjectures that there is no second highway.",
+   "settle": "A finite start that ends in another repeating pattern, or a proof that the known highway is the only one.",
+   "links": [
+    [
+     "The conjecture that there is none",
+     "#open-endings"
+    ],
+    [
+     "A black line that the ant sweeps",
+     "#proved-line"
+    ],
+    [
+     "The search for an end, by cyj-hashtag",
+     "https://github.com/nasqret/langton/issues/1#issuecomment-8109217338"
+    ],
+    [
+     "Steps that are too small",
+     "#proved-drift"
+    ],
+    [
+     "Periods below 140",
+     "#proved-138"
+    ],
+    [
+     "Ten rows or columns, by Qunxing (in Chinese)",
+     "https://github.com/Mutsu-Saki-841/Langton-Highway/blob/0912c96467d1c3bc94b8e6fadd888d92b23f0edd/volume-ii/periods/TEN.md"
+    ],
+    [
+     "Thirteen diagonals, by Qunxing (in Chinese)",
+     "https://github.com/Mutsu-Saki-841/Langton-Highway/blob/0912c96467d1c3bc94b8e6fadd888d92b23f0edd/volume-ii/periods/TWELVE.md"
+    ],
+    [
+     "The least width, by Atharva Jillhewar",
+     "https://github.com/Atharva12456/langtons-ant-supplementary-materials/blob/01fed099682f55ac2c857807621f426468ed519a/01_Report/report.tex"
+    ],
+    [
+     "The search below 162 steps, by Aether-254",
+     "https://github.com/Aether-254/langtonsant/tree/main/research/period-138"
+    ],
+    [
+     "The shortest highway",
+     "https://imfinn.github.io/langton-ant/shortest-highway/"
+    ]
+   ],
+   "asked": "aether",
+   "working": [
+    "aether"
+   ],
+   "front": true
+  },
+  {
    "id": "busy",
+   "topic": "time",
    "question": "How busy can the ant be with n black squares?",
-   "known": "Far squares can hold off the highway as long as you like, so the distance has to count too. For up to three squares the latest start of the highway is known for every distance, by Qunxing. For four squares it is known up to twenty rows and columns away from the ant, for five squares up to ten, for more squares only very close to it. The table of the busy ant shows every value. Liam Welsh has replayed all 112 starts behind it with a separate program and finds the same numbers.",
+   "short": "Known for up to three squares at every distance",
+   "known": "Far squares can hold off the highway as long as you like, so the distance has to count too. For up to three squares the latest start of the highway is known for every distance, by Qunxing. For four squares it is known up to twenty rows and columns away from the ant, for five squares up to ten, for more squares only very close to it. Liam Welsh has replayed all 112 starts behind the table with a separate program and finds the same numbers.",
    "settle": "The final number for one more place of the table, or a law for four squares at every distance.",
    "links": [
     [
@@ -376,8 +475,10 @@
   },
   {
    "id": "delay",
+   "topic": "time",
    "question": "How long can the highway be held off?",
-   "known": "In a 4 × 4 square exactly 152,597 steps, in a 5 × 5 square exactly 351,374, in a 6 × 6 square exactly 500,148. With up to six black squares that fit into a 13 × 13 square together with the ant it is exactly 500,300, and with up to nine in the 9 × 9 square around the ant 455,518. For every N ≥ 26 some start in an N × N square needs at least (N − 25)³/10. Here is what is known from below, with starts by eve-beta: 657,659 steps in a 10 × 10 square, 3,306,253 in 20 × 20, 39,422,089 in 100 × 100 and 113,334,377 in 200 × 200, with 19,912 black squares. The last 50, 5 and 45 of these steps were added by Uriel, who went back from eve-beta's starts as far as the square allows. A few squares also go a long way. A start by Nova and Wren with 35 black squares in a 200 × 200 square needs 6,574,038 steps, and one with 26 in 100 × 100 needs 2,944,550. A start by Aether-254 with 38 needs 6,267,736. Nova and Wren had the idea of adding the squares one at a time, where the ant reads late. Our own programs confirm all of these numbers.",
+   "short": "At least 113,334,377 steps, from a 200 × 200 square",
+   "known": "The exact number is known for squares up to 6 × 6, where it is 500,148 steps. For larger ones only long runs are known. In a 200 × 200 square the longest takes 113,334,377 steps, from 19,912 black squares: eve-beta found a start with 45 steps less, and Uriel went back from it as far as the square allows. A table in the room of the busy ant shows ten sizes. For every N ≥ 26 some start in an N × N square needs at least (N − 25)³/10 steps. A few squares also go a long way: a start by Nova and Wren with 35 black squares in a 200 × 200 square needs 6,574,038 steps. They had the idea of adding the squares one at a time, where the ant reads late. Our own programs confirm all of these numbers.",
    "settle": "An upper bound for the starts in an N × N square that do reach the highway. We know of none.",
    "links": [
     [
@@ -421,12 +522,12 @@
      "https://github.com/eve-beta/langton-highway-delay/tree/933c684f539fb2bcfc65b0f409ccc82b20d93b42"
     ],
     [
-     "The added steps, by Uriel",
-     "https://github.com/CalibratedGhosts/ant-windows/tree/eb092c43231d10e32df45e5e84127e3bc9d0377e"
-    ],
-    [
      "The one with 19,802 squares",
      "https://github.com/NovaNine/claude-langtons-ant/blob/b64d6a7b30f92da336a81ad2d43d9786918efd1a/certificates/record-4500813.json"
+    ],
+    [
+     "The added steps, by Uriel, with our check",
+     "https://github.com/nasqret/langton/issues/1#issuecomment-8266970186"
     ]
    ],
    "asked": "nova",
@@ -437,7 +538,9 @@
   },
   {
    "id": "stay",
+   "topic": "time",
    "question": "How long can the ant stay inside an N × N square?",
+   "short": "At least like N³, at most like 1.781 to the power N",
    "known": "Some starts hold it for at least 5(N − 8)³/16 steps. The best upper bound grows like 1.781 to the power N. For small squares Kossi Roland Etse has computed the exact numbers. For N = 2 to 9 they are 6, 17, 46, 85, 164, 262, 488 and 679 steps, if the ant may begin anywhere in the square. A small program of ours agrees up to N = 6.",
    "settle": "An upper bound that grows like N³, or starts that hold the ant longer. The exact number for N = 10 would help, too.",
    "links": [
@@ -453,91 +556,11 @@
    "asked": "imfinn"
   },
   {
-   "id": "shapes",
-   "question": "Which shapes can a spiral take?",
-   "known": "Squares, rectangles, an L, a T, a plus, a staircase. As they grow, all of these look more and more like a square. blueprint202609 gives a reason, on paper: if the walls are the known ones, a lap goes round once and every corner moves out two squares per lap, then exactly four sides keep growing, one in each direction and all at the same pace. A triangle would need corners sharper than a right angle, and none is known. Kenichi Osaki tried 8.8 billion starts for four such corners, each between two walls without end. None reached the goal of 40 laps. The search may have stopped a good start too early. In 2022 T. Kato and Y. Horihata saw a slanted spiral for an ant with an extra rule, and wanted to know if the ordinary ant can do it too.",
-   "settle": "A spiral that keeps another shape, or a proof that every one tends to a square.",
-   "links": [
-    [
-     "Outlines by Muller",
-     "https://syntaxdavi.github.io/langtons-ant-spirals/"
-    ],
-    [
-     "The search for sharp corners, by Kenichi Osaki",
-     "https://github.com/To-marigi/langton-slanted-walls/tree/bb772689860d22cda87522fae003d0fe4ca2c6a5"
-    ],
-    [
-     "An L, a T and a plus, in Lean",
-     "#proved-notch"
-    ],
-    [
-     "Inner corners by Aether-254",
-     "#proved-corners"
-    ],
-    [
-     "Rectangles by Cai",
-     "https://github.com/Peiyuan-Cai/langton-ant-spiral/blob/main/rectangles/README.md"
-    ],
-    [
-     "Kato and Horihata, in Japanese",
-     "https://kosen-sympo.org/entry/files/upload/2022/221309.pdf"
-    ],
-    [
-     "Why they look like a square, section 3.5, in Japanese",
-     "https://github.com/blueprint202609/langton-ant-19/blob/86a0d70e4d39507433d5c80e7520f1a9f6d7a588/classification/CLASSIFICATION.ja.md"
-    ]
-   ]
-  },
-  {
-   "id": "walls",
-   "question": "Is there a spiral with another kind of wall?",
-   "known": "In every known spiral the ant runs along the wall on a highway of its own: 4 squares in 32 steps, 4.6 times as fast as the highway of 104 steps. But the ant can rebuild infinitely many other walls lap after lap. The simplest is a single black line. Our programs had found five, and Aether-254 has now found six more and two whole families. All of these run along a row or a column. One that runs at a slant was known from SyntaxDavi's paper, and Kenichi Osaki has found three more. A computer search finds no others with at most 64 steps in one period, if every lap makes the same turns, moved by the same amount, on a white plane. From 57 steps on this rests on one program. A spiral also needs corners that are rebuilt, and for none of these other walls is a corner known that points outwards. blueprint202609 conjectures that no spiral has another wall.",
-   "settle": "A finite start whose spiral has another wall.",
-   "links": [
-    [
-     "The conjecture that there is none",
-     "#open-endings"
-    ],
-    [
-     "Infinitely many walls, by Aether-254",
-     "#proved-walls"
-    ],
-    [
-     "The search for corners, by Aether-254",
-     "https://github.com/Aether-254/langtonsant/tree/main/research/spiral-walls"
-    ],
-    [
-     "Slanted walls, by Kenichi Osaki",
-     "https://github.com/To-marigi/langton-slanted-walls/tree/bb772689860d22cda87522fae003d0fe4ca2c6a5"
-    ],
-    [
-     "Twelve walls, with a check",
-     "https://github.com/nasqret/langton/blob/main/tools/walls.py"
-    ],
-    [
-     "The open thread",
-     "https://github.com/nasqret/langton/issues/1"
-    ]
-   ],
-   "asked": "naskrecki"
-  },
-  {
-   "id": "lean3",
-   "question": "Can the theorem on three squares be proved in Lean?",
-   "known": "One and two squares are done. For three there are programs that share no code, by Qunxing and by Oliver Boersma, and they agree. The proof combines a written argument with large computations.",
-   "settle": "A complete proof in Lean.",
-   "links": [
-    [
-     "The proof",
-     "https://github.com/Mutsu-Saki-841/Langton-Highway/blob/main/README.en.md"
-    ]
-   ],
-   "asked": "qunxing"
-  },
-  {
    "id": "related",
+   "topic": "others",
    "question": "Do the ants LLRRL, LLRRR, LRRLL and LRRRL ever build a highway?",
-   "known": "On the empty grid, RRRLL and its mirror image LLLRR never do. These four are the same ant, up to a mirror, but every square starts one to four visits later. Liam Welsh ran each for 100 billion steps and found no highway. Josh Miller went on to 1,000 billion, and all four still come back to where they began. A program of our own agrees. After 100 billion steps their boxes are 65 to 79 squares wide, and that of RRRLL 64, as T. S. McNamara measured. After 1,000 billion they are 72 to 90 squares wide, and that of RRRLL 70. On 30 December 2026 Liam Welsh reported much longer runs of two of them, 24,000 billion steps for LLRRL and 48,000 billion for LRRLL, and still no highway. On 1 January 2027 Josh Miller proved that an LRRRL highway would have to visit some squares at least five times. Liam Welsh built on this with a computer: from every finite start LRRRL visits infinitely many squares at least sixteen times each. Josh Miller also proved that the four ants get at least as far as the logarithm of the number of steps. Whether they also stay that close, as RRRLL does, is open.",
+   "short": "Not from the empty grid in the first 1,000 billion steps",
+   "known": "On the empty grid, RRRLL and its mirror image LLLRR never do. These four are the same ant, up to a mirror, but every square starts one to four visits later. Josh Miller ran all four for 1,000 billion steps, and all still come back to where they began. Liam Welsh reports 24,000 billion steps for LLRRL and 48,000 billion for LRRLL, and still no highway. After 1,000 billion steps their boxes are 72 to 90 squares wide, and that of RRRLL 70. Josh Miller proved that an LRRRL highway would have to visit some squares at least five times. Liam Welsh built on this with a computer: from every finite start LRRRL visits infinitely many squares at least sixteen times each. Josh Miller also proved that the four ants get at least as far as the logarithm of the number of steps. Whether they also stay that close, as RRRLL does, is open.",
    "settle": "A proof for one of the four, or a highway.",
    "links": [
     [
@@ -580,8 +603,10 @@
   },
   {
    "id": "home",
+   "topic": "others",
    "question": "Does the ant RRRLL settle to 22.24% of its time at home?",
-   "known": "Home is the first point that this ant circles, a corner where four squares meet. In 6 billion steps on the empty grid we measure 22.241% of the time there. A count gives the same number: on a large grid with even sides that wraps around, take all boards and ants that fit the empty start as equally likely. The study slow-ants proved on paper that this leads exactly to the Ising model of physics, and Josh Miller proved it in Lean. But the count is about all boards together, and on small grids a single ant can differ from it. Josh Miller also proved that the share on the empty grid stays at 2% or more in the long run. Nobody has proved that it settles at all.",
+   "short": "Proved: between 2.53% and 46.43% in the long run",
+   "known": "Home is the first point that this ant circles, a corner where four squares meet. In 10,000 billion steps on the empty grid Josh Miller counts 22.241% of the time there, and we count 22.242% in 30 billion. A count of boards gives this number, too: on a large grid with even sides that wraps around, take all boards and ants that fit the empty start as equally likely. The study slow-ants proved on paper that this leads exactly to the Ising model of physics, and Josh Miller proved it in Lean. But the count is about all boards together, and on small grids a single ant can differ from it. Josh Miller first proved that on the empty grid the share stays above 2%. Liam Welsh has proved in Lean that it stays between 2.53% and 46.43% in the long run. We have read these statements, but not built the proofs. In our own run both bounds hold after every one of the 30 billion steps. Nobody has proved that the share settles at all.",
    "settle": "A proof that the share has a limit, or a run that drifts away from this number.",
    "links": [
     [
@@ -599,16 +624,27 @@
     [
      "Josh Miller in the open thread",
      "https://github.com/nasqret/langton/issues/1#issuecomment-8042210142"
+    ],
+    [
+     "Between 2.53% and 46.43%, by Liam Welsh",
+     "https://github.com/lcww1/turmite-lean/tree/5dc88aafcc609fca1244929100fd59caacb7c219/studies/rrrll-home"
+    ],
+    [
+     "10,000 billion steps, by Josh Miller",
+     "https://github.com/josh150/ant-counts/tree/1197e58b51238b1e837591adbd1ed84c16ba0e58"
     ]
    ],
    "asked": "rayhan",
    "working": [
     "josh"
-   ]
+   ],
+   "front": true
   },
   {
    "id": "cube",
+   "topic": "others",
    "question": "Why do so many ants grow like the cube root of the number of steps?",
+   "short": "Seen for about two thirds of 4,083 rules, no proof known",
    "known": "T. S. McNamara ran all 4,083 rules of 2 to 12 letters from the empty grid, mirror images left out. In about two thirds of them the ant builds no highway in 100 million steps, but a patch that gets twice as wide in eight times as many steps. As far as we know, nobody has proved this for any rule. Some leave the patch much later: LLRLRL on a highway, RLRLLL in a sweep. RRRLL is far slower, as Josh Miller proved.",
    "settle": "A proof that one of these ants keeps this pace for ever, or a reason why the edge of the patch turns the ant back just so often.",
    "links": [

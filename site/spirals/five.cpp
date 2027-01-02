@@ -2,7 +2,7 @@
 // From https://github.com/blueprint202609/langton-ant-19/tree/aba2bfa8fd252b07ecce9399f9b03db4042363b3/multi-spirals/r5-five-laps take R5-initial-black-cells.txt.xz (unpack it with xz -d) and check/formula.txt. Then:
 //   c++ -O2 -std=c++17 five.cpp -o five && ./five R5-initial-black-cells.txt formula.txt
 // It takes about two seconds. Two more numbers at the end move the two cuts, for instance -15500 -15200.
-// The shorter start with 2,500,761 squares by Uriel (https://github.com/CalibratedGhosts/ant-windows, folder five-laps, short-cells.txt.xz and short-formula.txt) needs the cuts -8164 -13350.
+// The shorter start with 2,500,761 squares by Uriel needs the cuts -8164 -13350. Its files are not online any more.
 // The start with 472,186 squares by Aether-254 (https://github.com/Aether-254/langtonsant, folder research/five-spiral-min, five_472186.txt.xz and five_472186.formula.txt) needs the cuts -2314 -2419.
 //
 // formula.txt describes one round of five laps in 390 rows: a word of turns, then a + c*n copies of the wall, where n = 0, 1, 2, ... is the number of the round. Twenty of the walls grow (c = 1).
