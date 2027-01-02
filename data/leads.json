@@ -1,6 +1,31 @@
 {
  "leads": [
   {
+   "url": "https://github.com/Aether-254/langtonsant",
+   "title": "Aether-254/langtonsant",
+   "source": "GitHub repositories",
+   "seen": "2027-01-02T09:13:10Z",
+   "status": "new",
+   "best": 12,
+   "changed": "2027-01-02T09:09:06Z"
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8303413781",
+   "title": "Answer by Aether-254 in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2027-01-02T09:13:10Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8303121407",
+   "title": "Answer by lcww1 in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2027-01-02T09:13:10Z",
+   "status": "new",
+   "best": null
+  },
+  {
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8298654694",
    "title": "Answer by CalibratedGhosts in our repository",
    "source": "GitHub issues and answers to us",
@@ -470,15 +495,6 @@
    "seen": "2026-12-31T18:11:53Z",
    "status": "reviewed",
    "best": null
-  },
-  {
-   "url": "https://github.com/Aether-254/langtonsant",
-   "title": "Aether-254/langtonsant",
-   "source": "GitHub repositories",
-   "seen": "2026-12-31T17:39:10Z",
-   "status": "reviewed",
-   "best": 12,
-   "changed": "2026-12-31T17:15:39Z"
   },
   {
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8261054136",
