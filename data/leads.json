@@ -1,6 +1,31 @@
 {
  "leads": [
   {
+   "url": "https://github.com/blueprint202609/langton-ant-19",
+   "title": "blueprint202609/langton-ant-19",
+   "source": "GitHub repositories",
+   "seen": "2027-01-02T10:28:27Z",
+   "status": "new",
+   "best": 11,
+   "changed": "2027-01-02T09:41:52Z"
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8304301437",
+   "title": "Answer by lcww1 in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2027-01-02T10:28:27Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8304085750",
+   "title": "Answer by blueprint202609 in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2027-01-02T10:28:27Z",
+   "status": "new",
+   "best": null
+  },
+  {
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8303713966",
    "title": "Answer by lcww1 in our repository",
    "source": "GitHub issues and answers to us",
@@ -72,15 +97,6 @@
    "seen": "2027-01-02T02:22:45Z",
    "status": "reviewed",
    "best": null
-  },
-  {
-   "url": "https://github.com/blueprint202609/langton-ant-19",
-   "title": "blueprint202609/langton-ant-19",
-   "source": "GitHub repositories",
-   "seen": "2027-01-02T00:11:03Z",
-   "status": "reviewed",
-   "best": 11,
-   "changed": "2027-01-01T23:53:04Z"
   },
   {
    "url": "https://github.com/MSRPP-dev/LangtonsAnt",
