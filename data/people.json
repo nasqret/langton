@@ -6,7 +6,7 @@
    "short": "Gundersen",
    "about": "University of Zurich",
    "role": "first",
-   "did": "Found the first finite start that never builds a highway, with 741 black squares, and the folding proof that every later result builds on. Also found the double spiral, whose laps cross each other for ever, and the first spirals that need three and four laps to grow.",
+   "did": "Found the first finite start that never builds a highway, with 741 black squares, and the folding proof that every later result builds on. Also found the double spiral, whose laps cross each other for ever, and the first spirals that need three, four, seven, eight and nine laps to grow.",
    "links": [
     [
      "Paper",
@@ -23,6 +23,10 @@
     [
      "Zenodo",
      "https://zenodo.org/records/25382856"
+    ],
+    [
+     "Six to nine laps",
+     "https://github.com/404RubberDuck/langton-ant-research/tree/d108ef749b25ebdfd2146bea285767db4f1909ae/spirals"
     ]
    ]
   },

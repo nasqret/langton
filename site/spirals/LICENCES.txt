@@ -18,6 +18,11 @@ BSD Zero Clause licence of https://github.com/nasqret/langton.
 1,580   blueprint202609, posted in the open thread
     https://github.com/nasqret/langton/issues/1
 
+2,177,442; 10,219,757; 107,075,138; 2,356,658,157   Benjamin Gundersen
+            only the pictures seven.png, eight.png and nine.png are here, drawn from the tables, not the tables
+    https://github.com/404RubberDuck/langton-ant-research
+    MIT licence, Copyright (c) 2026 Benjamin Gundersen. Two of the turn sequences are by blueprint202609 (MIT).
+
 2,826,281; 1,514,468   blueprint202609, only the pictures five.png and six.png are here, not the lists
             (the 2,500,761 by Uriel, CalibratedGhosts on GitHub, and the 472,186 by Aether-254 are only linked)
     https://github.com/blueprint202609/langton-ant-19

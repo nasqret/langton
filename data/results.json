@@ -556,6 +556,10 @@
        "https://github.com/blueprint202609/langton-ant-19/tree/a91a9ed32b09387646a2a13374246b6f3bb2bb62/multi-spirals/r6-six-laps"
       ],
       [
+       "2,177,442 squares, by Benjamin Gundersen",
+       "https://github.com/404RubberDuck/langton-ant-research/tree/d108ef749b25ebdfd2146bea285767db4f1909ae/spirals"
+      ],
+      [
        "Our check, a program in C++",
        "https://github.com/nasqret/langton/blob/main/site/spirals/rounds.cpp"
       ],
@@ -565,6 +569,34 @@
       ]
      ],
      "note": "At the start the corners of the spiral lie over each other. So blueprint202609 follows the ant for 4,700 rounds of six laps, 18,092,499,600 steps, and then one argument covers all later rounds. A program of ours does both again, and uses only the list of squares and the description of the walk. It shows that 40 rounds, 82 million steps, are already enough. Two starts with one square missing were rejected. There is no Lean proof yet. blueprint202609 builds on the wall, the exchange of two laps and the folding of Benjamin Gundersen."
+    },
+    {
+     "id": "nonuple",
+     "says": "There are spirals with seven, eight and nine laps. Benjamin Gundersen found starts for all three at once, with 10,219,757, 107,075,138 and 2,356,658,157 black squares, and one more with six laps. After every seven, eight or nine laps all four sides have moved out by two squares, and so on for ever.",
+     "by": [
+      "gundersen"
+     ],
+     "when": "2027-01-02",
+     "how": "program",
+     "links": [
+      [
+       "See them in the gallery",
+       "spirals/#nine"
+      ],
+      [
+       "The four tables, the proof and a check",
+       "https://github.com/404RubberDuck/langton-ant-research/tree/d108ef749b25ebdfd2146bea285767db4f1909ae/spirals"
+      ],
+      [
+       "Our check, a program in C++",
+       "https://github.com/nasqret/langton/blob/main/site/spirals/laps.cpp"
+      ],
+      [
+       "In the open thread",
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8306740125"
+      ]
+     ],
+     "note": "A start stands in a table with one row for every corner. After each corner comes a wall that gets one piece longer in every round. Gundersen proves in Lean that such a table works for ever if it passes a finite test, and a program outside Lean does the test. A program of ours, written from scratch, reads only the turns, finds out which squares must be black, and checks all rounds at once. It gets the same four numbers of squares. We have read the Lean file, but not built it. Gundersen builds on the five laps and the searches of blueprint202609 and on Uriel's work on how close laps can run side by side."
     },
     {
      "id": "outlines",
