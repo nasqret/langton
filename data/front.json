@@ -3,20 +3,21 @@
  "new": [
   {
    "when": "2027-01-02",
+   "says": "Spirals can take three, four or even five laps to grow. For five laps, 472,186 black squares are enough.",
+   "by": [
+    "gundersen",
+    "blueprint",
+    "aether"
+   ],
+   "link": "spirals/"
+  },
+  {
+   "when": "2027-01-02",
    "says": "In the spirals with four laps almost every square gets exactly 16 visits.",
    "by": [
     "uriel"
    ],
    "link": "#proved-visits"
-  },
-  {
-   "when": "2027-01-01",
-   "says": "Spirals can take three, four or even five laps to grow. See them all in the gallery.",
-   "by": [
-    "gundersen",
-    "blueprint"
-   ],
-   "link": "spirals/"
   },
   {
    "when": "2027-01-01",

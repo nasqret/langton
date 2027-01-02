@@ -3,6 +3,7 @@
 //   c++ -O2 -std=c++17 five.cpp -o five && ./five R5-initial-black-cells.txt formula.txt
 // It takes about two seconds. Two more numbers at the end move the two cuts, for instance -15500 -15200.
 // The shorter start with 2,500,761 squares by Uriel (https://github.com/CalibratedGhosts/ant-windows, folder five-laps, short-cells.txt.xz and short-formula.txt) needs the cuts -8164 -13350.
+// The start with 472,186 squares by Aether-254 (https://github.com/Aether-254/langtonsant, folder research/five-spiral-min, five_472186.txt.xz and five_472186.formula.txt) needs the cuts -2314 -2419.
 //
 // formula.txt describes one round of five laps in 390 rows: a word of turns, then a + c*n copies of the wall, where n = 0, 1, 2, ... is the number of the round. Twenty of the walls grow (c = 1).
 // In round n every place is the place in round 0 moved by n*(vx,vy). The speed (vx,vy) is (+-2,+-2) and stays the same on a piece; a growing wall leads from one speed to the next.

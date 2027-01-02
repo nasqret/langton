@@ -503,16 +503,21 @@
     },
     {
      "id": "quintuple",
-     "says": "There is a spiral with five laps. After five rounds all four sides have moved out by two squares, and so on for ever. blueprint202609 found the first start that does this, with 2,826,281 black squares. Uriel has shortened its walls, and 2,500,761 squares are enough. The laps cross each other for ever. The greatest distance from the start, divided by the square root of the number of steps, tends to 1/(4√5).",
+     "says": "There is a spiral with five laps. After five rounds all four sides have moved out by two squares, and so on for ever. blueprint202609 found the first start that does this, with 2,826,281 black squares. Uriel has shortened its walls to 2,500,761, and Aether-254 has brought it down to 472,186. The laps cross each other for ever. The greatest distance from the start, divided by the square root of the number of steps, tends to 1/(4√5).",
      "by": [
-      "blueprint"
+      "blueprint",
+      "aether"
      ],
-     "when": "2027-01-01",
+     "when": "2027-01-02",
      "how": "program",
      "links": [
       [
        "See it in the gallery",
        "spirals/"
+      ],
+      [
+       "472,186 squares, by Aether-254",
+       "https://github.com/Aether-254/langtonsant/tree/c6530337bc2cb80dff151d76b440e96bf14df35c/research/five-spiral-min"
       ],
       [
        "The five-lap spiral",
@@ -531,7 +536,7 @@
        "https://github.com/nasqret/langton/issues/1#issuecomment-8292139157"
       ]
      ],
-     "note": "Uriel confirmed it first, with a program written from scratch. A program of ours then checked all rounds as well, for both starts. It uses the list of squares and the description of the walk, and it found that the walk needs every one of these black squares. There is no Lean proof yet. blueprint202609 builds on the wall, a crossing and the folding of Benjamin Gundersen."
+     "note": "Uriel confirmed it first, with a program written from scratch. A program of ours then checked all rounds as well, for all three starts. Aether-254 treats the lengths of all 390 walls as unknown whole numbers and lets a program look for the smallest board that still works. It uses the list of squares and the description of the walk, and it found that the walk needs every one of these black squares. There is no Lean proof yet. blueprint202609 builds on the wall, a crossing and the folding of Benjamin Gundersen."
     },
     {
      "id": "outlines",

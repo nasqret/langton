@@ -260,7 +260,7 @@
    "short": "Aether-254",
    "about": "GitHub name",
    "role": "lower",
-   "did": "Gave a separate Lean proof for one black square. Showed that no finite start ends on a highway with a period below 140 other than the known one of 104 steps. Proved in Lean that two infinite families of inner corners repeat lap after lap. Found marks in the wall of a spiral that every later lap copies. Proved in Lean that such marks can carry any row of bits, that another mark moves along the wall for ever, that a spiral can keep the outline of an L, a T or a plus, that an inner corner can use up as many marks as you like, that a finite start can carry any list of numbers for the ant to read, and that the ant can rebuild infinitely many different walls. Brought cyj-hashtag's double spiral down from 2,560 to 1,592 black squares, and the first spiral with four laps from 208,649 to 189,381. Found the start in a 200 × 200 square that holds off the highway the longest, for 6,267,736 steps. Gave the first complete certificate in Lean for our theorem on few black squares, for one square.",
+   "did": "Gave a separate Lean proof for one black square. Showed that no finite start ends on a highway with a period below 140 other than the known one of 104 steps. Proved in Lean that two infinite families of inner corners repeat lap after lap. Found marks in the wall of a spiral that every later lap copies. Proved in Lean that such marks can carry any row of bits, that another mark moves along the wall for ever, that a spiral can keep the outline of an L, a T or a plus, that an inner corner can use up as many marks as you like, that a finite start can carry any list of numbers for the ant to read, and that the ant can rebuild infinitely many different walls. Brought cyj-hashtag's double spiral down from 2,560 to 1,592 black squares, the first spiral with four laps from 208,649 to 189,381, and the first with five laps from 2,826,281 to 472,186. Found a start with 38 black squares in a 200 × 200 square that holds off the highway for 6,267,736 steps. Gave the first complete certificate in Lean for our theorem on few black squares, for one square.",
    "links": [
     [
      "Lean project",
@@ -269,6 +269,10 @@
     [
      "The double spiral with 1,592 squares",
      "https://github.com/nasqret/langton/issues/1#issuecomment-8221181148"
+    ],
+    [
+     "The spiral with five laps and 472,186 squares",
+     "https://github.com/Aether-254/langtonsant/tree/c6530337bc2cb80dff151d76b440e96bf14df35c/research/five-spiral-min"
     ],
     [
      "The certificate for one square, in Lean",
