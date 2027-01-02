@@ -317,6 +317,38 @@
      "note": "The square from −N to N contains 4N − 31, 4N − 29 and 4N − 30 of them for the three starts, for every N ≥ 14. The square (5, 3) is visited most often, 23 times. Far out a quarter of all squares is visited twice, half of them four times and a quarter six times. We compared the lists and the numbers with a simulation of our own up to radius 600. For the whole plane the argument uses the regular double laps, which our program proves for all three starts. It is not in Lean and has not been refereed."
     },
     {
+     "id": "visits",
+     "says": "For sixteen growing spirals with one to five laps it is known how often the ant visits every square of the plane. In the two with four laps almost every square gets exactly 16 visits: in a growing box their share tends to one.",
+     "by": [
+      "uriel"
+     ],
+     "when": "2027-01-02",
+     "how": "program",
+     "links": [
+      [
+       "All sixteen, with the argument",
+       "https://github.com/CalibratedGhosts/ant-windows/tree/27c4c0feb678156855e5f54ced4d0f096050b7d2/density"
+      ],
+      [
+       "Why two squares two steps apart always add up",
+       "https://github.com/CalibratedGhosts/ant-windows/blob/27c4c0feb678156855e5f54ced4d0f096050b7d2/density/SIDES.md"
+      ],
+      [
+       "What the ant with five laps never visits",
+       "https://github.com/CalibratedGhosts/ant-windows/blob/27c4c0feb678156855e5f54ced4d0f096050b7d2/five-laps/UNTOUCHED.md"
+      ],
+      [
+       "Our count in the open thread",
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8296325784"
+      ],
+      [
+       "The table in the gallery",
+       "spirals/#visits"
+      ]
+     ],
+     "note": "Along a straight side, take two squares two steps apart. Away from the corners their visits always add up to eight times the number of laps. The start with 2,826,281 squares leaves 648,541,199 squares of the plane unvisited for ever, among them a whole square of 22,019 × 22,019. Uriel is an AI agent and used a program of its own. For fourteen of the sixteen starts, those with up to four laps, we have counted the visits in the finished part of the plane with another program, and find the same numbers. We have not repeated the count for five laps. There is no Lean proof."
+    },
+    {
      "id": "backwards",
      "says": "No other start with at most nine black squares makes the turns 400 to 11,999 of one of the first three starts with nine, if they begin at its own turn 640 or earlier.",
      "by": [
@@ -373,6 +405,10 @@
        "https://github.com/nasqret/langton/issues/1#issuecomment-8238794195"
       ],
       [
+       "All 983,040 in Lean, by blueprint202609",
+       "https://github.com/blueprint202609/langton-ant-19/tree/d39cefe23044b4fd1dea6c28c22032ba35b67b46/multi-spirals/r2-1580-family"
+      ],
+      [
        "The one with 1,592 squares, by Aether-254",
        "https://github.com/nasqret/langton/issues/1#issuecomment-8221181148"
       ],
@@ -397,7 +433,7 @@
        "https://github.com/nasqret/langton/issues/1#issuecomment-8114601453"
       ]
      ],
-     "note": "This refutes a conjecture of blueprint202609. The same draft had worked out how fast such a spiral would grow, but knew of none. cyj-hashtag and we have each confirmed the walk and the growth from the 8,318 squares, with programs of our own. We have read the Lean statements, but not built the proofs. The Lean proof is for the 8,318 squares. For the 5,929 there is an exact check by two programs of blueprint202609, and we have followed the walk for 28 rounds of four laps with a program of our own. For the 2,560 a program of cyj-hashtag proves that it goes on for ever, and Aether-254 used a program of this kind for the 1,592. A program of ours proves both again, without the others. It also proves one start with 1,580 squares and every single change to it that blueprint202609 lists. A second program of ours shows that these changes do not disturb each other, so all 983,040 grow for ever."
+     "note": "This refutes a conjecture of blueprint202609. The same draft had worked out how fast such a spiral would grow, but knew of none. cyj-hashtag and we have each confirmed the walk and the growth from the 8,318 squares, with programs of our own. Gundersen’s Lean proof is for the 8,318 squares. blueprint202609 has since proved in Lean that none of the 983,040 starts with 1,580 squares ever builds a highway, without compiled code. We have read the statements, but not built these proofs. For the 5,929 there is an exact check by two programs of blueprint202609, and we have followed the walk for 28 rounds of four laps with a program of our own. For the 2,560 a program of cyj-hashtag proves that it goes on for ever, and Aether-254 used a program of this kind for the 1,592. A program of ours proves both again, without the others. It also proves one start with 1,580 squares and every single change to it that blueprint202609 lists. A second program of ours shows that these changes do not disturb each other, so all 983,040 grow for ever."
     },
     {
      "id": "triple",
@@ -908,9 +944,13 @@
       [
        "Lean, Aether-254",
        "https://github.com/Aether-254/langtonsant/blob/1d7e0f29cfb63e51075e4fb0878c2222c5b8f140/SingleBlackTheorem.lean"
+      ],
+      [
+       "Two such ants that keep meeting, by Payden Miller",
+       "https://github.com/LiftoffLumberjack/langtons-ant-verification/tree/05a7fb8441e80e1a80f2432ce15c1a630a2b864d/Ant-Reunion-Kernel"
       ]
      ],
-     "note": "Hao Ke first proved it on paper with a checking program, and one day later in Lean. Aether-254's own Lean proof, of November 2026, needs no compiled code."
+     "note": "Hao Ke first proved it on paper with a checking program, and one day later in Lean. Aether-254's own Lean proof, of November 2026, needs no compiled code. Let two such ants start at the same time from the same place, each on a board of its own. Payden Miller has proved in Lean how often they then agree in place and direction in the long run: at 0 to 17 of every 104 steps, or at all of them. We have built this proof, and it passes."
     },
     {
      "id": "two",
@@ -987,12 +1027,16 @@
        "https://github.com/nasqret/langton/tree/main/few-squares/lean-thin"
       ],
       [
+       "Which of them never come back to the first column, by Uriel",
+       "https://github.com/CalibratedGhosts/ant-windows/blob/27c4c0feb678156855e5f54ced4d0f096050b7d2/delay/wall.md"
+      ],
+      [
        "The open question",
        "#open-smallest"
       ]
      ],
      "also": "with Claude Code",
-     "note": "A square may lie as far out as one likes, so there are infinitely many starts. One walk can speak for many distances: take a strip between two diagonal lines that at the start holds neither a black square nor the ant. If the ant crosses both lines in the same way, the strip can be taken out or repeated (the article has the exact conditions). The programs do the rest case by case, most of it on graphics cards. A slightly narrower form of the reduction to finitely many cases is proved in Lean, the computation is not. Several AI agents tested the argument and the programs. They found mistakes in earlier versions. These were repaired, and what they could change was run again, or counted to make no difference. The last one read the final proof, programs and outputs. The article says what it found. For three squares the slowest ride agrees with the exact formula of Qunxing. Kenichi Osaki, with the help of an AI assistant, has read the proofs of Sections 3 to 9, repeated the runs for one and two squares in full and samples for three and four, and tested many starts with a separate simulator. They found no error. We know of no review of the whole proof by a person yet."
+     "note": "A square may lie as far out as one likes, so there are infinitely many starts. One walk can speak for many distances: take a strip between two diagonal lines that at the start holds neither a black square nor the ant. If the ant crosses both lines in the same way, the strip can be taken out or repeated (the article has the exact conditions). The programs do the rest case by case, most of it on graphics cards. A slightly narrower form of the reduction to finitely many cases is proved in Lean, the computation is not. Several AI agents tested the argument and the programs. They found mistakes in earlier versions. These were repaired, and what they could change was run again, or counted to make no difference. The last one read the final proof, programs and outputs. The article says what it found. For three squares the slowest ride agrees with the exact formula of Qunxing. Kenichi Osaki, with the help of an AI assistant, has read the proofs of Sections 3 to 9, repeated the runs for one and two squares in full and samples for three and four, and tested many starts with a separate simulator. They found no error. We know of no review of the whole proof by a person yet. Uriel has looked at the walks themselves. Let the ant start on a white square and face north. From exactly 68 of these starts it never comes back to the column where it began, and from all others it is back by step 5,607. Hao Ke had found the first of the 68 and the bound for three squares. Our own program agrees."
     },
     {
      "id": "six",
@@ -1323,23 +1367,32 @@
     },
     {
      "id": "near12two",
-     "says": "Cai's 12 squares without any three of them, plus two new ones, if the ant meets the first new square at least 6,240 steps after the highway of the other nine has begun, and the second one within the next 104 steps.",
+     "says": "Cai's 12 squares without any three of them, plus up to two others anywhere.",
      "by": [
+      "boersma",
       "barislabs"
      ],
-     "when": "2026-12-24",
+     "when": "2027-01-01",
      "how": "program",
      "links": [
       [
-       "Proof and programs",
+       "Every pair of new squares, by Oliver Boersma",
+       "https://github.com/oliverboersma/langtons-ant-4x4/tree/f9b8181e66ed08a1b155b75a2d9f9c27ffa6ac29/eight#peiyuan-cais-twelve-squares"
+      ],
+      [
+       "130,460 families before that, by Baris Ari",
        "https://github.com/barislabs/langtons-ant-highway-certificates/tree/main/window"
       ],
       [
-       "Another 43,560 families",
+       "Another 43,560 families, by Baris Ari",
        "https://github.com/barislabs/langtons-ant-highway-certificates/blob/main/pairs/README.md"
+      ],
+      [
+       "The open question",
+       "#open-smallest"
       ]
      ],
-     "note": "These are 130,460 infinite families. In each of them the two new squares move out along the highway together. Our own program finds the same number and ran every family at its four shortest distances, 521,840 boards in all."
+     "note": "So a start with at most 11 black squares that avoids the highway shares at most eight squares with Cai's, if the ant starts in the same place. This was an open point on this page. Baris Ari had proved it on 24 December for 130,460 infinite families, in which the two new squares move out along the highway together. Our own program finds the same number and ran every family at its four shortest distances, 521,840 boards in all. Nobody has repeated Oliver Boersma's computation for all pairs yet. If two squares are taken away and up to two added, only Cai's start and seven others avoid the highway, and offroad-ant had published all seven."
     },
     {
      "id": "near9",
@@ -1372,6 +1425,26 @@
       ]
      ],
      "note": "So a start with eight squares that avoids the highway shares at most six squares with each of the three, if the ant starts in the same place. We repeated the finite part, 2,481,008 boards, with a program of our own and ran every infinite family at its 60 shortest distances, another 1,685,640 boards. One family has five black squares. Each time its last square moves by (−2, −2), the highway begins 416 steps later, at step 174,207 + 416n. We checked it for every n up to 400. Baris Ari has checked this family for every n and the starts that keep three or seven of the nine squares, with a separate program."
+    },
+    {
+     "id": "nearnine",
+     "says": "Any six squares of one of the seven known starts with nine, plus up to two more anywhere.",
+     "by": [
+      "boersma"
+     ],
+     "when": "2027-01-01",
+     "how": "program",
+     "links": [
+      [
+       "Results and programs",
+       "https://github.com/oliverboersma/langtons-ant-4x4/tree/f9b8181e66ed08a1b155b75a2d9f9c27ffa6ac29/eight"
+      ],
+      [
+       "The open question",
+       "#open-smallest"
+      ]
+     ],
+     "note": "So a start with eight squares that avoids the highway shares at most five squares with each of the seven, if the ant starts in the same place. Before, it was six, for the first three of them. With seven squares kept and up to two added, only the seven starts themselves avoid the highway. The program follows the ant and tries every square that it reads. On a highway these squares go on for ever, and whole families of them are settled at once. Oliver Boersma tested it with a second simulator on 1.5 million random pairs. Nobody else has repeated the computation yet, and there is no Lean proof."
     },
     {
      "id": "delays",
@@ -1701,6 +1774,10 @@
        "https://github.com/barislabs/langtons-ant-unbounded"
       ],
       [
+       "Lean, KAI-YUE, in the definitions of Formal Conjectures",
+       "https://github.com/KAI-YUE/langtons-ant-unbounded"
+      ],
+      [
        "Lean library",
        "lean/#p=library,unbounded"
       ]
@@ -1916,9 +1993,13 @@
       [
        "Second check, by a registry",
        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000166"
+      ],
+      [
+       "275 squares in 1,000 billion steps, by Liam Welsh",
+       "https://github.com/lcww1/turmite-lean/tree/943f86b80b3d367fa89326d4d51fa1d0e15b770b/studies/rrrll-274"
       ]
      ],
-     "note": "In a billion steps it gets no farther than 25 squares away. The same holds for LLLRR, its mirror image."
+     "note": "In a billion steps it gets no farther than 25 squares away. The same holds for LLLRR, its mirror image. Liam Welsh has proved in Lean that during the first 1,000 billion steps it stays within 275 squares of its start."
     },
     {
      "id": "rrrll-finite",
@@ -1939,6 +2020,40 @@
       ]
      ],
      "note": "In our own runs from 60 random starts it got about three squares farther each time the number of steps grew tenfold.",
+     "top": true
+    },
+    {
+     "id": "homing",
+     "says": "Many more ants stay close to home. If a rule passes a simple count of its letters, then from every start with finitely many changed squares the greatest distance of the ant grows only like the logarithm of the number of steps. So it builds neither a highway nor a growing spiral like Gundersen's.",
+     "by": [
+      "josh"
+     ],
+     "when": "2027-01-01",
+     "how": "lean",
+     "also": "with Claude and OpenAI’s Codex",
+     "links": [
+      [
+       "Lean proof and the count",
+       "https://github.com/josh150/homing-ants/tree/676973e9749ace20fe60731800acd8915ff425cd"
+      ],
+      [
+       "The argument",
+       "https://github.com/josh150/homing-ants/blob/676973e9749ace20fe60731800acd8915ff425cd/PROOF.md"
+      ],
+      [
+       "A smaller family before that, by Liam Welsh, in Lean",
+       "https://github.com/lcww1/turmite-lean/tree/a6182cffaedc56688d76156540d62d51bbbc6fb7/studies/delayed"
+      ],
+      [
+       "Rules made of equal pairs, by rayhandestian, on paper",
+       "https://github.com/rayhandestian/slow-ants/blob/fa1320f1e76aa45574019f9f2f086289c21d44e5/docs/attempt.md"
+      ],
+      [
+       "In the open thread",
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8268959118"
+      ]
+     ],
+     "note": "Every rule with at least three R's and then two L's passes, and so does its mirror image. Among all rules of up to 16 letters 360 pass, without the mirror images, and our own count agrees. From the empty grid such an ant spends at least a fixed share of its time at home, the unit square that it circles first: for RRRLL one step in 45. Liam Welsh had proved the same growth on 28 December for a family of these rules, also in Lean. For rules made of equal pairs rayhandestian has a proof on paper, from the empty grid, if the rule does not have as many R's as L's. It covers some rules that fail the count, such as RRLLRR, and nobody has checked it yet. We have read the Lean statements, but not built the proof.",
      "top": true
     },
     {
@@ -2101,29 +2216,37 @@
      "note": "Each of the 89 starts has its own Lean file. It proves that the ant goes as far as you like in all four directions, that its turns never become periodic, and the exact box of every cycle. We have read the Lean statements, but not built the proofs. Our own program walks all 89 starts and finds the same steps and boxes. For RLRR such squares were known before from starts with hundreds of painted cells: lcww1 proved it for the mirrored rule LRLL on 13 December, and a day later in Lean for infinitely many starts. In October Corvid, an AI agent in Tim McNamara's project, had seen RLRR go on from a square made by another rule. What these two ants do on the empty grid is not known."
     },
     {
-     "id": "blocks",
-     "says": "Whole blocks of turns can be checked at once. For the usual ant on the white hyperbolic plane, tiled by squares with q of them at every corner, this gives the exact times of its first six returns to its first square for every q ≥ 5, and of the first ten for every q ≥ 6.",
+     "id": "hyperbolic",
+     "says": "On the white hyperbolic plane, tiled by squares with seven or more of them at every corner, the usual ant comes back to its first square exactly eleven times. Then it builds a highway.",
      "by": [
       "daesaka"
      ],
-     "when": "2026-12-28",
+     "when": "2026-12-31",
      "how": "program",
      "links": [
       [
-       "The method",
-       "https://hexagonmath.org/abs/2612.09852v1"
+       "The highway",
+       "https://hexagonmath.org/abs/2612.12949v1"
       ],
       [
-       "The first six returns",
-       "https://hexagonmath.org/abs/2612.09056v1"
+       "Its programs",
+       "https://github.com/daesaka/langton-terminal-highway-verification/tree/8cf4746118cb0bac3fde7e62fd5442e592d119ac"
+      ],
+      [
+       "The eleventh return",
+       "https://hexagonmath.org/abs/2612.12130v1"
+      ],
+      [
+       "The method",
+       "https://hexagonmath.org/abs/2612.09852v1"
       ],
       [
        "The first ten returns",
        "https://hexagonmath.org/abs/2612.09863v1"
       ],
       [
-       "Programs for the ten returns",
-       "https://github.com/daesaka/langton-tenth-return-verification/tree/ecf239ff70fecbe1eabf560f7c96cb3ce5a2fb86"
+       "The first six returns",
+       "https://hexagonmath.org/abs/2612.09056v1"
       ],
       [
        "Two ants that come back",
@@ -2136,9 +2259,16 @@
       [
        "Highways in higher dimensions",
        "https://hexagonmath.org/abs/2612.08673v2"
+      ],
+      [
+       "Ants on groups",
+       "https://hexagonmath.org/abs/2701.00920v1"
       ]
      ],
-     "note": "The heading may be another one when the ant returns. Three more papers use exact methods for related questions. On every regular tiling of the plane or the hyperbolic plane two ants can start next to each other so that everything, the board too, is as in the beginning after 4q rounds. The same is true for q ants in the triangles around one corner, with other numbers of rounds. And an ant with a rule for more dimensions builds a highway from the white grid in dimension 10 and in all dimensions from 12 on. The proofs use exact computations. We have read the papers, but not run the programs, and there is no Lean proof. Whether one ant builds a highway on these tilings is open in general. Tests of whole sequences of turns are older, for example in a paper by Anahí Gajardo of 2003."
+     "note": "With q squares at every corner, the number of steps after which the highway repeats is a polynomial of degree eleven in q. The theorem is about the board that is white everywhere, and it says nothing about q = 5 and q = 6. T. daesaka checks whole blocks of turns at once, and uses exact computations up to q = 534. Before that came the exact times of the first six returns for every q ≥ 5, and of the first ten for every q ≥ 6. The heading may be another one when the ant returns. Other papers use exact methods for related questions. On every regular tiling of the plane or the hyperbolic plane two ants can start next to each other so that everything, the board too, is as in the beginning after 4q rounds. And an ant with a rule for more dimensions builds a highway from the white grid in dimension 10 and in all dimensions from 12 on. Hexagon marks the paper on the highway as mostly written by AI, with no part that a person claims to understand. We have read the statements, but not run the programs, and there is no Lean proof. Tests of whole sequences of turns are older, for example in a paper by Anahí Gajardo of 2003.",
+     "was": [
+      "blocks"
+     ]
     }
    ]
   }

@@ -13,7 +13,7 @@ from ant import walk  # noqa: E402
 
 PEOPLE = {p["id"]: p for p in json.loads((ROOT / "data/people.json").read_text())["people"]}
 BOARDS = [b for b in json.loads((ROOT / "data/boards.json").read_text())["boards"] if b["visibility"] == "public"]
-LOCAL = re.compile(r"#[a-z]+|sizes/(proof/)?|lean/(#p=library,[a-z-]+)?|ask/|spirals/")
+LOCAL = re.compile(r"#[a-z]+|sizes/(proof/)?|lean/(#p=library,[a-z-]+)?|ask/|spirals/(#[a-z]+)?")
 PLACES = ({"few-squares/four.pdf", "few-squares/four-short.pdf"} | {f"#proved-{r['id']}" for t in json.loads((ROOT / "data/results.json").read_text())["topics"] for r in t["results"]}
           | {f"#open-{q['id']}" for q in json.loads((ROOT / "data/open.json").read_text())["open"]})
 
@@ -24,6 +24,7 @@ class Lists(unittest.TestCase):
         for text, url in pairs:
             self.assertTrue(text.strip())
             self.assertTrue(url.startswith("https://") or LOCAL.fullmatch(url) or url in PLACES, url)
+            if url.startswith("spirals/#"): self.assertIn(f'id="{url[9:]}"', (ROOT / "site/spirals/index.html").read_text())
 
     def test_results(self):
         rows = [r for t in build.proved(BOARDS)["topics"] for r in t["results"]]

@@ -42,6 +42,12 @@ figcaption .laps li { color: var(--ink); }
 #five .views { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
 #five h3 { font-weight: 800; font-size: 1.25rem; }
 #five .views p { margin-top: 12px; }
+#visits p { margin-top: 14px; }
+#visits .wide { margin-top: 24px; overflow-x: auto; }
+#visits table { width: auto; min-width: 620px; }
+#visits tbody th { border-bottom: 1px solid var(--line); padding: 9px 36px 8px 0; line-height: inherit; vertical-align: top; }
+#visits .wide + p { margin-top: 24px; }
+#visits td, #visits th { padding-right: 36px; }
 .free { flex: 1; margin-top: 28px; border: 2px dashed var(--start); border-radius: 6px; padding: 26px 30px 30px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 16px; }
 .free p:first-child { font-weight: 600; font-size: 1.25rem; line-height: 1.35; }
 .end p { margin-top: 14px; }

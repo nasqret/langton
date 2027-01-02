@@ -7,9 +7,9 @@
    "known": "The smallest known start has {best}. Every number from {best} up works. With up to four black squares the ant always reaches the highway. So the answer is between 5 and {best}. If five or six squares are enough, one of them lies more than six squares away from the ant, along a row or a column. With seven or eight squares one lies more than five away. The searches below found no start with eight squares, but they are not a proof.",
    "tried": [
     "Kenichi Osaki ran all starts closer to the ant than that, and all starts with up to six black squares that fit into a 13 × 13 square together with the ant.",
-    "Cai's 12 cannot be shortened by taking two squares away and adding one. Taking three away and adding two is open in general. Baris Ari proved for two large groups of such starts that they all reach the highway.",
+    "Cai's 12 cannot be shortened by taking two squares away and adding one. Oliver Boersma's program shows the same for three away and two added, wherever the two new squares lie.",
     "For 51 starts with 12 squares, Aether-254 took two squares away and added one on the way of the ant, and always came to the highway. Our own program confirms it. The starts with 11 and 10 squares are not near these, they share at most three squares with any of them.",
-    "Aussiemini showed that a start with eight squares shares at most six with each of the three starts with nine, if the ant starts in the same place.",
+    "A start with eight squares shares at most five with each of the seven starts with nine, if the ant starts in the same place. Oliver Boersma's program showed this on 1 January 2027. Aussiemini had shown six for the first three.",
     "Payden Miller, with OpenAI Codex: if a start with eight squares ever makes the turns of one of the seven starts with nine, from turn 400 or an earlier one on for ever, then at that moment the two boards differ in at least four squares. For 9f and 9g at least one of these lies at most 23 columns and 23 rows away from the place where the ant of the start with nine squares begins. And no start with eight squares makes all turns of 9f or 9g from turn 92 or an earlier one on, however long its beginning is. Programs of ours agree with all three. Whether four differences are enough later on is open.",
     "Henrique Balieiro took the first four squares of 164 known starts, thirteen different sets, and added four others in 65.7 billion ways, within limits that are named there.",
     "cyj-hashtag did the same with the first four squares of 9d to 9g, which are not among the thirteen. All 3,362,328,530 starts with eight squares that the ant reads by step 5,100, inside a square of 64 × 64, reach the highway.",
@@ -42,8 +42,12 @@
      "#proved-near12"
     ],
     [
-     "Three away, two added, by Baris Ari",
+     "Three away, two added, by Oliver Boersma and Baris Ari",
      "#proved-near12two"
+    ],
+    [
+     "Near the starts with nine, by Oliver Boersma",
+     "#proved-nearnine"
     ],
     [
      "Near the starts with nine, by Aussiemini",
@@ -84,7 +88,7 @@
   {
    "id": "cover",
    "question": "How few black squares make the ant visit every square of the plane?",
-   "known": "13 are enough, as Payden Miller has proved with OpenAI Codex. On the highway the ant leaves most of the plane unvisited, so a start that ends there does not count, and up to four squares are too few. A growing spiral is not enough either: in our simulations the ant misses whole diagonal rows from almost every start with 9 to 12 black squares on this page. Payden Miller found the three exceptions, all among offroad-ant’s starts with 11 squares. From them the ant misses only the squares (−10, −2), (−3, 3) and (−2, 9). For the whole plane this is proved in Lean with compiled code, and our own program agrees in a square of 801 × 801. Aussiemini has found a second start with 13 squares, and searched near both for one with 12. Oliver Boersma’s program goes further. A cover with 12 squares keeps at most nine of Aussiemini’s 13, wherever its other squares are. The same holds for Payden Miller’s 13, with one possible exception: a known start with 11 squares that misses only two squares of the plane, and one more square. A program of ours shows that this extra square would have to be more than 552 squares away. In 2.7 billion cases near the ant, our own count agrees with the rest. A search backwards from 1,080,569,236 boards near one of the starts with 14 found none with 12 or fewer either, in a program by Aussiemini and in one of ours.",
+   "known": "13 are enough, as Payden Miller has proved with OpenAI Codex. On the highway the ant leaves most of the plane unvisited, so a start that ends there does not count, and up to four squares are too few. A growing spiral is not enough either: in our simulations the ant misses whole diagonal rows from almost every start with 9 to 12 black squares on this page. Payden Miller found the three exceptions, all among offroad-ant’s starts with 11 squares. From them the ant misses only the squares (−10, −2), (−3, 3) and (−2, 9). For the whole plane this is proved in Lean with compiled code, and our own program agrees in a square of 801 × 801. Aussiemini has found a second start with 13 squares, and searched near both for one with 12. Oliver Boersma’s program goes further. A cover with 12 squares keeps at most nine of Aussiemini’s 13, wherever its other squares are. The same holds for Payden Miller’s 13. The hardest case there was a known start with 11 squares that misses only two squares of the plane, plus one more square. It never covers the plane, wherever the extra square is, and Payden Miller has checked this part with other programs. A cover with 12 squares cannot keep all nine squares that the two starts share, either. In 2.7 billion cases near the ant, our own count agrees. Aussiemini also tried 7,064,719 starts with 12 squares, taken from 68 places. All of them reach the highway, and our own program agrees. A search backwards from 1,080,569,236 boards near one of the starts with 14 found none with 12 or fewer either, in a program by Aussiemini and in one of ours.",
    "settle": "A start with 12 or fewer black squares and a proof that the ant visits every square, or a proof that 12 are too few.",
    "links": [
     [
@@ -112,8 +116,12 @@
      "https://github.com/nasqret/langton/issues/1#issuecomment-8151464096"
     ],
     [
-     "Ten squares kept, two more anywhere, by Oliver Boersma",
-     "https://github.com/oliverboersma/langtons-ant-4x4/tree/2e69e7f63bdfedded14446aa6756c15068915b85/twelve"
+     "Nine or ten squares kept, the others anywhere, by Oliver Boersma",
+     "https://github.com/oliverboersma/langtons-ant-4x4/tree/f9b8181e66ed08a1b155b75a2d9f9c27ffa6ac29/twelve"
+    ],
+    [
+     "7,064,719 starts with 12 squares, by Aussiemini",
+     "https://github.com/nasqret/langton/issues/1#issuecomment-8252220924"
     ]
    ],
    "asked": "naskrecki",
@@ -260,7 +268,11 @@
     ],
     [
      "A framework for more laps, by blueprint202609",
-     "https://github.com/blueprint202609/langton-ant-19/tree/d6f3e71a8756c40dd122f827410400da5464d4fb/multi-spirals/phase-category"
+     "https://github.com/blueprint202609/langton-ant-19/tree/22085b1afb34ee43ecaf493a0b953433449456ec/multi-spirals/phase-category"
+    ],
+    [
+     "How close two laps can run side by side, by Uriel",
+     "https://github.com/CalibratedGhosts/ant-windows/blob/27c4c0feb678156855e5f54ced4d0f096050b7d2/five-laps/LANES.md"
     ],
     [
      "The conjecture, revised on 27 December",
@@ -328,7 +340,7 @@
   {
    "id": "busy",
    "question": "How busy can the ant be with n black squares?",
-   "known": "Far squares can hold off the highway as long as you like, so the distance has to count too. For up to three squares the latest start of the highway is known for every distance, by Qunxing. For four squares it is known up to twenty rows and columns away from the ant, for five squares up to ten, for more squares only very close to it. The table of the busy ant shows every value.",
+   "known": "Far squares can hold off the highway as long as you like, so the distance has to count too. For up to three squares the latest start of the highway is known for every distance, by Qunxing. For four squares it is known up to twenty rows and columns away from the ant, for five squares up to ten, for more squares only very close to it. The table of the busy ant shows every value. Liam Welsh has replayed all 112 starts behind it with a separate program and finds the same numbers.",
    "settle": "The final number for one more place of the table, or a law for four squares at every distance.",
    "links": [
     [
@@ -346,6 +358,10 @@
     [
      "The question",
      "https://mathstodon.xyz/@MaloTarpin/117853395367565293"
+    ],
+    [
+     "All 112 starts replayed, by Liam Welsh",
+     "https://github.com/nasqret/langton/issues/1#issuecomment-8294664163"
     ]
    ],
    "asked": "tarpin"
@@ -414,12 +430,16 @@
   {
    "id": "stay",
    "question": "How long can the ant stay inside an N × N square?",
-   "known": "Some starts hold it for at least 5(N − 8)³/16 steps. The best upper bound grows like 1.781 to the power N.",
-   "settle": "An upper bound that grows like N³, or starts that hold the ant longer.",
+   "known": "Some starts hold it for at least 5(N − 8)³/16 steps. The best upper bound grows like 1.781 to the power N. For small squares Kossi Roland Etse has computed the exact numbers. For N = 2 to 9 they are 6, 17, 46, 85, 164, 262, 488 and 679 steps, if the ant may begin anywhere in the square. A small program of ours agrees up to N = 6.",
+   "settle": "An upper bound that grows like N³, or starts that hold the ant longer. The exact number for N = 10 would help, too.",
    "links": [
     [
      "Both bounds",
      "https://imfinn.github.io/langton-ant/square-cubic/"
+    ],
+    [
+     "The exact numbers, by Kossi Roland Etse",
+     "https://arxiv.org/abs/2606.26677"
     ]
    ],
    "asked": "imfinn"
@@ -509,7 +529,7 @@
   {
    "id": "related",
    "question": "Do the ants LLRRL, LLRRR, LRRLL and LRRRL ever build a highway?",
-   "known": "On the empty grid, RRRLL and its mirror image LLLRR never do. These four are the same ant, up to a mirror, but every square starts one to four visits later. Liam Welsh ran each for 100 billion steps and found no highway. Josh Miller went on to 1,000 billion, and all four still come back to where they began. A program of our own agrees. After 100 billion steps their boxes are 65 to 79 squares wide, and that of RRRLL 64, as T. S. McNamara measured. After 1,000 billion they are 72 to 90 squares wide, and that of RRRLL 70. On 30 December 2026 Liam Welsh reported much longer runs of two of them, 24,000 billion steps for LLRRL and 48,000 billion for LRRLL, and still no highway. Josh Miller proved that they get at least as far as the logarithm of the number of steps. Whether they also stay that close, as RRRLL does, is open.",
+   "known": "On the empty grid, RRRLL and its mirror image LLLRR never do. These four are the same ant, up to a mirror, but every square starts one to four visits later. Liam Welsh ran each for 100 billion steps and found no highway. Josh Miller went on to 1,000 billion, and all four still come back to where they began. A program of our own agrees. After 100 billion steps their boxes are 65 to 79 squares wide, and that of RRRLL 64, as T. S. McNamara measured. After 1,000 billion they are 72 to 90 squares wide, and that of RRRLL 70. On 30 December 2026 Liam Welsh reported much longer runs of two of them, 24,000 billion steps for LLRRL and 48,000 billion for LRRLL, and still no highway. On 1 January 2027 Josh Miller proved that an LRRRL highway would have to visit some squares at least five times. Liam Welsh built on this with a computer: from every finite start LRRRL visits infinitely many squares at least thirteen times each. Josh Miller also proved that the four ants get at least as far as the logarithm of the number of steps. Whether they also stay that close, as RRRLL does, is open.",
    "settle": "A proof for one of the four, or a highway.",
    "links": [
     [
@@ -519,6 +539,14 @@
     [
      "The bound from below",
      "#proved-farther"
+    ],
+    [
+     "At least five visits, by Josh Miller",
+     "https://github.com/josh150/lrrrl-five-reads/tree/28d265528260ea2092ca2b55e0786ddf8e9dc49e"
+    ],
+    [
+     "At least thirteen visits, by Liam Welsh",
+     "https://github.com/lcww1/turmite-lean/tree/ae95d1b3a4de4d6aa7e6fc4e439d8a7c4aab9617/studies/lrrrl-thirteen-reads"
     ],
     [
      "The four ants, by Liam Welsh",

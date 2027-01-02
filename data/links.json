@@ -284,9 +284,19 @@
      "2025, an idea behind the spiral"
     ],
     [
+     "Etse, How long can the escaping ant be confined?",
+     "https://arxiv.org/abs/2606.26677",
+     "2026, the longest stay in small rectangles"
+    ],
+    [
      "Langton's ant on Wikipedia",
      "https://en.wikipedia.org/wiki/Langton%27s_ant",
      "Overview"
+    ],
+    [
+     "Langton's Ant on MathWorld",
+     "https://mathworld.wolfram.com/LangtonsAnt.html",
+     "Wolfram's encyclopedia, with the first counterexample and the nine squares"
     ]
    ]
   }

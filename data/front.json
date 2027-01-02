@@ -2,13 +2,48 @@
  "about": "What stands on the front page: the newest results, newest first, and the main ones. By hand: only what answers an open question, brings a new method or beats a listed number. A new record joins by itself.",
  "new": [
   {
-   "when": "2026-12-31",
-   "says": "Spirals can also take three laps to grow, or four. See them all in the new gallery.",
+   "when": "2027-01-02",
+   "says": "In the spirals with four laps almost every square gets exactly 16 visits.",
    "by": [
-    "gundersen"
+    "uriel"
    ],
-   "also": "with OpenAI’s Codex",
+   "link": "#proved-visits"
+  },
+  {
+   "when": "2027-01-01",
+   "says": "Spirals can take three, four or even five laps to grow. See them all in the gallery.",
+   "by": [
+    "gundersen",
+    "blueprint"
+   ],
    "link": "spirals/"
+  },
+  {
+   "when": "2027-01-01",
+   "says": "Many ants with other rules never get far from home, and so never build a highway.",
+   "by": [
+    "josh"
+   ],
+   "also": "with Claude and OpenAI’s Codex",
+   "link": "#proved-homing"
+  },
+  {
+   "when": "2027-01-01",
+   "says": "A start with eight squares would have to share at most five with each known start with nine.",
+   "by": [
+    "boersma"
+   ],
+   "also": "with Claude",
+   "link": "#proved-nearnine"
+  },
+  {
+   "when": "2026-12-31",
+   "says": "On the white hyperbolic plane the ant comes back eleven times, and then builds a highway.",
+   "by": [
+    "daesaka"
+   ],
+   "also": "with ChatGPT",
+   "link": "#proved-hyperbolic"
   },
   {
    "when": "2026-12-31",

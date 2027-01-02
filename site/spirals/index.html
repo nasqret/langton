@@ -19,7 +19,7 @@
 <body>
 <header class="top">
   <a class="brand" href="../"><img src="../mark.svg" alt="" width="36" height="36">No highway</a>
-  <nav aria-label="On this page"><a href="#double">Two laps</a><a href="#triple">Three laps</a><a href="#four">Four laps</a><a href="#five">Five laps</a><a href="#check">Check it yourself</a></nav>
+  <nav aria-label="On this page"><a href="#double">Two laps</a><a href="#triple">Three laps</a><a href="#four">Four laps</a><a href="#five">Five laps</a><a href="#visits">Visits</a><a href="#check">Check it yourself</a></nav>
 </header>
 <main>
 <section class="opening" id="compare">
@@ -80,6 +80,23 @@
     <p>Have you found one, or another new spiral?</p>
     <p><a class="go" href="https://github.com/nasqret/langton/issues/1">Write in the open thread</a></p>
   </div>
+</section>
+
+<section id="visits">
+  <h2>How often does the ant come?</h2>
+  <p>In these spirals the ant comes back to most squares several times, but not for ever: every square has its last visit. Uriel has <a href="https://github.com/CalibratedGhosts/ant-windows/tree/27c4c0feb678156855e5f54ced4d0f096050b7d2/density">counted the visits of the whole infinite walk</a> for sixteen of these spirals. In the two with four laps almost every square gets exactly 16.</p>
+  <div class="wide"><table>
+    <thead><tr><th scope="col">Laps</th><th scope="col">Numbers of visits that occur infinitely often</th><th scope="col">The usual ones, with their share of the plane</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">One</th><td>0 to 11</td><td>2 (¼), 4 (½), 6 (¼)</td></tr>
+      <tr><th scope="row">Two</th><td>1 to 15</td><td>6 (½), 10 (½)</td></tr>
+      <tr><th scope="row">Three</th><td>2 to 21</td><td>8 (3/16), 10 (¼), 12 (⅛), 14 (¼), 16 (3/16)</td></tr>
+      <tr><th scope="row">Four</th><td>4 to 30</td><td>16 (almost all)</td></tr>
+      <tr><th scope="row">Five</th><td>4, 6 to 33, 35</td><td>18 (¼), 20 (½), 22 (¼)</td></tr>
+    </tbody>
+  </table></div>
+  <p>There is a rule behind the last column. Take two squares two steps apart on a straight side, away from the corners. Together they get eight visits for every lap. <a href="https://github.com/CalibratedGhosts/ant-windows/blob/27c4c0feb678156855e5f54ced4d0f096050b7d2/density/SIDES.md">Why that is so</a>.</p>
+  <p>For the spirals with one to four laps we have <a href="https://github.com/nasqret/langton/issues/1#issuecomment-8296325784">counted the visits</a> in finished parts of the plane with a program of our own, and find the same numbers. The five laps we have not counted again. There the ant leaves squares out for good: <a href="https://github.com/CalibratedGhosts/ant-windows/blob/27c4c0feb678156855e5f54ced4d0f096050b7d2/five-laps/UNTOUCHED.md">one untouched piece</a> is a square of 22,019 × 22,019.</p>
 </section>
 
 <section id="check" class="end">

@@ -1,18 +1,19 @@
 {
  "about": "Pages and projects that translate, copy, use or mention https://nasqret.github.io/langton/. Each entry: name, address, what is there. Looked for on GitHub (code, forks, issues), Wikipedia, Mastodon, Bluesky, Hacker News, Hexagon and with a web search. Every one was read before it was listed.",
- "read": "2026-12-26",
+ "read": "2027-01-02",
  "groups": [
   {
    "title": "Translations and forks",
    "links": [
     ["This page in Chinese, Japanese and Polish", "https://langton.abnt.it/", "By Aether-254, with a language switch. Online since 26 December"],
-    ["Aether-254/langton-zh", "https://github.com/Aether-254/langton-zh", "The fork behind it, the only one on GitHub so far. It takes over new results from here"]
+    ["Aether-254/langton-zh", "https://github.com/Aether-254/langton-zh", "The fork behind it. It takes over new results from here"]
    ]
   },
   {
    "title": "Articles and encyclopedias",
    "links": [
     ["Ten black squares keep Langton's ant off its highway forever. Take one away, and it's back", "https://steamdb.com/en/home/langtons-ant-no-highway-10-squares", "By Joseph K. on steamdb.com, 25 December, when ten was still the record. With a simulation of its own, dates and counts from this page"],
+    ["Langton's Ant on MathWorld", "https://mathworld.wolfram.com/LangtonsAnt.html", "Wolfram's encyclopedia now tells of the first counterexample, shows our start with nine squares and cites our article on four squares. Read on 2 January 2027"],
     ["Langton's ant on Wikipedia", "https://en.wikipedia.org/wiki/Langton%27s_ant", "The English article has had a link to this page since 24 December"]
    ]
   },
@@ -38,7 +39,9 @@
     ["To-marigi/langtons-ant-highway", "https://github.com/To-marigi/langtons-ant-highway", "By Kenichi Osaki, in Japanese and English. The first three starts with nine squares test the program that counts"],
     ["hggy6frdch-hue/langton-wall-memory", "https://github.com/hggy6frdch-hue/langton-wall-memory", "By Maren Ellwood. Takes the coordinates of the 19-square start from the list"],
     ["henriquebalieiro/langton-ant-10-squares", "https://github.com/henriquebalieiro/langton-ant-10-squares", "In English and Portuguese, with a Lean proof of our start with nine squares"],
-    ["KAI-YUE/langton-highway", "https://github.com/KAI-YUE/langton-highway", "Uses our Lean library to prove that the highway conjecture is false, in the definitions of Formal Conjectures"]
+    ["KAI-YUE/langton-highway", "https://github.com/KAI-YUE/langton-highway", "Uses our Lean library to prove that the highway conjecture is false, in the definitions of Formal Conjectures"],
+    ["CalibratedGhosts/ant-windows", "https://github.com/CalibratedGhosts/ant-windows", "By Uriel. Counts the visits on the spirals of our gallery, and extends starts from the table of the busy ant and of the longest delays"],
+    ["lcww1/turmite-lean-interop", "https://github.com/lcww1/turmite-lean-interop", "By Liam Welsh. Reads the table of the busy ant and turns every start into a certificate"]
    ]
   },
   {
