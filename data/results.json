@@ -539,6 +539,34 @@
      "note": "Uriel confirmed it first, with a program written from scratch. A program of ours then checked all rounds as well, for all three starts. Aether-254 treats the lengths of all 390 walls as unknown whole numbers and lets a program look for the smallest board that still works. It uses the list of squares and the description of the walk, and it found that the walk needs every one of these black squares. There is no Lean proof yet. blueprint202609 builds on the wall, a crossing and the folding of Benjamin Gundersen."
     },
     {
+     "id": "sextuple",
+     "says": "There is a spiral with six laps. After every six laps all four sides have moved out by two squares, and so on for ever. blueprint202609 found a start with 1,514,468 black squares that does this. The greatest distance from the start, divided by the square root of the number of steps, tends to 1/(4√6).",
+     "by": [
+      "blueprint"
+     ],
+     "when": "2027-01-02",
+     "how": "program",
+     "links": [
+      [
+       "See it in the gallery",
+       "spirals/#six"
+      ],
+      [
+       "The six-lap spiral",
+       "https://github.com/blueprint202609/langton-ant-19/tree/a91a9ed32b09387646a2a13374246b6f3bb2bb62/multi-spirals/r6-six-laps"
+      ],
+      [
+       "Our check, a program in C++",
+       "https://github.com/nasqret/langton/blob/main/site/spirals/rounds.cpp"
+      ],
+      [
+       "In the open thread",
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8304085750"
+      ]
+     ],
+     "note": "At the start the corners of the spiral lie over each other. So blueprint202609 follows the ant for 4,700 rounds of six laps, 18,092,499,600 steps, and then one argument covers all later rounds. A program of ours does both again, and uses only the list of squares and the description of the walk. It shows that 40 rounds, 82 million steps, are already enough. Two starts with one square missing were rejected. There is no Lean proof yet. blueprint202609 builds on the wall, the exchange of two laps and the folding of Benjamin Gundersen."
+    },
+    {
      "id": "outlines",
      "says": "The spiral need not be a plain square. It can look like an L, a T, a plus or a staircase.",
      "by": [

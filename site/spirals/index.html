@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Spirals of Langton's ant with two to five laps</title>
-<meta name="description" content="A gallery of spirals of Langton's ant with two, three, four and five laps: starts from which the ant never builds a highway and needs several laps to grow.">
+<title>Spirals of Langton's ant with two to six laps</title>
+<meta name="description" content="A gallery of spirals of Langton's ant with two, three, four, five and six laps: starts from which the ant never builds a highway and needs several laps to grow.">
 <meta name="theme-color" content="#005b8c">
 <link rel="icon" href="../mark.svg" type="image/svg+xml">
 <link rel="canonical" href="https://nasqret.github.io/langton/spirals/">
@@ -19,7 +19,7 @@
 <body>
 <header class="top">
   <a class="brand" href="../"><img src="../mark.svg" alt="" width="36" height="36">No highway</a>
-  <nav aria-label="On this page"><a href="#double">Two laps</a><a href="#triple">Three laps</a><a href="#four">Four laps</a><a href="#five">Five laps</a><a href="#visits">Visits</a><a href="#check">Check it yourself</a></nav>
+  <nav aria-label="On this page"><a href="#double">Two laps</a><a href="#triple">Three laps</a><a href="#four">Four laps</a><a href="#five">Five laps</a><a href="#six">Six laps</a><a href="#visits">Visits</a><a href="#check">Check it yourself</a></nav>
 </header>
 <main>
 <section class="opening" id="compare">
@@ -72,10 +72,23 @@
     </div>
   </div>
 </section>
+<section id="six">
+  <h2>Six laps</h2>
+  <div class="views">
+    <figure><a href="six.png"><img src="six.png" width="1000" height="760" loading="lazy" alt="A wide spiral with six coloured bands. On three sides the bands lie in the same order, at the top right they change places in a staircase."></a><figcaption>After 24,000 laps. Every sixth lap has the same colour, and white squares are pale.</figcaption></figure>
+    <div>
+      <h3>The first spiral with six laps</h3>
+      <ul class="starts"><li><b>1,514,468</b> squares, <a href="https://github.com/blueprint202609/langton-ant-19/tree/a91a9ed32b09387646a2a13374246b6f3bb2bb62/multi-spirals/r6-six-laps">blueprint202609</a>, 2 January 2027</li></ul>
+      <p>Six laps run side by side and change places in pairs at two inner corners. So the ant takes each of the six places once, and after that the whole spiral has grown by two squares on each side. At the other corners all six turn in the same way.</p>
+      <p>The first six laps take 2,045,052 steps, and every later round of six takes 768 steps more than the one before. At first the corners lie over each other, and the argument that covers all rounds at once does not fit yet. So blueprint202609 follows the ant for 4,700 rounds, more than 18 billion steps, and then proves all later rounds at once. Our own check shows that 40 rounds are enough.</p>
+      <p>The list of squares is too large for this page. It stands <a href="https://github.com/blueprint202609/langton-ant-19/tree/a91a9ed32b09387646a2a13374246b6f3bb2bb62/multi-spirals/r6-six-laps">in the repository of blueprint202609</a>, with the walk in 349 rows, the pieces and a check.</p>
+    </div>
+  </div>
+</section>
 <section id="more">
-  <h2>Six laps or more</h2>
+  <h2>Seven laps or more</h2>
   <div class="free">
-    <p>Nobody has shown a spiral with six laps yet, and nobody has shown that there is none.</p>
+    <p>Nobody has shown a spiral with seven laps yet, and nobody has shown that there is none.</p>
     <p>On paper blueprint202609 has worked out how fast such a spiral would have to grow. With <i>r</i> laps, the greatest distance from the start divided by the square root of the number of steps tends to 1/(4√<i>r</i>). All spirals on this page fit. <a href="../#open-endings">More about the open question</a>.</p>
     <p>Have you found one, or another new spiral?</p>
     <p><a class="go" href="https://github.com/nasqret/langton/issues/1">Write in the open thread</a></p>
@@ -103,6 +116,7 @@
   <h2>Check it yourself</h2>
   <p>A program of ours has proved for thirteen starts on this page that they grow for ever: 741, 8,318, 6,229, 6,253, 6,297, 5,929, 2,560, 1,870, 1,592, 25,568, 17,262, 208,649 and 189,381. It uses only the list of black squares. It takes two pieces of the walk, each with a whole number of laps, and checks that the second is the first one with longer straight stretches, and that no old square disturbs it. Then the same must happen again and again. For the 1,580 it has checked one start and every single change that blueprint202609 lists. A second program shows that these changes do not disturb each other. So all 983,040 starts grow for ever.</p>
   <p>For the three starts with five laps we have written <a href="five.cpp">another program</a>, because these lists are so long. It reads the squares and the 390 rows, and checks for all rounds at once that every turn fits the colour the ant finds. It also shows that the walk needs every single one of these black squares. There is no Lean proof of these three starts yet.</p>
+  <p>For the start with six laps there is <a href="rounds.cpp">a third program</a>. A plain ant first walks 40 rounds or more, and every turn is compared with the rows. Then all later rounds are checked at once, on the board as it is by then. This takes a few seconds. With 4,700 rounds the result is the same. There is no Lean proof of this start yet, either.</p>
   <ul>
     <li><a href="spirals.json">The starts as data</a> and <a href="spiral.py">the program</a>, in Python. Save both in one folder and type <code>python3 spiral.py 25568</code>. The two starts with four laps take a few minutes each. <a href="LICENCES.txt">Licences</a>.</li>
     <li>Benjamin Gundersen has proved the 741, the 8,318, the 25,568 and the 208,649 in Lean, a system that checks proofs. We have not built the last three of these proofs. Our program follows the idea of folding the plane, which is also Gundersen's.</li>

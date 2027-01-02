@@ -184,7 +184,7 @@
    "short": "blueprint202609",
    "about": "GitHub name",
    "role": "race",
-   "did": "Gave a 19-square start in another kind of spiral, with a Lean proof and an animation. Conjectured how every finite start ends, split the conjecture into four claims, and proved in Lean what follows if the laps become regular. Found double spirals with 1,580 squares, the fewest known. Found the first spiral that needs five laps to grow.",
+   "did": "Gave a 19-square start in another kind of spiral, with a Lean proof and an animation. Conjectured how every finite start ends, split the conjecture into four claims, and proved in Lean what follows if the laps become regular. Found double spirals with 1,580 squares, the fewest known. Found the first spirals that need five and six laps to grow.",
    "links": [
     [
      "19 squares",
@@ -201,6 +201,10 @@
     [
      "The spiral with five laps",
      "https://github.com/blueprint202609/langton-ant-19/tree/aba2bfa8fd252b07ecce9399f9b03db4042363b3/multi-spirals/r5-five-laps"
+    ],
+    [
+     "The spiral with six laps",
+     "https://github.com/blueprint202609/langton-ant-19/tree/a91a9ed32b09387646a2a13374246b6f3bb2bb62/multi-spirals/r6-six-laps"
     ]
    ]
   },

@@ -4,7 +4,7 @@ const number = (n) => n.toLocaleString('en-US');
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const all = await (await fetch('spirals.json')).json();
 const LAPS = [[10, 114, 173], [229, 154, 0], [138, 31, 92]];
-const WORDS = ['no', 'one', 'two', 'three', 'four', 'five'];
+const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six'];
 
 /** One walk. black and lap hold the colour of a square and the lap that visited it last (0: never, else 1, 2, 3). */
 class Spiral {

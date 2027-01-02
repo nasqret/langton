@@ -18,7 +18,7 @@ BSD Zero Clause licence of https://github.com/nasqret/langton.
 1,580   blueprint202609, posted in the open thread
     https://github.com/nasqret/langton/issues/1
 
-2,826,281   blueprint202609, only the picture five.png is here, not the list
+2,826,281; 1,514,468   blueprint202609, only the pictures five.png and six.png are here, not the lists
             (the 2,500,761 by Uriel, CalibratedGhosts on GitHub, and the 472,186 by Aether-254 are only linked)
     https://github.com/blueprint202609/langton-ant-19
     MIT licence. The notice in that repository reads: Copyright (c) 2026 offroad-ant.

@@ -109,7 +109,7 @@ corrections, questions.
 | `data/delay.json` | a start by eve-beta that holds off the highway for 113,334,332 steps, as a drawing |
 | `data/race.json`, `people.json`, `links.json` | the timeline, the people, further links |
 | `data/leads.json` | pages found by the web sweep |
-| `site/spirals/` | the [gallery of spirals](https://nasqret.github.io/langton/spirals/) that need two, three, four or five laps to grow: the starts, and a program that proves that they grow for ever |
+| `site/spirals/` | the [gallery of spirals](https://nasqret.github.io/langton/spirals/) that need two, three, four, five or six laps to grow: the starts, and a program that proves that they grow for ever |
 | `ask-lean/` | the proof in Lean for the page [The ant divides by three](https://nasqret.github.io/langton/ask/), Apache 2.0 |
 | `lean/` | the Lean library with its reading page, under the Apache 2.0 licence |
 | `few-squares/` | every start with at most four black squares ends on the highway: article, programs, tests |
